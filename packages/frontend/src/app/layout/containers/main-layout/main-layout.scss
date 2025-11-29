@@ -9,6 +9,11 @@ mat-sidenav-container {
   flex-grow: 1;
 }
 
+mat-sidenav {
+  background: var(--mat-sys-surface-container);
+  border-right: 1px solid var(--mat-sys-outline-variant);
+}
+
 .toolbar {
   background: var(--toolbar-gradient);
   justify-content: space-between;

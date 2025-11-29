@@ -1,11 +1,21 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
-
-import { routes } from './app.routes';
+import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';
+import { routes } from './routing/app.routes';
+import { provideTransloco } from '@ngneat/transloco';
+import { TRANSLOCO_CONF } from './transloco/transloco-conf';
+import { TranslocoHttpLoader } from './transloco/transloco-loader';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes)
+    provideRouter(
+      routes,
+      withViewTransitions(),
+      withComponentInputBinding(),
+    ),
+    provideTransloco({
+      config: TRANSLOCO_CONF,
+      loader: TranslocoHttpLoader
+    }),
   ]
 };

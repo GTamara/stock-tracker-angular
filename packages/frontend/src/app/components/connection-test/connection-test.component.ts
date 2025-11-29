@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { JsonPipe, AsyncPipe } from '@angular/common';
 import { WebsocketService } from '../../core/services/websocket/websocket';
 import { MatButtonModule } from '@angular/material/button';
-import { ThemeTogglerComponent } from '../../layout/components/theme-toggler/theme-toggler';
+import { ThemeTogglerComponent } from '../../features/settings/components/theme-toggler/theme-toggler';
 
 @Component({
   selector: 'app-connection-test',
@@ -12,9 +12,8 @@ import { ThemeTogglerComponent } from '../../layout/components/theme-toggler/the
 
     MatButtonModule,
 
-    ThemeTogglerComponent,
   ],
-  template: `<app-theme-toggler />
+  template: `
     <div class="status-indicator" [class]="{
         'status-indicator__ok': !(websocketState$ | async)?.code,
 				'status-indicator__error': (websocketState$ | async)?.code,

@@ -31,11 +31,8 @@
   border-radius: initial;
 
   [routerlinkactive].active & {
-    background-color: rgb(230 231 230);
+    background: var(--mat-sys-tertiary-container);
+    color: var(--mat-sys-on-primary-container);
   }
 
 }
-
-
-
-

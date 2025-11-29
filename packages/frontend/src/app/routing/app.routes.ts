@@ -8,11 +8,11 @@ export const routes: Routes = [
   //   redirectTo: ERoute.BACKLOG,
   //   pathMatch: 'full',
   // },
-  // {
-  //   path: ERoute.BOARD,
-  //   loadComponent: () => import('../pages/board/board-page/board-page')
-  //     .then(m => m.BoardPageComponent),
-  // },
+  {
+    path: ERoute.SETTINGS,
+    loadComponent: () => import('../pages/settings-page/settings-page')
+      .then(m => m.SettingsPageComponent),
+  },
   // {
   //   path: ERoute.BACKLOG,
   //   loadComponent: () => import('../pages/backlog/backlog-page/backlog-page')

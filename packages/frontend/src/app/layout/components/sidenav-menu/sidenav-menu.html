@@ -11,4 +11,10 @@
     <span mat-line>Tasks Board</span>
   </button>
   </div>
+  <div routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+  <button mat-button [routerLink]="Eroute.SETTINGS" class="menu__item">
+    <mat-icon mat-list-icon>settings</mat-icon>
+    <span mat-line>Settings</span>
+  </button>
+  </div>
 </mat-nav-list>

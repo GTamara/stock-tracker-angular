@@ -24,81 +24,91 @@ $dark-theme: mat.define-theme((
 ));
 
 // 2. Базовые стили компонентов в контексте html.light / html.dark
-HTML,
-HTML.light {
+html,
+html.light {
   color-scheme: light;
   @include mat.all-component-themes($light-theme);
+  @include mat.system-level-colors($light-theme);
+  @include mat.system-level-typography($light-theme);
 }
 
-HTML.dark {
+html.dark {
   color-scheme: dark;
   @include mat.all-component-themes($dark-theme);
+  @include mat.system-level-colors($dark-theme);
+  @include mat.system-level-typography($dark-theme);
 }
 
 // 3. Варианты цветов тоже в этих же контекстах
 
-HTML .tertiary,
-HTML.light .tertiary {
+html .tertiary,
+html.light .tertiary {
   @include mat.button-color($light-theme, $color-variant: tertiary);
   @include mat.checkbox-color($light-theme, $color-variant: tertiary);
   @include mat.radio-color($light-theme, $color-variant: tertiary);
+  @include mat.slide-toggle-color($light-theme, $color-variant: tertiary);
 }
 
-HTML.dark .tertiary {
+html.dark .tertiary {
   @include mat.button-color($dark-theme, $color-variant: tertiary);
   @include mat.checkbox-color($dark-theme, $color-variant: tertiary);
   @include mat.radio-color($dark-theme, $color-variant: tertiary);
+  @include mat.slide-toggle-color($dark-theme, $color-variant: tertiary);
 }
 
-HTML .primary,
-HTML.light .primary {
+html .primary,
+html.light .primary {
   @include mat.button-color($light-theme, $color-variant: primary);
   @include mat.checkbox-color($light-theme, $color-variant: primary);
   @include mat.radio-color($light-theme, $color-variant: primary);
+  @include mat.slide-toggle-color($light-theme, $color-variant: primary);
 }
 
-HTML.dark .primary {
+html.dark .primary {
   @include mat.button-color($dark-theme, $color-variant: primary);
   @include mat.checkbox-color($dark-theme, $color-variant: primary);
   @include mat.radio-color($dark-theme, $color-variant: primary);
+  @include mat.slide-toggle-color($dark-theme, $color-variant: primary);
 }
 
-HTML .secondary,
-HTML.light .secondary {
+html .secondary,
+html.light .secondary {
   @include mat.button-color($light-theme, $color-variant: secondary);
   @include mat.checkbox-color($light-theme, $color-variant: secondary);
   @include mat.radio-color($light-theme, $color-variant: secondary);
+  @include mat.slide-toggle-color($light-theme, $color-variant: secondary);
 }
 
-HTML.dark .secondary {
+html.dark .secondary {
   @include mat.button-color($dark-theme, $color-variant: secondary);
   @include mat.checkbox-color($dark-theme, $color-variant: secondary);
   @include mat.radio-color($dark-theme, $color-variant: secondary);
+  @include mat.slide-toggle-color($dark-theme, $color-variant: secondary);
 }
 
-HTML .error,
-HTML.light .error {
+html .error,
+html.light .error {
   @include mat.button-color($light-theme, $color-variant: error);
   @include mat.checkbox-color($light-theme, $color-variant: error);
   @include mat.radio-color($light-theme, $color-variant: error);
+  @include mat.slide-toggle-color($light-theme, $color-variant: error);
 }
 
-HTML.dark .error {
+html.dark .error {
   @include mat.button-color($dark-theme, $color-variant: error);
   @include mat.checkbox-color($dark-theme, $color-variant: error);
   @include mat.radio-color($dark-theme, $color-variant: error);
+  @include mat.slide-toggle-color($dark-theme, $color-variant: error);
 }
 
-HTML .neutral,
-HTML.light .neutral {
-  @include mat.button-color($light-theme, $color-variant: primary);
+html .neutral,
+html.light .neutral {
   // поверх переопределяем фон/текст из neutral‑палитры:
   background-color: mat.get-theme-color($light-theme, neutral, 90);
   color: mat.get-theme-color($light-theme, on-surface);
 }
 
-HTML.dark .neutral {
-  @include mat.button-color($dark-theme, $color-variant: primary);
+html.dark .neutral {
   background-color: mat.get-theme-color($dark-theme, neutral, 20);
   color: mat.get-theme-color($dark-theme, on-surface);
 }
@@ -122,6 +132,12 @@ html.light {
 
 html.dark {
   --toolbar-gradient: var(--toolbar-gradient-dark);
+}
+
+mat-sidenav {
+  background: var(--mat-sys-surface-container);
+  border-right: 1px solid var(--mat-sys-outline-variant);
+  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
 }
 
 // // Утилитные классы
