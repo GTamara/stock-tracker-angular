@@ -1,0 +1,46 @@
+:root {
+  --toolbar-gradient-light: linear-gradient(179deg, #abd5bd 0%, #bbcfdd 100%);
+--toolbar-gradient-light: linear-gradient(
+  30deg,
+  #abd5bd 0%,
+  #a8c8d5 25%,
+  #bbcfdd 50%,
+  #a8c8d5 75%,
+  #abd5bd 100%
+);
+
+--toolbar-gradient-light: linear-gradient(
+  30deg,
+  #a8dbbc 0%,        /* Яркий чистый зелёный */
+  #a8c8d5 25%,
+  #bbcfdd 50%,
+  #a8c8d5 75%,
+  #a8dbbc 100%
+);
+--toolbar-gradient-light: linear-gradient(
+  30deg,
+  #abd5bd 0%,
+  #a0c6d2 25%,
+  #b4e0c8 50%,       /* Яркий зелёный в центре */
+  #a0c6d2 75%,
+  #abd5bd 100%
+);
+
+  --toolbar-gradient-dark: linear-gradient(60deg, #2c5282 0%, #2dadae 100%);
+  --toolbar-gradient-dark: linear-gradient(60deg, #1a365d 0%, #234e52 100%);
+  --toolbar-gradient-dark: linear-gradient(60deg, #1e3a5f 0%, #1d8a8c 100%);
+  // --toolbar-gradient-dark: linear-gradient(60deg, #1a365d 0%, #234e52 100%);
+  --toolbar-gradient-dark: radial-gradient(circle at top right, #1e3a5f 0%, #1d8a8c 100%);
+  --toolbar-gradient-dark: linear-gradient(60deg, #1e3a5f 0%, #1a5276 30%, #1d8a8c 70%, #146b6d 100%);
+  --toolbar-gradient-dark: linear-gradient(
+  30deg,
+  #1e3a5f 0%,
+  #1a5276 25%,
+  #1d8a8c 50%,
+  #1a5276 75%,
+  #1e3a5f 100%
+);
+// --toolbar-gradient-dark: linear-gradient(135deg, #1e3a5f 0%, #1d8a8c 100%);
+  --stock-up: #0ca47a; // primary-60 для роста акций
+  --stock-down: #ba1a1a; // error-40 для падения акций
+}

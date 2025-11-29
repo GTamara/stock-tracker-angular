@@ -1,0 +1,145 @@
+@use '@angular/material' as mat;
+@use './themes/theme-lime' as theme_lime;
+@use './themes/theme-turquoise' as theme_turquoise;
+
+@use './colors' as *;
+
+// 1. Две темы: светлая и тёмная, обе на одной палитре
+$light-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: theme_turquoise.$primary-palette,
+    tertiary: theme_turquoise.$tertiary-palette,
+  ),
+  density: (scale: 0),
+));
+
+$dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: theme_lime.$primary-palette,
+    tertiary: theme_lime.$tertiary-palette,
+  ),
+  density: (scale: 0),
+));
+
+// 2. Базовые стили компонентов в контексте html.light / html.dark
+HTML,
+HTML.light {
+  color-scheme: light;
+  @include mat.all-component-themes($light-theme);
+}
+
+HTML.dark {
+  color-scheme: dark;
+  @include mat.all-component-themes($dark-theme);
+}
+
+// 3. Варианты цветов тоже в этих же контекстах
+
+HTML .tertiary,
+HTML.light .tertiary {
+  @include mat.button-color($light-theme, $color-variant: tertiary);
+  @include mat.checkbox-color($light-theme, $color-variant: tertiary);
+  @include mat.radio-color($light-theme, $color-variant: tertiary);
+}
+
+HTML.dark .tertiary {
+  @include mat.button-color($dark-theme, $color-variant: tertiary);
+  @include mat.checkbox-color($dark-theme, $color-variant: tertiary);
+  @include mat.radio-color($dark-theme, $color-variant: tertiary);
+}
+
+HTML .primary,
+HTML.light .primary {
+  @include mat.button-color($light-theme, $color-variant: primary);
+  @include mat.checkbox-color($light-theme, $color-variant: primary);
+  @include mat.radio-color($light-theme, $color-variant: primary);
+}
+
+HTML.dark .primary {
+  @include mat.button-color($dark-theme, $color-variant: primary);
+  @include mat.checkbox-color($dark-theme, $color-variant: primary);
+  @include mat.radio-color($dark-theme, $color-variant: primary);
+}
+
+HTML .secondary,
+HTML.light .secondary {
+  @include mat.button-color($light-theme, $color-variant: secondary);
+  @include mat.checkbox-color($light-theme, $color-variant: secondary);
+  @include mat.radio-color($light-theme, $color-variant: secondary);
+}
+
+HTML.dark .secondary {
+  @include mat.button-color($dark-theme, $color-variant: secondary);
+  @include mat.checkbox-color($dark-theme, $color-variant: secondary);
+  @include mat.radio-color($dark-theme, $color-variant: secondary);
+}
+
+HTML .error,
+HTML.light .error {
+  @include mat.button-color($light-theme, $color-variant: error);
+  @include mat.checkbox-color($light-theme, $color-variant: error);
+  @include mat.radio-color($light-theme, $color-variant: error);
+}
+
+HTML.dark .error {
+  @include mat.button-color($dark-theme, $color-variant: error);
+  @include mat.checkbox-color($dark-theme, $color-variant: error);
+  @include mat.radio-color($dark-theme, $color-variant: error);
+}
+
+HTML .neutral,
+HTML.light .neutral {
+  @include mat.button-color($light-theme, $color-variant: primary);
+  // поверх переопределяем фон/текст из neutral‑палитры:
+  background-color: mat.get-theme-color($light-theme, neutral, 90);
+  color: mat.get-theme-color($light-theme, on-surface);
+}
+
+HTML.dark .neutral {
+  @include mat.button-color($dark-theme, $color-variant: primary);
+  background-color: mat.get-theme-color($dark-theme, neutral, 20);
+  color: mat.get-theme-color($dark-theme, on-surface);
+}
+
+// то же самое для secondary/error
+
+body {
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+html, body {
+  height: 100%;
+}
+
+html.light {
+  --toolbar-gradient: var(--toolbar-gradient-light);
+}
+
+html.dark {
+  --toolbar-gradient: var(--toolbar-gradient-dark);
+}
+
+// // Утилитные классы
+// .stock-up {
+//   color: var(--stock-up);
+//   font-weight: 600;
+// }
+
+// .stock-down {
+//   color: var(--stock-down);
+//   font-weight: 600;
+// }
+
+// .stock-card {
+//   background: var(--mat-sys-surface);
+//   border-radius: 12px;
+//   padding: 16px;
+//   margin: 12px 0;
+//   border-left: 4px solid var(--mat-sys-primary);
+//   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+// }

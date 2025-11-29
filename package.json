@@ -9,7 +9,8 @@
   "scripts": {
     "dev:frontend": "cd packages/frontend && npm start",
     "dev:backend": "cd packages/backend && npm run dev", 
-    "dev:all": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+    "dev:all": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "start": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
   },
   "devDependencies": {
     "concurrently": "^8.2.2"

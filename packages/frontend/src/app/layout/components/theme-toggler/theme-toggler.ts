@@ -1,0 +1,28 @@
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatSlideToggleChange, MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { ThemeService } from '../../../core/services/theme/theme';
+
+@Component({
+  selector: 'app-theme-toggler',
+  imports: [
+    FormsModule,
+
+    MatSlideToggleModule,
+  ],
+  templateUrl: './theme-toggler.html',
+  styleUrl: './theme-toggler.scss',
+})
+export class ThemeTogglerComponent {
+isChecked = false;
+
+  private readonly themeService = inject(ThemeService);
+  currentTheme = this.themeService.currentTheme;
+  isDarkTheme = this.themeService.isDarkTheme;
+
+  handleChange (evt: MatSlideToggleChange): void {
+    console.log('evt', evt)
+    this.themeService.setTheme(evt.checked ? 'dark' : 'light');
+
+  }
+}
