@@ -1,1 +1,110 @@
-<p>dashboard works!</p>
+<app-fin-instrument-card></app-fin-instrument-card>
+
+
+<div class="dashboard">
+  <h1 class="dashboard-title">Финансовый дашборд</h1>
+
+  <div class="widgets-grid">
+    <!-- Российские акции -->
+    <mat-card class="widget-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon primary-color>trending_up</mat-icon>
+          Российские акции
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="instrument-list">
+          <div class="instrument-item" *ngFor="let stock of stocks">
+            <div class="instrument-info">
+              <span class="symbol">{{ stock.symbol }}</span>
+              <span class="name">{{ stock.name }}</span>
+            </div>
+            <div class="instrument-price">
+              <span class="price">{{ formatPrice(stock.price, stock.symbol) }} {{ getUnit(stock) }}</span>
+              <div class="changes">
+                <span class="change-absolute" [class.positive]="stock.change > 0"
+                      [class.negative]="stock.change < 0">
+                  {{ stock.change > 0 ? '+' : '' }}{{ formatPrice(stock.change, stock.symbol) }} {{ getUnit(stock) }}
+                </span>
+                <span class="change-percent" [class.positive]="stock.changePercent > 0"
+                      [class.negative]="stock.changePercent < 0">
+                  ({{ stock.changePercent > 0 ? '+' : '' }}{{ stock.changePercent.toFixed(2) }}%)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Курсы валют -->
+    <mat-card class="widget-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>currency_exchange</mat-icon>
+          Курсы валют
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="instrument-list">
+          <div class="instrument-item" *ngFor="let currency of currencies">
+            <div class="instrument-info">
+              <span class="symbol">{{ currency.symbol }}</span>
+              <span class="name">{{ currency.name }}</span>
+            </div>
+            <div class="instrument-price">
+              <span class="price">{{ formatPrice(currency.price) }} {{ getUnit(currency) }}</span>
+              <div class="changes">
+                <span class="change-absolute" [class.positive]="currency.change > 0"
+                      [class.negative]="currency.change < 0">
+                  {{ currency.change > 0 ? '+' : '' }}{{ formatPrice(currency.change) }} {{ getUnit(currency) }}
+                </span>
+                <span class="change-percent" [class.positive]="currency.changePercent > 0"
+                      [class.negative]="currency.changePercent < 0">
+                  ({{ currency.changePercent > 0 ? '+' : '' }}{{ currency.changePercent.toFixed(2) }}%)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Сырьевой рынок -->
+    <mat-card class="widget-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>local_gas_station</mat-icon>
+          Сырьевой рынок
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="instrument-list">
+          <div class="instrument-item" *ngFor="let commodity of commodities">
+            <div class="instrument-info">
+              <span class="symbol">{{ commodity.symbol }}</span>
+              <span class="name">{{ commodity.name }}</span>
+            </div>
+            <div class="instrument-price">
+              <span class="price">{{ formatPrice(commodity.price) }} $/{{ commodity.unit }}</span>
+              <div class="changes">
+                <span class="change-absolute" [class.positive]="commodity.change > 0"
+                      [class.negative]="commodity.change < 0">
+                  {{ commodity.change > 0 ? '+' : '' }}{{ formatPrice(commodity.change) }} $
+                </span>
+                <span class="change-percent" [class.positive]="commodity.changePercent > 0"
+                      [class.negative]="commodity.changePercent < 0">
+                  ({{ commodity.changePercent > 0 ? '+' : '' }}{{ commodity.changePercent.toFixed(2) }}%)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

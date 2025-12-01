@@ -1,28 +1,19 @@
-@let currentLanguage = currentLang();
+@let currentLang = currentLanguage();
 
-<div class="header__lang-container languages">
-  <ul class="languages__list">
-    @for (item of completeLanguageList; track $index) {
-    <li class="languages__item">
-      <ng-container *ngTemplateOutlet="languageTemplate; context: { lang: item }"></ng-container>
-    </li>
-    }
+<mat-button-toggle-group name="languages" aria-label="change language" [value]="currentLang">
+  @for (lang of completeLanguageList; track $index) {
+  <mat-button-toggle
+    [value]="lang"
+    [attr.aria-current]="currentLang === lang ? 'true' : 'false'"
+    [attr.aria-label]="'Переключить на ' + (lang | languageName)"
+    (change)="switchLanguage($event)"
+  >
+    <div class="language-btn">
+      <img [src]="'images/flags/' + lang + '.png'" role="presentation" />
+      <span>{{ lang.toString().trim() | titlecase }}</span>
+    </div>
 
-  </ul>
-</div>
+  </mat-button-toggle>
+  }
+</mat-button-toggle-group>
 
-<ng-template #languageTemplate let-lang="lang">
-    <button
-        matButton
-        class="languages__btn"
-        [class]="{active: currentLanguage === lang}"
-        (click)="switchLanguage(lang)"
-    >
-        <img
-            [src]="'images/flags/' + lang + '.png'"
-            [alt]="lang"
-            class="languages__icon"
-        />
-        {{ lang.trim() | titlecase }}
-    </button>
-</ng-template>

@@ -1,48 +1,41 @@
-import { computed, Injectable, signal, WritableSignal } from '@angular/core';
-
-export type Theme = 'light' | 'dark';
-
+import { computed, Injectable, Signal, signal, WritableSignal } from '@angular/core';
+import { isTheme, Theme } from './theme-types';
 @Injectable({
   providedIn: 'root',
 })
 export class ThemeService {
 
-  private readonly themeKey = 'stock-tracker-theme';
-  currentTheme: WritableSignal<Theme> = signal(this.getSavedTheme());
-  isDarkTheme = computed(() => this.currentTheme() === 'dark');
+  private readonly themeStorageKey = 'stock-tracker-theme';
+  private readonly _currentTheme: WritableSignal<Theme> = signal(this.getSavedTheme());
+
+
+  // Public signals
+  readonly currentTheme: Signal<Theme> = this._currentTheme.asReadonly();
+  readonly isDarkTheme: Signal<boolean> = computed(() => this._currentTheme() === 'dark');
+
 
   private getSavedTheme(): Theme {
     let theme: Theme = 'light';
-    const savedTheme = localStorage.getItem(this.themeKey);
+    const savedTheme = localStorage.getItem(this.themeStorageKey);
 
     if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
       theme = 'dark';
     }
 
-    if (savedTheme && this.isTheme(savedTheme)) {
+    if (savedTheme && isTheme(savedTheme)) {
       theme = savedTheme;
     }
 
-    this.applyTheme(theme);
     return theme;
   }
 
-  private isTheme(value: string): value is Theme {
-    return value === 'light' || value === 'dark';
-  }
-
   private saveTheme(theme: Theme): void {
-    localStorage.setItem(this.themeKey, theme);
-  }
-
-  private applyTheme(theme: Theme): void {
-    document.documentElement.classList.remove('dark', 'light');
-    document.documentElement.classList.add(theme);
+    localStorage.setItem(this.themeStorageKey, theme);
   }
 
   setTheme(theme: Theme): void {
-    this.currentTheme.set(theme);
+    this._currentTheme.set(theme);
     this.saveTheme(theme);
-    this.applyTheme(theme);
   }
+
 }

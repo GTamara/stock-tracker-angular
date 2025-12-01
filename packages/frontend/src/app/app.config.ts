@@ -1,4 +1,7 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+// кастомный загрузчик переводов, который отвечает за загрузку JSON-файлов с переводами для Transloco
+// Transloco не знает, откуда брать переводы (файловая система, API, база данных). Этот класс сообщает ему как это делать.
+
+import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';
 import { routes } from './routing/app.routes';
 import { provideTransloco } from '@ngneat/transloco';
@@ -17,5 +20,6 @@ export const appConfig: ApplicationConfig = {
       config: TRANSLOCO_CONF,
       loader: TranslocoHttpLoader
     }),
+    { provide: LOCALE_ID, useValue: 'ru-RU' } // или 'en-US'
   ]
 };

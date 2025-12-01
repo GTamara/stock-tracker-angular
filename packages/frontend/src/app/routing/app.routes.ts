@@ -3,11 +3,16 @@ import { ERoute } from './types';
 
 export const routes: Routes = [
 
-  // {
-  //   path: '',
-  //   redirectTo: ERoute.BACKLOG,
-  //   pathMatch: 'full',
-  // },
+  {
+    path: '',
+    redirectTo: ERoute.BOARD,
+    pathMatch: 'full',
+  },
+    {
+    path: ERoute.BOARD,
+    loadComponent: () => import('../pages/dashboard-page/dashboard-page')
+      .then(m => m.DashboardPageComponent),
+  },
   {
     path: ERoute.SETTINGS,
     loadComponent: () => import('../pages/settings-page/settings-page')

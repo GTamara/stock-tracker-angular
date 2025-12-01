@@ -8,23 +8,24 @@
 
 .settings-card {
   max-width: 600px;
-  margin: 16px;
 }
 
 .setting-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 0;
+  padding: 1rem 0;
 }
 
 .setting-info h3 {
   margin: 0 0 4px 0;
-  font-weight: 500;
+  font-weight: var(--mat-sys-label-large-weight);
 }
 
 .setting-info p {
   margin: 0;
-  color: rgba(0, 0, 0, 0.6);
+  color: var(--mat-sys-on-tertiary-fixed-variant);
+  color: var(--mat-sys-on-tertiary-container);
+  opacity: 0.7;
   font-size: 14px;
 }

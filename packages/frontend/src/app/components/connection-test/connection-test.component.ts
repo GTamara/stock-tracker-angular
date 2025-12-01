@@ -37,11 +37,11 @@ import { ThemeTogglerComponent } from '../../features/settings/components/theme-
     <button (click)="unsubscribe(['SBER'])">Unsubscribe from SBER</button>
     <button (click)="reconnect()">Reconnect</button>
     <button (click)="disconnect()">Discoтnect</button>
-  <button mat-flat-button class="Primary">Primary</button>
-  <button mat-flat-button class="tertiary">Tertiary</button>
-  <button mat-flat-button class="secondary">secondary</button>
-  <button mat-flat-button class="error">Error</button>
-  <button mat-flat-button class="neutral">neutral</button>
+  <button mat-flat-button primary-color>Primary</button>
+  <button mat-flat-button tertiary-color>Tertiary</button>
+  <button mat-flat-button secondary-color>secondary</button>
+  <button mat-flat-button error-color>Error</button>
+  <button mat-flat-button neutral-color>neutral</button>
 
     @if (lastMessage(); as message) {
       <pre>Last message: {{ message | json }}</pre>

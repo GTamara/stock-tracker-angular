@@ -1,18 +1,23 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Signal, signal } from '@angular/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
-import { NgTemplateOutlet, TitleCasePipe } from '@angular/common';
+import { TitleCasePipe } from '@angular/common';
 import { TranslocoService } from '@ngneat/transloco';
 import { TRANSLOCO_CONF } from '../../../../transloco/transloco-conf';
+import { LanguageNamePipe } from '../../../../ui/pipes/language-name/language-name-pipe';
+import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
+import { LanguageService } from '../../../../core/services/language/language';
+import { AVAILABLE_LANGUAGES, Language } from '../../../../transloco/transloco-types';
 
 @Component({
   selector: 'app-lang-control',
   imports: [
     MatMenuModule,
     MatIconModule,
+    MatButtonToggleModule,
 
     TitleCasePipe,
-    NgTemplateOutlet,
+    LanguageNamePipe,
   ],
   templateUrl: './language-control.html',
   styleUrl: './language-control.scss',
@@ -20,14 +25,16 @@ import { TRANSLOCO_CONF } from '../../../../transloco/transloco-conf';
 })
 export class LanguageControlComponent {
 
-  private transloco = inject(TranslocoService);
 
-  completeLanguageList = TRANSLOCO_CONF.availableLangs;
-  currentLang = signal(this.transloco.getActiveLang());
+  private languageService = inject(LanguageService);
 
-  switchLanguage(lang: string) {
-    this.transloco.setActiveLang(lang);
-    this.currentLang.set(lang);
+  completeLanguageList = AVAILABLE_LANGUAGES;
+  currentLanguage: Signal<Language | null> = this.languageService.currentLanguage;
+
+
+  switchLanguage(lang: MatButtonToggleChange) {
+    console.log('switchLanguage', lang);
+    this.languageService.setLanguage(lang.value);
   }
 
 }

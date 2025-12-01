@@ -5,115 +5,136 @@
 @use './colors' as *;
 
 // 1. Две темы: светлая и тёмная, обе на одной палитре
-$light-theme: mat.define-theme((
-  color: (
-    theme-type: light,
-    primary: theme_turquoise.$primary-palette,
-    tertiary: theme_turquoise.$tertiary-palette,
-  ),
-  density: (scale: 0),
-));
+$light-theme: mat.define-theme((color: (theme-type: light,
+        primary: theme_turquoise.$primary-palette,
+        tertiary: theme_turquoise.$tertiary-palette,
+      ),
+      density: (scale: 0),
+    ));
 
-$dark-theme: mat.define-theme((
-  color: (
-    theme-type: dark,
-    primary: theme_lime.$primary-palette,
-    tertiary: theme_lime.$tertiary-palette,
-  ),
-  density: (scale: 0),
-));
+$dark-theme: mat.define-theme((color: (theme-type: dark,
+        primary: theme_turquoise.$primary-palette,
+        tertiary: theme_lime.$tertiary-palette,
+      ),
+      density: (scale: 0),
+    ));
 
 // 2. Базовые стили компонентов в контексте html.light / html.dark
-html,
-html.light {
+:root,
+:root.light {
   color-scheme: light;
   @include mat.all-component-themes($light-theme);
   @include mat.system-level-colors($light-theme);
   @include mat.system-level-typography($light-theme);
 }
 
-html.dark {
+:root.dark {
   color-scheme: dark;
   @include mat.all-component-themes($dark-theme);
   @include mat.system-level-colors($dark-theme);
   @include mat.system-level-typography($dark-theme);
 }
 
-// 3. Варианты цветов тоже в этих же контекстах
-
-html .tertiary,
-html.light .tertiary {
-  @include mat.button-color($light-theme, $color-variant: tertiary);
-  @include mat.checkbox-color($light-theme, $color-variant: tertiary);
-  @include mat.radio-color($light-theme, $color-variant: tertiary);
-  @include mat.slide-toggle-color($light-theme, $color-variant: tertiary);
+:root,
+:root.light {
+  [tertiary-color] {
+    @include mat.button-color($light-theme, $color-variant: tertiary);
+    @include mat.checkbox-color($light-theme, $color-variant: tertiary);
+    @include mat.radio-color($light-theme, $color-variant: tertiary);
+    @include mat.slide-toggle-color($light-theme, $color-variant: tertiary);
+    @include mat.slider-color($light-theme, $color-variant: tertiary);
+  }
 }
 
-html.dark .tertiary {
-  @include mat.button-color($dark-theme, $color-variant: tertiary);
-  @include mat.checkbox-color($dark-theme, $color-variant: tertiary);
-  @include mat.radio-color($dark-theme, $color-variant: tertiary);
-  @include mat.slide-toggle-color($dark-theme, $color-variant: tertiary);
+:root.dark {
+  [tertiary-color] {
+    @include mat.button-color($dark-theme, $color-variant: tertiary);
+    @include mat.checkbox-color($dark-theme, $color-variant: tertiary);
+    @include mat.radio-color($dark-theme, $color-variant: tertiary);
+    @include mat.slide-toggle-color($dark-theme, $color-variant: tertiary);
+    @include mat.slider-color($dark-theme, $color-variant: tertiary);
+  }
 }
 
-html .primary,
-html.light .primary {
-  @include mat.button-color($light-theme, $color-variant: primary);
-  @include mat.checkbox-color($light-theme, $color-variant: primary);
-  @include mat.radio-color($light-theme, $color-variant: primary);
-  @include mat.slide-toggle-color($light-theme, $color-variant: primary);
+:root,
+:root.light {
+  [primary-color] {
+    @include mat.button-color($light-theme, $color-variant: primary);
+    @include mat.checkbox-color($light-theme, $color-variant: primary);
+    @include mat.radio-color($light-theme, $color-variant: primary);
+    @include mat.slide-toggle-color($light-theme, $color-variant: primary);
+    @include mat.slider-color($light-theme, $color-variant: primary);
+  }
 }
 
-html.dark .primary {
-  @include mat.button-color($dark-theme, $color-variant: primary);
-  @include mat.checkbox-color($dark-theme, $color-variant: primary);
-  @include mat.radio-color($dark-theme, $color-variant: primary);
-  @include mat.slide-toggle-color($dark-theme, $color-variant: primary);
+html.dark {
+  [primary-color] {
+    @include mat.button-color($dark-theme, $color-variant: primary);
+    @include mat.checkbox-color($dark-theme, $color-variant: primary);
+    @include mat.radio-color($dark-theme, $color-variant: primary);
+    @include mat.slide-toggle-color($dark-theme, $color-variant: primary);
+    @include mat.slider-color($dark-theme, $color-variant: primary);
+  }
 }
 
-html .secondary,
-html.light .secondary {
-  @include mat.button-color($light-theme, $color-variant: secondary);
-  @include mat.checkbox-color($light-theme, $color-variant: secondary);
-  @include mat.radio-color($light-theme, $color-variant: secondary);
-  @include mat.slide-toggle-color($light-theme, $color-variant: secondary);
+:root,
+:root.light {
+  [secondary-color] {
+    @include mat.button-color($light-theme, $color-variant: secondary);
+    @include mat.checkbox-color($light-theme, $color-variant: secondary);
+    @include mat.radio-color($light-theme, $color-variant: secondary);
+    @include mat.slide-toggle-color($light-theme, $color-variant: secondary);
+    @include mat.slider-color($light-theme, $color-variant: secondary);
+  }
+
 }
 
-html.dark .secondary {
-  @include mat.button-color($dark-theme, $color-variant: secondary);
-  @include mat.checkbox-color($dark-theme, $color-variant: secondary);
-  @include mat.radio-color($dark-theme, $color-variant: secondary);
-  @include mat.slide-toggle-color($dark-theme, $color-variant: secondary);
+:root.dark {
+  [secondary-color] {
+    @include mat.button-color($dark-theme, $color-variant: secondary);
+    @include mat.checkbox-color($dark-theme, $color-variant: secondary);
+    @include mat.radio-color($dark-theme, $color-variant: secondary);
+    @include mat.slide-toggle-color($dark-theme, $color-variant: secondary);
+    @include mat.slider-color($dark-theme, $color-variant: secondary);
+  }
 }
 
-html .error,
-html.light .error {
-  @include mat.button-color($light-theme, $color-variant: error);
-  @include mat.checkbox-color($light-theme, $color-variant: error);
-  @include mat.radio-color($light-theme, $color-variant: error);
-  @include mat.slide-toggle-color($light-theme, $color-variant: error);
+:root,
+:root.light {
+  [error-color] {
+    @include mat.button-color($light-theme, $color-variant: error);
+    @include mat.checkbox-color($light-theme, $color-variant: error);
+    @include mat.radio-color($light-theme, $color-variant: error);
+    @include mat.slide-toggle-color($light-theme, $color-variant: error);
+    @include mat.slider-color($light-theme, $color-variant: error);
+  }
 }
 
-html.dark .error {
-  @include mat.button-color($dark-theme, $color-variant: error);
-  @include mat.checkbox-color($dark-theme, $color-variant: error);
-  @include mat.radio-color($dark-theme, $color-variant: error);
-  @include mat.slide-toggle-color($dark-theme, $color-variant: error);
+:root.dark {
+  [error-color] {
+    @include mat.button-color($dark-theme, $color-variant: error);
+    @include mat.checkbox-color($dark-theme, $color-variant: error);
+    @include mat.radio-color($dark-theme, $color-variant: error);
+    @include mat.slide-toggle-color($dark-theme, $color-variant: error);
+    @include mat.slider-color($dark-theme, $color-variant: error);
+  }
 }
 
-html .neutral,
-html.light .neutral {
-  // поверх переопределяем фон/текст из neutral‑палитры:
-  background-color: mat.get-theme-color($light-theme, neutral, 90);
-  color: mat.get-theme-color($light-theme, on-surface);
+:root,
+:root.light {
+  [neutral-color] {
+    // поверх переопределяем фон/текст из neutral‑палитры:
+    background-color: mat.get-theme-color($light-theme, neutral, 90);
+    color: mat.get-theme-color($light-theme, on-surface);
+  }
 }
 
-html.dark .neutral {
-  background-color: mat.get-theme-color($dark-theme, neutral, 20);
-  color: mat.get-theme-color($dark-theme, on-surface);
+html.dark {
+  [neutral-color] {
+    background-color: mat.get-theme-color($dark-theme, neutral, 20);
+    color: mat.get-theme-color($dark-theme, on-surface);
+  }
 }
-
-// то же самое для secondary/error
 
 body {
   background: var(--mat-sys-surface);
@@ -122,40 +143,31 @@ body {
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
-html, body {
+html,
+body {
   height: 100%;
 }
 
+html,
 html.light {
   --toolbar-gradient: var(--toolbar-gradient-light);
+  --stock-up: var(--stock-up-light);
+  --stock-down: #{mat.get-theme-color($light-theme, error, 30)};
+  --primary-90: #{mat.get-theme-color($light-theme, primary, 90)};
+
+  [primary-color] {
+    --icon-primary-color: #{mat.get-theme-color($light-theme, primary, 60)};
+  }
+
 }
 
 html.dark {
   --toolbar-gradient: var(--toolbar-gradient-dark);
+  --stock-up: var(--stock-up-dark);
+  --stock-down: #{mat.get-theme-color($dark-theme, error, 80)};
+  --primary-90: #{mat.get-theme-color($dark-theme, primary, 90)};
+
+  [primary-color] {
+    --icon-primary-color: #{mat.get-theme-color($dark-theme, primary, 95)};
+  }
 }
-
-mat-sidenav {
-  background: var(--mat-sys-surface-container);
-  border-right: 1px solid var(--mat-sys-outline-variant);
-  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
-}
-
-// // Утилитные классы
-// .stock-up {
-//   color: var(--stock-up);
-//   font-weight: 600;
-// }
-
-// .stock-down {
-//   color: var(--stock-down);
-//   font-weight: 600;
-// }
-
-// .stock-card {
-//   background: var(--mat-sys-surface);
-//   border-radius: 12px;
-//   padding: 16px;
-//   margin: 12px 0;
-//   border-left: 4px solid var(--mat-sys-primary);
-//   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-// }

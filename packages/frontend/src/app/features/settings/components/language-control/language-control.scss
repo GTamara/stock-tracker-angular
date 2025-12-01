@@ -1,61 +1,24 @@
-.header {
-  &__lang-container {
-        position: relative;
-        display: flex;
-        justify-content: space-between;
-        flex-direction: column;
-    }
+.language-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 0.87rem;
+  border-radius: var(--mat-sys-corner-extra-small);
+  transition: all 0.2s var(--mat-sys-standard-easing);
+  cursor: pointer;
+  color: var(--mat-sys-on-surface);
+  position: relative;
 }
 
-.languages {
-    &__list {
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: flex-end;
-        margin: 0;
-        padding: 0;
 
-        // @include mobile-menu {
-        //     display: none;
-        // }
-    }
-
-    &__item {
-        list-style: none;
-
-        &:not(:first-child) {
-            margin-inline-start: 15px;
-        }
-    }
-
+// Адаптивность
+@media (max-width: 768px) {
+  .languages {
     &__btn {
-        font-weight: 400;
-        background-color: transparent;
-        border: none;
-        padding: 0;
-        text-transform: uppercase;
-        opacity: 0.9;
-        font-size: 1.0rem;
-
-        &.active {
-            text-decoration: underline;
-            opacity: 1;
-            font-weight: 600;
-        }
+      padding: 6px 8px;
+      font-size: 0.81rem;
     }
-
-    &__icon {
-        margin-inline-end: 2px;
-        color: inherit;
-        height: 15px;
-    }
-
-    &__dropdown-icon {
-        order: 1;
-    }
-
-    &__key {
-        text-transform: uppercase;
-        color: white;
-    }
+  }
 }
