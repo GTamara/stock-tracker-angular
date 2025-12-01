@@ -6,36 +6,16 @@
           <mat-icon>trending_up</mat-icon>
           Российские акции
         </mat-card-title>
-        <button mat-icon-button [matMenuTriggerFor]="stocksMenu">
-          <mat-icon>sort</mat-icon>
-        </button>
-        <mat-menu #stocksMenu="matMenu">
-          <button mat-menu-item (click)="changeSort('stocks', 'symbol')">
-            <mat-icon>{{ getSortIcon('stocks', 'symbol') }}</mat-icon>
-            <span>По инструменту</span>
-          </button>
-          <button mat-menu-item (click)="changeSort('stocks', 'price')">
-            <mat-icon>{{ getSortIcon('stocks', 'price') }}</mat-icon>
-            <span>По цене</span>
-          </button>
-          <button mat-menu-item (click)="changeSort('stocks', 'change')">
-            <mat-icon>{{ getSortIcon('stocks', 'change') }}</mat-icon>
-            <span>По изменению</span>
-          </button>
-          <button mat-menu-item (click)="changeSort('stocks', 'changePercent')">
-            <mat-icon>{{ getSortIcon('stocks', 'changePercent') }}</mat-icon>
-            <span>По изменению %</span>
-          </button>
-          <button mat-menu-item (click)="changeSort('stocks', 'volume')">
-            <mat-icon>{{ getSortIcon('stocks', 'volume') }}</mat-icon>
-            <span>По объему</span>
-          </button>
-        </mat-menu>
+        <app-filter-menu
+          [fields]="fields"
+          (changeSort)="sortData($event)"
+        ></app-filter-menu>
       </mat-card-header>
 
       <mat-card-content>
         <div class="instrument-list">
-          <div class="instrument-item" *ngFor="let stock of sortedStocks">
+          @for (stock of sortedDataSubj | async; track $index) {
+          <div class="instrument-item">
             <!-- остальной код без изменений -->
             <div class="instrument-info">
               <span class="symbol">{{ stock.symbol }}</span>
@@ -55,6 +35,8 @@
               </div>
             </div>
           </div>
+          }
+
         </div>
       </mat-card-content>
     </mat-card>

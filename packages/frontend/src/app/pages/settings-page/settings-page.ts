@@ -3,14 +3,19 @@ import { ThemeTogglerComponent } from '../../features/settings/components/theme-
 import { LanguageControlComponent } from '../../features/settings/components/language-control/language-control';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-settings-page',
   imports: [
     ThemeTogglerComponent,
     LanguageControlComponent,
+
     MatCardModule,
     MatDividerModule,
+    MatIconModule,
+    MatButtonToggleModule,
   ],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.scss',
