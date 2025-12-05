@@ -23,4 +23,24 @@ export class SidenavMenuComponent {
 
   Eroute = ERoute;
 
+  menuItems = [
+    {
+      route: ERoute.BOARD,
+      title: 'Dashboard',
+      icon: 'grid_view',
+      exact: true,
+    },
+    {
+      route: ERoute.SETTINGS,
+      title: 'Settings',
+      icon: 'settings',
+      exact: true
+    },
+    {
+      route: ERoute.THEME_TEST,
+      title: 'Theme Test',
+      icon: 'palette',
+      exact: true }
+  ];
+
 }

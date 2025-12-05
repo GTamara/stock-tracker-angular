@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, OnDestroy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -8,7 +8,6 @@ import { RouterOutlet } from '@angular/router';
 import {MediaMatcher} from '@angular/cdk/layout';
 import { MatListModule } from '@angular/material/list';
 import { SidenavMenuComponent } from '../../components/sidenav-menu/sidenav-menu';
-import { ConnectionTestComponent } from '../../../components/connection-test/connection-test.component';
 
 @Component({
   selector: 'app-main-layout',
@@ -22,13 +21,12 @@ import { ConnectionTestComponent } from '../../../components/connection-test/con
     MatListModule,
 
     SidenavMenuComponent,
-    ConnectionTestComponent,
   ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class MainLayoutComponent {
+export class MainLayoutComponent implements OnDestroy {
  protected readonly isMobile = signal(true);
 
   private readonly _mobileQuery: MediaQueryList;

@@ -9,7 +9,7 @@ export interface WebSocketState {
   lastMessage: any;
   error: string | null;
   subscribedStocks: string[];
-  stockPrices: { [symbol: string]: number };
+  stockPrices: Record<string, number>;
 }
 
 const initialState: WebSocketState = {

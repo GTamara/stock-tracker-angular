@@ -1,0 +1,12 @@
+{
+  "beautify.config": {
+    "indent_size": 2,
+    "indent_char": " ",
+    "wrap_attributes": "force-expand-multiline",
+    "wrap_attributes_indent_size": 2
+  },
+  "[html]": {
+    "editor.defaultFormatter": "HookyQR.beautify"
+  },
+  "editor.formatOnSave": true
+}

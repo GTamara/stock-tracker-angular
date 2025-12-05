@@ -4,6 +4,8 @@
 
 @use './colors' as *;
 
+/*  ------- Настройки темы -------  */
+
 // 1. Две темы: светлая и тёмная, обе на одной палитре
 $light-theme: mat.define-theme((color: (theme-type: light,
         primary: theme_turquoise.$primary-palette,
@@ -19,45 +21,19 @@ $dark-theme: mat.define-theme((color: (theme-type: dark,
       density: (scale: 0),
     ));
 
-// 2. Базовые стили компонентов в контексте html.light / html.dark
 :root,
 :root.light {
+  // базовые настройки кастомной темы
   color-scheme: light;
   @include mat.all-component-themes($light-theme);
   @include mat.system-level-colors($light-theme);
   @include mat.system-level-typography($light-theme);
-}
 
-:root.dark {
-  color-scheme: dark;
-  @include mat.all-component-themes($dark-theme);
-  @include mat.system-level-colors($dark-theme);
-  @include mat.system-level-typography($dark-theme);
-}
+  @include mat.progress-spinner-overrides(
+    (active-indicator-color: var(---mat-snack-bar-button-color))
+  );
 
-:root,
-:root.light {
-  [tertiary-color] {
-    @include mat.button-color($light-theme, $color-variant: tertiary);
-    @include mat.checkbox-color($light-theme, $color-variant: tertiary);
-    @include mat.radio-color($light-theme, $color-variant: tertiary);
-    @include mat.slide-toggle-color($light-theme, $color-variant: tertiary);
-    @include mat.slider-color($light-theme, $color-variant: tertiary);
-  }
-}
-
-:root.dark {
-  [tertiary-color] {
-    @include mat.button-color($dark-theme, $color-variant: tertiary);
-    @include mat.checkbox-color($dark-theme, $color-variant: tertiary);
-    @include mat.radio-color($dark-theme, $color-variant: tertiary);
-    @include mat.slide-toggle-color($dark-theme, $color-variant: tertiary);
-    @include mat.slider-color($dark-theme, $color-variant: tertiary);
-  }
-}
-
-:root,
-:root.light {
+  // Переопределение стилей компонентов
   [primary-color] {
     @include mat.button-color($light-theme, $color-variant: primary);
     @include mat.checkbox-color($light-theme, $color-variant: primary);
@@ -65,20 +41,7 @@ $dark-theme: mat.define-theme((color: (theme-type: dark,
     @include mat.slide-toggle-color($light-theme, $color-variant: primary);
     @include mat.slider-color($light-theme, $color-variant: primary);
   }
-}
 
-html.dark {
-  [primary-color] {
-    @include mat.button-color($dark-theme, $color-variant: primary);
-    @include mat.checkbox-color($dark-theme, $color-variant: primary);
-    @include mat.radio-color($dark-theme, $color-variant: primary);
-    @include mat.slide-toggle-color($dark-theme, $color-variant: primary);
-    @include mat.slider-color($dark-theme, $color-variant: primary);
-  }
-}
-
-:root,
-:root.light {
   [secondary-color] {
     @include mat.button-color($light-theme, $color-variant: secondary);
     @include mat.checkbox-color($light-theme, $color-variant: secondary);
@@ -87,20 +50,27 @@ html.dark {
     @include mat.slider-color($light-theme, $color-variant: secondary);
   }
 
-}
+  [tertiary-color] {
+    @include mat.button-color($light-theme, $color-variant: tertiary);
+    @include mat.checkbox-color($light-theme, $color-variant: tertiary);
+    @include mat.radio-color($light-theme, $color-variant: tertiary);
+    @include mat.slide-toggle-color($light-theme, $color-variant: tertiary);
+    @include mat.slider-color($light-theme, $color-variant: tertiary);
 
-:root.dark {
-  [secondary-color] {
-    @include mat.button-color($dark-theme, $color-variant: secondary);
-    @include mat.checkbox-color($dark-theme, $color-variant: secondary);
-    @include mat.radio-color($dark-theme, $color-variant: secondary);
-    @include mat.slide-toggle-color($dark-theme, $color-variant: secondary);
-    @include mat.slider-color($dark-theme, $color-variant: secondary);
+    // Икон‑кнопки (mat-icon-button)
+    @include mat.icon-button-overrides((icon-color: var(--mat-sys-tertiary),
+      ripple-color: var(--mat-sys-on-tertiary-container),
+      // при необходимости — hover/focus/pressed state-layer-цвета:
+      state-layer-color: var(--mat-sys-tertiary),
+    ));
   }
-}
 
-:root,
-:root.light {
+  [neutral-color] {
+    // поверх переопределяем фон/текст из neutral‑палитры:
+    background-color: mat.get-theme-color($light-theme, neutral, 90);
+    color: mat.get-theme-color($light-theme, on-surface);
+  }
+
   [error-color] {
     @include mat.button-color($light-theme, $color-variant: error);
     @include mat.checkbox-color($light-theme, $color-variant: error);
@@ -111,28 +81,58 @@ html.dark {
 }
 
 :root.dark {
+  // базовые настройки кастомной темы
+  color-scheme: dark;
+  @include mat.all-component-themes($dark-theme);
+  @include mat.system-level-colors($dark-theme);
+  @include mat.system-level-typography($dark-theme);
+
+  @include mat.progress-spinner-overrides((active-indicator-color: var(--mat-sys-tertiary)));
+
+  // Переопределение стилей компонентов
+  [primary-color] {
+    @include mat.button-color($dark-theme, $color-variant: primary);
+    @include mat.checkbox-color($dark-theme, $color-variant: primary);
+    @include mat.radio-color($dark-theme, $color-variant: primary);
+    @include mat.slide-toggle-color($dark-theme, $color-variant: primary);
+    @include mat.slider-color($dark-theme, $color-variant: primary);
+  }
+
+  [secondary-color] {
+    @include mat.button-color($dark-theme, $color-variant: secondary);
+    @include mat.checkbox-color($dark-theme, $color-variant: secondary);
+    @include mat.radio-color($dark-theme, $color-variant: secondary);
+    @include mat.slide-toggle-color($dark-theme, $color-variant: secondary);
+    @include mat.slider-color($dark-theme, $color-variant: secondary);
+  }
+
+  [tertiary-color] {
+    @include mat.button-color($dark-theme, $color-variant: tertiary);
+    @include mat.checkbox-color($dark-theme, $color-variant: tertiary);
+    @include mat.radio-color($dark-theme, $color-variant: tertiary);
+    @include mat.slide-toggle-color($dark-theme, $color-variant: tertiary);
+    @include mat.slider-color($dark-theme, $color-variant: tertiary);
+
+    // Икон‑кнопки (mat-icon-button)
+    @include mat.icon-button-overrides((icon-color: var(--mat-sys-tertiary),
+      ripple-color: var(--mat-sys-on-tertiary-container),
+      // при необходимости — hover/focus/pressed state-layer-цвета:
+      state-layer-color: var(--mat-sys-tertiary),
+      disabled-state-layer-color: var(--mat-sys-on-surface),
+    ));
+  }
+
+  [neutral-color] {
+    background-color: mat.get-theme-color($dark-theme, neutral, 20);
+    color: mat.get-theme-color($dark-theme, on-surface);
+  }
+
   [error-color] {
     @include mat.button-color($dark-theme, $color-variant: error);
     @include mat.checkbox-color($dark-theme, $color-variant: error);
     @include mat.radio-color($dark-theme, $color-variant: error);
     @include mat.slide-toggle-color($dark-theme, $color-variant: error);
     @include mat.slider-color($dark-theme, $color-variant: error);
-  }
-}
-
-:root,
-:root.light {
-  [neutral-color] {
-    // поверх переопределяем фон/текст из neutral‑палитры:
-    background-color: mat.get-theme-color($light-theme, neutral, 90);
-    color: mat.get-theme-color($light-theme, on-surface);
-  }
-}
-
-html.dark {
-  [neutral-color] {
-    background-color: mat.get-theme-color($dark-theme, neutral, 20);
-    color: mat.get-theme-color($dark-theme, on-surface);
   }
 }
 
@@ -156,8 +156,10 @@ html.light {
   --primary-90: #{mat.get-theme-color($light-theme, primary, 90)};
 
   [primary-color] {
-    --icon-primary-color: #{mat.get-theme-color($light-theme, primary, 60)};
+    color: #{mat.get-theme-color($light-theme, primary, 60)};
   }
+
+  --app-title-gradient: var(--app-title-gradient-light);
 
 }
 
@@ -168,6 +170,8 @@ html.dark {
   --primary-90: #{mat.get-theme-color($dark-theme, primary, 90)};
 
   [primary-color] {
-    --icon-primary-color: #{mat.get-theme-color($dark-theme, primary, 95)};
+    color: #{mat.get-theme-color($dark-theme, primary, 95)};
   }
+
+  --app-title-gradient: var(--app-title-gradient-light);
 }

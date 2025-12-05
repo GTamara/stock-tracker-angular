@@ -1,5 +1,5 @@
 // кастомный загрузчик переводов, который отвечает за загрузку JSON-файлов с переводами для Transloco
-// Transloco не знает, откуда брать переводы (файловая система, API, база данных). Этот класс сообщает ему как это делать.
+// нужен, т.к. Transloco не знает, откуда брать переводы (файловая система, API, база данных). Этот класс сообщает ему как это делать.
 
 import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ComponentStore } from '@ngrx/component-store';
-import { FinancialInstrument } from '../../../../ui/types/fin-instrument-types';
+import { FinancialInstrument } from '../../../../core/models/financial-instrument';
 
 interface State {
   stocks: {
@@ -12,6 +12,14 @@ interface State {
     isLoading: boolean;
   };
   currencies: {
+    data: FinancialInstrument[];
+    isLoading: boolean;
+  };
+  worldIndices: {
+    data: FinancialInstrument[];
+    isLoading: boolean;
+  };
+  russianIndices: {
     data: FinancialInstrument[];
     isLoading: boolean;
   };
@@ -27,6 +35,14 @@ const defaultState: State = {
     isLoading: false,
   },
   currencies: {
+    data: [],
+    isLoading: false,
+  },
+  worldIndices: {
+    data: [],
+    isLoading: false,
+  },
+  russianIndices: {
     data: [],
     isLoading: false,
   },

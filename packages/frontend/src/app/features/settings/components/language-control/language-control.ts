@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TitleCasePipe } from '@angular/common';
 import { TranslocoService } from '@ngneat/transloco';
 import { TRANSLOCO_CONF } from '../../../../transloco/transloco-conf';
-import { LanguageNamePipe } from '../../../../ui/pipes/language-name/language-name-pipe';
+import { LanguageNamePipe } from '../../../../lib/pipes/language-name/language-name-pipe';
 import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 import { LanguageService } from '../../../../core/services/language/language';
 import { AVAILABLE_LANGUAGES, Language } from '../../../../transloco/transloco-types';

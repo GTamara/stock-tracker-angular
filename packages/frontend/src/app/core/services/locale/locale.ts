@@ -16,7 +16,7 @@ export class LocaleService {
     this._userLocale.set(locale);
   }
 
-  formatCurrency(amount: number, currency: string = 'USD'): string {
+  formatCurrency(amount: number, currency = 'USD'): string {
     return new Intl.NumberFormat(this._userLocale(), {
       style: 'currency',
       currency: currency

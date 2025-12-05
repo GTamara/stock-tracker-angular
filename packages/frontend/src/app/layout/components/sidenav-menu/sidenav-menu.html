@@ -1,20 +1,24 @@
 <mat-nav-list class="menu">
-  <div routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-  <button mat-button [routerLink]="Eroute.BACKLOG" class="menu__item">
-    <mat-icon mat-list-icon>list</mat-icon>
-    <span mat-line>Tasks Backlog</span>
-  </button>
+  @for (item of menuItems; track $index) {
+    <div routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <button mat-button [routerLink]="item.route" class="menu__item">
+      <mat-icon mat-list-icon>{{ item.icon }}</mat-icon>
+      <span mat-line>{{ item.title }}</span>
+    </button>
+    </div>
+  }
+
+  <!-- <div routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <button mat-button [routerLink]="Eroute.SETTINGS" class="menu__item">
+      <mat-icon mat-list-icon>settings</mat-icon>
+      <span mat-line>Settings</span>
+    </button>
   </div>
   <div routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-  <button mat-button [routerLink]="Eroute.BOARD" class="menu__item">
-    <mat-icon mat-list-icon>list</mat-icon>
-    <span mat-line>Tasks Board</span>
-  </button>
-  </div>
-  <div routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-  <button mat-button [routerLink]="Eroute.SETTINGS" class="menu__item">
-    <mat-icon mat-list-icon>settings</mat-icon>
-    <span mat-line>Settings</span>
-  </button>
-  </div>
+    <button mat-button [routerLink]="Eroute.THEME_TEST" class="menu__item">
+      <mat-icon mat-list-icon>palette</mat-icon>
+      <span mat-line>Theme Test</span>
+    </button>
+  </div> -->
 </mat-nav-list>
+

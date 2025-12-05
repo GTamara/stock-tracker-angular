@@ -1,0 +1,72 @@
+<mat-card class="widget-card">
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon primary-color>{{ titleIcon() }}</mat-icon>
+      {{ title() }}
+    </mat-card-title>
+    <app-filter-menu [fields]="filterItems()" [sortState]="sortStateSubj.value" (changeSort)="sortData($event)">
+    </app-filter-menu>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="instrument-list">
+      @for (item of sortedData$ | async; track $index) {
+
+      <div class="instrument-item">
+        <div class="instrument-info">
+          <span class="symbol">{{ item.symbol }}</span>
+          <span class="name">{{ item.name }}</span>
+        </div>
+
+        <!-- Доходность (важное поле!) -->
+        @if (item?.yield !== undefined) {
+        <div class="yield">
+          Доходность: <strong>{{ item.yield }}%</strong>
+        </div>
+        }
+
+        @if (item.maturity !== undefined) {
+        <!-- Дата погашения -->
+        <div class="maturity">
+          Погашение: {{ item.maturity }}
+        </div>
+        }
+
+
+        <div class="instrument-price">
+          <span class="price price-animated" [appPriceAnimate]="item.price">
+            {{ formatPrice(item.price, item.symbol) }} {{ getUnit(item) }}
+          </span>
+          <div class="changes">
+            @if (item.change !== undefined) {
+            <span class="change-absolute price-animated"
+              [class.positive]="item.change > 0"
+              [class.negative]="item.change < 0"
+              [appPriceAnimate]="item.change"
+            >
+              {{ item.change > 0 ? '+' : '' }}{{ formatPrice(item.change, item.symbol) }} {{ getUnit(item) }}
+            </span>
+            }
+            @if (item.changePercent !== undefined) {
+            <span class="change-percent"
+              [class.positive]="item.changePercent > 0"
+              [class.negative]="item.changePercent < 0"
+              [appPriceAnimate]="item.changePercent"
+            >
+              ({{ item.changePercent > 0 ? '+' : '' }}{{ item.changePercent.toFixed(2) }}%)
+            </span>
+            }
+
+          </div>
+        </div>
+      </div>
+      }
+
+    </div>
+<app-spinner />
+    @if (isLoading()) {
+      <app-spinner />
+    }
+  </mat-card-content>
+</mat-card>
+

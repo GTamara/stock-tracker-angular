@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MainLayoutComponent } from './layout/containers/main-layout/main-layout';
+import { ThemeService } from './core/services/theme/theme';
 
 @Component({
   selector: 'app-root',
@@ -10,5 +11,10 @@ import { MainLayoutComponent } from './layout/containers/main-layout/main-layout
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('frontend');
+
+  themeService = inject(ThemeService);
+
+  constructor() {
+    this.themeService.setThemeClass(this.themeService.currentTheme());
+  }
 }

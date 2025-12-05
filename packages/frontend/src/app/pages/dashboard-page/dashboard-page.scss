@@ -4,3 +4,10 @@
   box-sizing: border-box;
   padding: 2rem;
 }
+
+.dashboard-title {
+  margin-bottom: 24px;
+  font-weight: var(--mat-sys-label-large-weight);
+  font-size: 27px;
+  text-align: center;
+}

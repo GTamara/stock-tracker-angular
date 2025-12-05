@@ -1,5 +1,5 @@
 export enum ERoute {
   BOARD = 'board',
-  BACKLOG = 'backlog',
+  THEME_TEST = 'theme-test',
   SETTINGS = 'settings',
 }

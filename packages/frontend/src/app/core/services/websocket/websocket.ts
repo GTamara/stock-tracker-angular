@@ -1,7 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 import { ComponentStore } from '@ngrx/component-store';
-import { catchError, map, merge, mergeMap, Observable, of, share, shareReplay, Subject, tap, throttleTime } from 'rxjs';
+import { catchError, map, merge, mergeMap, Observable, of, share, shareReplay, startWith, Subject, tap, throttleTime } from 'rxjs';
 import { webSocket, WebSocketSubject } from 'rxjs/webSocket';
+import { ConnectionStatus } from './types';
 
 interface StockState {
   subscribedStocks: string[];
@@ -129,12 +130,9 @@ export class WebsocketService extends ComponentStore<StockState> {
 
   private handleSubscribed(symbols: string[]): void {
     console.log('✅ Server confirmed subscription to:', symbols);
-
     // Убираем из ожидающих
     const newPending = this.pendingSubscriptions().filter(s => !symbols.includes(s));
     this.pendingSubscriptions.set(newPending);
-
-    // ЧЕСТНО добавляем в подписки после подтверждения сервера
     this.patchState(state => ({
       subscribedStocks: [...new Set([...state.subscribedStocks, ...symbols])]
     }));
@@ -142,8 +140,6 @@ export class WebsocketService extends ComponentStore<StockState> {
 
   private handleUnsubscribed(symbols: string[]): void {
     console.log('✅ Server confirmed unsubscription from:', symbols);
-
-    // ЧЕСТНО убираем из подписок после подтверждения сервера
     this.patchState(state => ({
       subscribedStocks: state.subscribedStocks.filter(s => !symbols.includes(s))
     }));
@@ -180,12 +176,9 @@ export class WebsocketService extends ComponentStore<StockState> {
 
       // Отправляем запрос на сервер
       this.stockSubject.next({ type: 'unsubscribe', symbols });
-
-      // НЕ обновляем сразу - ждем подтверждения от сервера!
     }
   }
 
-  // Остальные методы без изменений...
   readonly reinitConnection = this.effect((start$: Observable<void>) => {
     return start$.pipe(
       throttleTime(3000),
@@ -196,40 +189,43 @@ export class WebsocketService extends ComponentStore<StockState> {
     );
   });
 
-websocketState$: Observable<CloseEvent> = merge(
-		of(new CloseEvent(
-			'close',
-			{
-				code: 1000,
-				reason: '',
-			}
-		)),
-		this.openConnectionSubj$,
-		this.websocketError$,
-	).pipe(
-		map(e => {
-			let evt: CloseEvent = e as CloseEvent;
+  readonly websocketState$: Observable<ConnectionStatus> = merge(
+    this.openConnectionSubj$.pipe(
+      map(() => ({
+        status: 'connected' as const,
+        message: 'Connected to server',
+        timestamp: new Date()
+      }))
+    ),
+    this.websocketError$.pipe(
+      map(event => ({
+        status: this.getStatusFromCode(event.code),
+        message: this.getHumanReadableMessage(event.code, event.reason),
+        timestamp: new Date()
+      }))
+    )
+  ).pipe(
+    startWith({
+      status: 'connecting' as const,
+      message: 'Establishing connection...',
+      timestamp: new Date()
+    }),
+    shareReplay({ bufferSize: 1, refCount: true })
+  );
 
-			if (evt.code === 1005) {
-				return {
-					...e,
-					code: evt.code,
-					reason: '',
-				} as CloseEvent
-			}
-			if (evt.code === 1006) {
-				return {
-					...e,
-					code: evt.code,
-					reason: 'WebSocket connection closed ubnormally. Please check the hardware service.'
-				} as CloseEvent
-			}
-			return {
-				...e,
-				code: evt.code,
-				reason: evt.reason ?? '',
-			} as CloseEvent;
-		}),
-		shareReplay(1)
-	)
+  private getStatusFromCode(code: number): 'disconnected' | 'error' {
+    return code === 1006 ? 'error' : 'disconnected';
+  }
+
+  private getHumanReadableMessage(code: number, reason: string): string {
+    const messages: Record<number, string> = {
+      1000: 'Connection closed normally',
+      1005: 'No status received',
+      1006: 'Connection lost. Reconnecting...',
+      1011: 'Server error occurred',
+      1012: 'Server is restarting'
+    };
+
+    return messages[code] || reason || 'Connection issue';
+  }
 }

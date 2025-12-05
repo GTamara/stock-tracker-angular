@@ -1,6 +1,14 @@
 #31caa9
 #b5f7e8
-
+<mat-icon>insights </mat-icon>
+  <mat-icon>dashboard</mat-icon>
+<mat-icon>space_dashboard</mat-icon>
+<mat-icon>grid_view</mat-icon>
+<mat-icon>view_quilt</mat-icon>
+<mat-icon>analytics</mat-icon>
+<mat-icon>assessment </mat-icon>
+<mat-icon>table_chart </mat-icon>
+<mat-icon>insights </mat-icon>
 # Frontend
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.

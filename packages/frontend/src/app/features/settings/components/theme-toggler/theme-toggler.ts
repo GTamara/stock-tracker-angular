@@ -24,15 +24,7 @@ export class ThemeTogglerComponent {
     console.log('evt', evt)
     const theme = evt.checked ? 'dark' : 'light';
     this.themeService.setTheme(theme);
-    this.setThemeClass(this.currentTheme());
+    this.themeService.setThemeClass(this.currentTheme());
   }
 
-  ngAfterViewInit(): void {
-    this.setThemeClass(this.currentTheme());
-  }
-
-  private setThemeClass(theme: Theme): void {
-    document.documentElement.classList.remove('dark', 'light');
-    document.documentElement.classList.add(theme);
-  }
 }

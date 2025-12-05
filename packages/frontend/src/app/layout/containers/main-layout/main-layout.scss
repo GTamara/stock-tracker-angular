@@ -17,10 +17,24 @@ mat-sidenav {
 .toolbar {
   background: var(--toolbar-gradient);
   justify-content: space-between;
+  flex-shrink: 0;
 }
 
 .app-name {
   margin-left: 2rem;
   margin-right: auto;
   font-size: 2rem;
+
+  font-family: 'Roboto', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    // background: linear-gradient(45deg, #02716e, #31c695);
+    // background: linear-gradient(30deg, #268650, #94abb4, #5d9878, #66a8bd, #c0c5c3);
+    // background: linear-gradient(30deg, #268650, #94abb4, #02b5b2, #66a8bd, #c0c5c3);
+    // background: linear-gradient(30deg, #268650, #94abb4, #209fad, #6da3b4, #a8b6a3);
+    background: var(--app-title-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }

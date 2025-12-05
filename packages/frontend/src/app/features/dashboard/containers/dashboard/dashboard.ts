@@ -1,8 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { FinInstrumentCard } from '../../../../ui/components/fin-instrument-card/fin-instrument-card';
+import { FinInstrumentCard } from '../../components/fin-instrument-card/fin-instrument-card';
+import { DashboardFacadeService } from '../../services/dashboard-facade/dashboard-facade';
+import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
+import { WebSocketConnectionFactory } from '../../../../core/services/websocket/websocket-connection-factory';
+import { SortField } from '../../types/fin-instrument-types';
+import { tap } from 'rxjs';
+import { LocaleService } from '../../../../core/services/locale/locale';
 
 interface FinancialInstrument {
   symbol: string;
@@ -11,6 +17,7 @@ interface FinancialInstrument {
   change: number;
   changePercent: number;
   unit?: string; // опционально для валют и сырья
+  region?: string;
 }
 
 @Component({
@@ -21,43 +28,44 @@ interface FinancialInstrument {
     MatIconModule,
     FinInstrumentCard,
   ],
+  providers: [
+    WebSocketConnectionFactory,
+    PriceWebSocketService,
+    DashboardFacadeService,
+  ],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.scss']
 })
-export class DashboardComponent {
-  stocks: FinancialInstrument[] = [
-    { symbol: 'SBER', name: 'Сбербанк', price: 275.50, change: 2.34, changePercent: 0.86 },
-    { symbol: 'GAZP', name: 'Газпром', price: 158.20, change: -1.50, changePercent: -0.94 },
-    { symbol: 'LKOH', name: 'Лукойл', price: 6950.80, change: 45.75, changePercent: 0.66 },
-    { symbol: 'ROSN', name: 'Роснефть', price: 485.30, change: 3.20, changePercent: 0.66 },
-    { symbol: 'YNDX', name: 'Яндекс', price: 2850.67, change: -15.80, changePercent: -0.55 },
-    { symbol: 'VTBR', name: 'ВТБ', price: 0.0250, change: 0.0005, changePercent: 2.04 },
-    { symbol: 'TATN', name: 'Татнефть', price: 385.45, change: -2.30, changePercent: -0.59 },
-    { symbol: 'MGNT', name: 'Магнит', price: 5520.90, change: 25.80, changePercent: 0.47 },
-    { symbol: 'POLY', name: 'Полиметалл', price: 845.15, change: 12.45, changePercent: 1.49 },
-    { symbol: 'MOEX', name: 'Московская Биржа', price: 175.80, change: 0.90, changePercent: 0.51 }
-  ];
+export class DashboardComponent implements OnDestroy {
 
-  currencies: FinancialInstrument[] = [
-    { symbol: 'USD/RUB', name: 'Доллар США', price: 89.45, change: 0.23, changePercent: 0.26 },
-    { symbol: 'EUR/RUB', name: 'Евро', price: 97.82, change: -0.15, changePercent: -0.15 },
-    { symbol: 'CNY/RUB', name: 'Китайский юань', price: 12.45, change: 0.31, changePercent: 0.25 },
-    { symbol: 'GBP/RUB', name: 'Фунт стерлингов', price: 113.67, change: 0.08, changePercent: 0.07 }
-  ];
+  private readonly dashboardFacadeService = inject(DashboardFacadeService);
+  private readonly localeService = inject(LocaleService);
 
-  commodities: FinancialInstrument[] = [
-    { symbol: 'BRENT', name: 'Нефть Brent', price: 82.45, change: 1.23, changePercent: 1.52, unit: 'баррель' },
-    { symbol: 'GOLD', name: 'Золото', price: 1985.60, change: -8.45, changePercent: -0.42, unit: 'тр. унция' },
-    { symbol: 'SILVER', name: 'Серебро', price: 23.18, change: 0.34, changePercent: 1.49, unit: 'тр. унция' },
-    { symbol: 'NATURALGAS', name: 'Природный газ', price: 2.85, change: -0.12, changePercent: -4.04, unit: 'млн BTU' },
-    { symbol: 'COPPER', name: 'Медь', price: 8450.75, change: 125.50, changePercent: 1.51, unit: 'тонна' }
+  readonly stocks$ = this.dashboardFacadeService.stocks$;
+  readonly currencies$ = this.dashboardFacadeService.currencies$;
+  readonly commodities$ = this.dashboardFacadeService.commodities$;
+  readonly russianIndices$ = this.dashboardFacadeService.russianIndices$;
+  readonly worldIndices$ = this.dashboardFacadeService.worldIndices$;
+  readonly crypto$ = this.dashboardFacadeService.crypto$;
+  readonly bonds$ = this.dashboardFacadeService.bonds$;
+  readonly etfs$ = this.dashboardFacadeService.etfs$;
+  readonly isLoading$ = this.dashboardFacadeService.isLoading$;
+
+  constructor() {
+    this.dashboardFacadeService.connectAll();
+  }
+
+  filterItems: SortField[] = [
+    { title: 'По инструменту', code: 'symbol' },
+    { title: 'По цене', code: 'price' },
+    { title: 'По изменению', code: 'change' },
+    { title: 'По изменению %', code: 'changePercent' },
+    { title: 'По объему', code: 'volume' },
+
   ];
 
   // Форматирование цены
   formatPrice(price: number, symbol?: string): string {
-    if (symbol === 'VTBR') {
-      return price.toFixed(4) + ' ₽';
-    }
     if (price < 10 && price > -10 && price !== 0) {
       return price.toFixed(4);
     }
@@ -69,9 +77,43 @@ export class DashboardComponent {
     if (instrument.unit) {
       return instrument.unit;
     }
-    if (this.currencies.includes(instrument)) {
-      return '₽';
+    return this.localeService.currencySymbol();
+  }
+
+  formatIndexPrice(price: number): string {
+    // Для очень больших значений (индексы)
+    let minimumFractionDigits: number,
+      maximumFractionDigits: number;
+    if (price >= 100000) {
+      minimumFractionDigits = 0,
+        maximumFractionDigits = 0;
     }
-    return '₽';
+
+    // Для средних значений
+    if (price >= 1000) {
+      minimumFractionDigits = 0;
+      maximumFractionDigits = 0;
+    }
+
+    // Для дробных значений
+    if (price >= 100) {
+      minimumFractionDigits = 1;
+      maximumFractionDigits = 1;
+    }
+    // Для маленьких значений
+    minimumFractionDigits = 2;
+    maximumFractionDigits = 2;
+
+    return price.toLocaleString(
+      this.localeService.locale(),
+      {
+        minimumFractionDigits,
+        maximumFractionDigits,
+      }
+    );
+  }
+
+  ngOnDestroy(): void {
+    this.dashboardFacadeService.disconnectAll();
   }
 }
