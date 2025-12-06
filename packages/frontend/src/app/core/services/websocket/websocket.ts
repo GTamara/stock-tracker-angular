@@ -26,7 +26,6 @@ export class WebsocketService extends ComponentStore<StockState> {
   readonly openConnectionSubj$ = new Subject<Event>();
 
   // Сигналы для UI состояния
-  // readonly connectionStatus = signal<'connected' | 'disconnected' | 'error'>('disconnected');
   readonly lastMessage = signal<any>(null);
   readonly pendingSubscriptions = signal<string[]>([]); // Ожидающие подтверждения подписки
 
@@ -35,7 +34,6 @@ export class WebsocketService extends ComponentStore<StockState> {
   constructor() {
     super(defaultState);
     this.initSocketSubject();
-    this.reinitConnection();
     this.setupMessageHandlers();
   }
 
@@ -83,34 +81,6 @@ export class WebsocketService extends ComponentStore<StockState> {
   disconnect(): void {
     this.stockSubject.complete();
     this.patchState({ subscribedStocks: [] });
-  }
-
-  private handleMessage(message: StockMessage): void {
-    switch (message.type) {
-      case 'connected':
-        // this.connectionStatus.set('connected');
-        console.log('✅ WebSocket connected successfully');
-        // Восстанавливаем подписки при переподключении
-        const currentSubs = this.get().subscribedStocks;
-        if (currentSubs.length > 0) {
-          this.subscribeToStocks(currentSubs);
-        }
-        break;
-
-      case 'subscribed':
-        console.log('📈 Successfully subscribed to:', message.symbols);
-        break;
-
-      case 'price-update':
-        // Обработка обновлений цен
-        console.log('📊 Price update received');
-        break;
-
-      case 'news':
-        // Обработка новостей
-        console.log('📰 News update received');
-        break;
-    }
   }
 
   private setupMessageHandlers(): void {

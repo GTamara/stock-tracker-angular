@@ -123,28 +123,22 @@ export class PriceWebSocketService extends ComponentStore<State> {
   readonly connect = this.effect((trigger$: Observable<void>) => {
     if (this.firstMessage) {
       this.patchState({ isLoading: true });
-      console.log('🔌!!!!!!!! connecting...');
     }
-
-
     return trigger$.pipe(
       takeUntilDestroyed(),
-      // 2. Создаем соединение
-      exhaustMap(() => { // Не создавать новое соединение пока старое работает
+      // Создаем соединение
+      exhaustMap(() => { // Не создавать новое соединение пока старое работает, на всякий случай, хотя, вроде бы таких ситуаций быть не должно
         const connection = this.factory.createConnection<PriceMessage>(this.config);
         this.connection = connection;
 
-        // 3. Слушаем сообщения
+        // Слушаем сообщения
         return this.connection.messages$.pipe(
           tap(message => {
-
-
-
             this.handleMessage(message);
           }),
           catchError(error => this.handleError(error)),
           finalize(() => {
-            this.patchState({ isLoading: false });
+            this.connection = null;
           })
         );
       })

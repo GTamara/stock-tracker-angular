@@ -53,6 +53,8 @@ export class WebSocketConnectionFactory {
     const ws = new WebSocket(config.url, config.protocol);
     const messagesSubject = new Subject<T>();
 
+    // Фабрика должна быть единственным источником событий WebSocket
+    // next ппозволено делать только фабрике
     ws.onopen = (event) => {
       console.log('✅ WebSocket opened');
       if (config.openObserver) {
