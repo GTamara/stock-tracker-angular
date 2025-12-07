@@ -1,12 +1,14 @@
 import { inject, Injectable } from '@angular/core';
 import { WebSocketConnectionFactory } from './websocket-connection-factory';
 import { ComponentStore } from '@ngrx/component-store';
-import { EProtocols, MessageType, WebSocketConfig, WebSocketConnection } from './types';
+import { ConnectionStatus, EProtocols, MessageType, WebSocketConfig } from './types';
 import { FinancialInstrument } from '../../models/financial-instrument';
 import { catchError, EMPTY, exhaustMap, finalize, Observable, Subject, tap } from 'rxjs';
 import { ToastService } from '../../toast/toast.service';
 import { mergeCollectionsToSet } from '../../utils/helper-functions/merge-collections';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { createConnectionStatus } from './websocket-helpers';
+import { WebSocketSubject } from 'rxjs/webSocket';
 
 export interface PriceMessage {
   type: MessageType;
@@ -90,11 +92,9 @@ export class PriceWebSocketService extends ComponentStore<State> {
   private factory = inject(WebSocketConnectionFactory);
   private toastService = inject(ToastService);
 
-  private connection: WebSocketConnection<PriceMessage> | null = null;
+  private connection: WebSocketSubject<PriceMessage> | null = null;
   readonly openConnectionSubj$ = new Subject<Event>();
-  readonly websocketError$ = new Subject<CloseEvent>();
-
-  firstMessage = true;
+  readonly closeConnectionSubj$ = new Subject<CloseEvent>();
 
   private config: WebSocketConfig = {
     url: 'ws://localhost:3001/prices',
@@ -102,8 +102,16 @@ export class PriceWebSocketService extends ComponentStore<State> {
     reconnectInterval: 5000,
     maxRetries: 5,
     openObserver: this.openConnectionSubj$,
-    closeObserver: this.websocketError$,
+    closeObserver: this.closeConnectionSubj$,
   };
+
+  readonly connectionStatus$: Observable<ConnectionStatus> = createConnectionStatus(
+    this.openConnectionSubj$,
+    this.closeConnectionSubj$,
+    this.config.url
+  );
+
+  firstMessage = true;
 
   constructor() {
     super(defaultState);
@@ -127,18 +135,23 @@ export class PriceWebSocketService extends ComponentStore<State> {
     return trigger$.pipe(
       takeUntilDestroyed(),
       // Создаем соединение
-      exhaustMap(() => { // Не создавать новое соединение пока старое работает, на всякий случай, хотя, вроде бы таких ситуаций быть не должно
-        const connection = this.factory.createConnection<PriceMessage>(this.config);
+      // Не создавать новое соединение пока старое работает, на всякий случай, хотя, вроде бы таких ситуаций быть не должно
+      exhaustMap(() => {
+        const connection: WebSocketSubject<PriceMessage>
+          = this.factory.createConnection<PriceMessage>(this.config);
         this.connection = connection;
 
         // Слушаем сообщения
-        return this.connection.messages$.pipe(
-          tap(message => {
+        return this.connection.pipe(
+          tap((message: PriceMessage) => {
             this.handleMessage(message);
           }),
-          catchError(error => this.handleError(error)),
+          catchError(error => {
+            this.handleError(error);
+            return EMPTY;
+          }),
           finalize(() => {
-            this.connection = null;
+            console.log('WebSocket connection finished');
           })
         );
       })
@@ -147,7 +160,8 @@ export class PriceWebSocketService extends ComponentStore<State> {
 
   disconnect(): void {
     if (this.connection) {
-      this.connection.disconnect();
+      this.connection.complete();
+
       this.connection = null;
     }
   }
@@ -205,6 +219,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
 
   handleError(error: any): Observable<never> {
     console.error(error);
+    this.toastService.showError('WebSocket connection error');
     return EMPTY;
   }
 

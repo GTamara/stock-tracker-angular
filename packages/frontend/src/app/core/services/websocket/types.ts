@@ -23,12 +23,12 @@ export interface ConnectionStatus {
   timestamp: Date;
 }
 
-export interface WebSocketConnection<T = any> {
-  messages$: Observable<T>;
-  send: (data: any) => void;
-  disconnect: () => void;
-  isConnected: () => boolean;
-}
+// export interface WebSocketConnection<T = any> {
+//   messages$: Observable<T>;
+//   send: (data: any) => void;
+//   disconnect: () => void;
+//   isConnected: () => boolean;
+// }
 
 export enum MessageType {
   SUBSCRIBE = 'SUBSCRIBE',

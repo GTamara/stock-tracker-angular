@@ -2,7 +2,7 @@
   display: block;
   height: 100%;
   position: relative;
-  padding: 2rem;
+  padding: var(--page-padding);
   box-sizing: border-box;
 }
 

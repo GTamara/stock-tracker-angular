@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { ERoute } from './types';
-import { PriceWebSocketService } from '../core/services/websocket/price-websocket';
 
 export const routes: Routes = [
 
@@ -27,7 +26,20 @@ export const routes: Routes = [
     loadComponent: () => import('../lib/ui/connection-test/connection-test.component')
       .then(m => m.ConnectionTestComponent),
   },
-
+  {
+    path: ERoute.BONDS,
+    loadComponent: () => import('../pages/data-grid-page/data-grid-page')
+      .then(m => m.DataGridPageComponent),
+    data: {
+       title: 'Мои облигации',
+       icon: 'corporate_fare',
+    },
+  },
+  {
+    path: ERoute.DATA_GRID,
+    loadComponent: () => import('../pages/data-grid-page/data-grid-page')
+      .then(m => m.DataGridPageComponent),
+  },
   {
     path: '**',
     redirectTo: ERoute.BOARD,

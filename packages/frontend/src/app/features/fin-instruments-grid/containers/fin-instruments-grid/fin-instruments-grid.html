@@ -1,0 +1,186 @@
+
+
+<div class="header">
+  <!-- Поиск -->
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+    <mat-label>Поиск облигаций</mat-label>
+    <input matInput (keyup)="applyFilter($event)">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <!-- Статистика -->
+  <mat-chip-set>
+    <mat-chip highlighted primary-color>
+      <mat-icon>list</mat-icon>
+      <span>Всего: {{ totalBonds() }}</span>
+    </mat-chip>
+
+    <mat-chip highlighted>
+      <mat-icon>trending_up</mat-icon>
+      Ср. доходность: {{ avgYield() | number:'1.2-2' }}%
+    </mat-chip>
+
+    <mat-chip highlighted neutral-color>
+      <mat-icon>show_chart</mat-icon>
+      Рост: {{ positiveChanges() }}/{{ totalBonds() }}
+    </mat-chip>
+  </mat-chip-set>
+</div>
+
+<div class="table-container" [class.loading]="isLoading()">
+  <mat-table [dataSource]="dataSource" matSort class="mat-elevation-z0">
+
+    <!-- Тикер -->
+    <ng-container matColumnDef="symbol">
+      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+        <div class="column-header">
+          <mat-icon>tag</mat-icon>
+          <span>Тикер</span>
+        </div>
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let bond">
+        <div class="symbol-content">
+          <mat-icon class="bond-icon" color="primary">currency_ruble</mat-icon>
+          <div>
+            <strong class="symbol-text">{{ bond.symbol }}</strong>
+            <div class="type">ОФЗ</div>
+          </div>
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Название -->
+    <ng-container matColumnDef="name">
+      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+        <div class="column-header">
+          <mat-icon>description</mat-icon>
+          <span>Название</span>
+        </div>
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let bond" class="name-cell">
+        {{ bond.name }}
+      </mat-cell>
+    </ng-container>
+
+    <!-- Доходность -->
+    <ng-container matColumnDef="yield">
+      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+        <div class="column-header">
+          <mat-icon>show_chart</mat-icon>
+          <span>Доходность</span>
+        </div>
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let bond">
+        <div class="yield-content" [style.color]="getYieldColor(bond.yield)">
+          <mat-icon primary-color>trending_up</mat-icon>
+          <span class="yield-value">{{ formatYield(bond.yield) }}</span>
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Погашение -->
+    <ng-container matColumnDef="maturity">
+      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+        <div class="column-header">
+          <mat-icon>calendar_month</mat-icon>
+          <span>Погашение</span>
+        </div>
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let bond">
+        <div class="maturity-content">
+          <mat-icon [style.color]="getMaturityStatus(bond.maturity).color"
+            [matTooltip]="getMaturityStatus(bond.maturity).tooltip">
+            {{ getMaturityStatus(bond.maturity).icon }}
+          </mat-icon>
+          <span>{{ bond.maturity }}</span>
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Цена -->
+    <ng-container matColumnDef="price">
+      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+        <div class="column-header">
+          <mat-icon>payments</mat-icon>
+          <span>Цена</span>
+        </div>
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let bond" class="price-cell">
+        <div class="price-content">
+          <span class="price-value">{{ formatPrice(bond.price) }}</span>
+          <span class="currency">₽</span>
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Изменение -->
+    <ng-container matColumnDef="change">
+      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+        <div class="column-header">
+          <mat-icon>change_circle</mat-icon>
+          <span>Изменение</span>
+        </div>
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let bond">
+        <div class="change-content" [style.color]="getChangeColor(bond.change)">
+          <mat-icon>{{ getChangeIcon(bond.change) }}</mat-icon>
+          <span class="change-value">{{ formatChange(bond.change) }}%</span>
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Действия -->
+    <ng-container matColumnDef="actions">
+      <mat-header-cell mat-header-cell *matHeaderCellDef>
+        <div class="column-header">
+          <mat-icon>more_vert</mat-icon>
+          <span>Действия</span>
+        </div>
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let bond">
+        <div class="actions-content">
+          <button mat-icon-button
+            [matTooltip]="'Купить ' + bond.symbol"
+            (click)="onBuyClick(bond, $event)"
+          >
+            <mat-icon primary-color>shopping_cart</mat-icon>
+          </button>
+
+          <button mat-icon-button [matTooltip]="'Добавить ' + bond.symbol + ' в отслеживаемые'"
+            (click)="onAddToWatchlist(bond, $event)">
+            <mat-icon class="gold-color">star_border</mat-icon>
+            <!-- star -->
+          </button>
+
+          <button mat-icon-button [matTooltip]="'Подробнее о ' + bond.symbol">
+            <mat-icon neutral-color>info</mat-icon>
+          </button>
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Заголовок -->
+    <mat-header-row *matHeaderRowDef="displayedColumns" class="header-row"></mat-header-row>
+
+    <!-- Строки -->
+    <mat-row *matRowDef="let bond; columns: displayedColumns;" class="row" matRipple
+      (click)="onRowClick(bond)"></mat-row>
+
+    <!-- Нет данных -->
+    <ng-template matNoDataRow>
+      <div class="no-data-row">
+        <mat-icon class="no-data-icon">inventory_2</mat-icon>
+        <h3>Нет данных об облигациях</h3>
+        <p>Добавьте облигации для отображения в таблице</p>
+      </div>
+    </ng-template>
+
+  </mat-table>
+</div>
+<div class="footer-actions">
+  <span class="last-update">Обновлено: {{ now | date:'dd.MM.yyyy HH:mm' }}</span>
+  <button matButton="outlined">
+    <mat-icon>refresh</mat-icon>
+    Обновить
+  </button>
+</div>

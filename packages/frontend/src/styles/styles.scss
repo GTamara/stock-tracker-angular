@@ -6,12 +6,12 @@
 
 /*  ------- Настройки темы -------  */
 
-// 1. Две темы: светлая и тёмная, обе на одной палитре
+// // 1. Две темы: светлая и тёмная, обе на одной палитре
 $light-theme: mat.define-theme((color: (theme-type: light,
         primary: theme_turquoise.$primary-palette,
         tertiary: theme_turquoise.$tertiary-palette,
       ),
-      density: (scale: 0),
+      density: (scale: -1),
     ));
 
 $dark-theme: mat.define-theme((color: (theme-type: dark,
@@ -20,6 +20,71 @@ $dark-theme: mat.define-theme((color: (theme-type: dark,
       ),
       density: (scale: 0),
     ));
+
+:root,
+:root.light {
+  --toolbar-gradient: var(--toolbar-gradient-light);
+  --stock-up: var(--stock-up-light);
+  --stock-down: #{mat.get-theme-color($light-theme, error, 30)};
+  --primary-90: #{mat.get-theme-color($light-theme, primary, 90)};
+  --neutral-background-color: #{mat.get-theme-color($dark-theme, neutral, 60)};
+  --neutral-text-color: mat.get-theme-color($light-theme, on-surface);
+  --app-title-gradient: var(--app-title-gradient-light);
+@include mat.form-field-overrides((
+    container-height: 30px,          // уменьшить общую высоту
+    container-vertical-padding: 4px, // поджать внутренние отступы
+  ));
+  mat-icon[primary-color] {
+    color: #{mat.get-theme-color($light-theme, primary, 60)};
+  }
+
+  mat-icon[secondary-color] {
+    color: #{mat.get-theme-color($light-theme, secondary, 60)};
+  }
+
+  mat-icon[tertiary-color] {
+    color: #{mat.get-theme-color($light-theme, secondary, 60)};
+  }
+
+  mat-icon[neutral-color] {
+    color: var(--neutral-background-color);
+  }
+
+  mat-icon[error-color] {
+    color: #{mat.get-theme-color($light-theme, error, 60)};
+  }
+}
+
+:root.dark {
+  --toolbar-gradient: var(--toolbar-gradient-dark);
+  --stock-up: var(--stock-up-dark);
+  --stock-down: #{mat.get-theme-color($dark-theme, error, 80)};
+  --primary-90: #{mat.get-theme-color($dark-theme, primary, 90)};
+  --neutral-background-color: #{mat.get-theme-color($dark-theme, neutral, 20)};
+  --neutral-text-color: #{mat.get-theme-color($dark-theme, on-surface)};
+  --app-title-gradient: var(--app-title-gradient-light);
+
+  mat-icon[primary-color] {
+    color: #{mat.get-theme-color($dark-theme, primary, 95)};
+  }
+
+  mat-icon[secondary-color] {
+    color: #{mat.get-theme-color($dark-theme, secondary, 60)};
+  }
+
+  mat-icon[tertiary-color] {
+    color: #{mat.get-theme-color($dark-theme, tertiary, 60)};
+  }
+
+  mat-icon[neutral-color] {
+    color: #{mat.get-theme-color($dark-theme, neutral, 60)};
+  }
+
+  mat-icon[error-color] {
+    color: #{mat.get-theme-color($dark-theme, error, 60)};
+  }
+}
+
 
 :root,
 :root.light {
@@ -56,13 +121,6 @@ $dark-theme: mat.define-theme((color: (theme-type: dark,
     @include mat.radio-color($light-theme, $color-variant: tertiary);
     @include mat.slide-toggle-color($light-theme, $color-variant: tertiary);
     @include mat.slider-color($light-theme, $color-variant: tertiary);
-
-    // Икон‑кнопки (mat-icon-button)
-    @include mat.icon-button-overrides((icon-color: var(--mat-sys-tertiary),
-      ripple-color: var(--mat-sys-on-tertiary-container),
-      // при необходимости — hover/focus/pressed state-layer-цвета:
-      state-layer-color: var(--mat-sys-tertiary),
-    ));
   }
 
   [neutral-color] {
@@ -87,7 +145,9 @@ $dark-theme: mat.define-theme((color: (theme-type: dark,
   @include mat.system-level-colors($dark-theme);
   @include mat.system-level-typography($dark-theme);
 
-  @include mat.progress-spinner-overrides((active-indicator-color: var(--mat-sys-tertiary)));
+  @include mat.progress-spinner-overrides((
+    active-indicator-color: var(--mat-sys-tertiary)
+  ));
 
   // Переопределение стилей компонентов
   [primary-color] {
@@ -113,13 +173,6 @@ $dark-theme: mat.define-theme((color: (theme-type: dark,
     @include mat.slide-toggle-color($dark-theme, $color-variant: tertiary);
     @include mat.slider-color($dark-theme, $color-variant: tertiary);
 
-    // Икон‑кнопки (mat-icon-button)
-    @include mat.icon-button-overrides((icon-color: var(--mat-sys-tertiary),
-      ripple-color: var(--mat-sys-on-tertiary-container),
-      // при необходимости — hover/focus/pressed state-layer-цвета:
-      state-layer-color: var(--mat-sys-tertiary),
-      disabled-state-layer-color: var(--mat-sys-on-surface),
-    ));
   }
 
   [neutral-color] {
@@ -136,9 +189,90 @@ $dark-theme: mat.define-theme((color: (theme-type: dark,
   }
 }
 
+:root {
+  --page-padding: 1.5rem;
+
+  // сделать только form-field плотнее
+  @include mat.form-field-density(-3);
+  @include mat.form-field-overrides((
+    container-height: 30px,          // уменьшить общую высоту
+    container-vertical-padding: 4px, // поджать внутренние отступы
+  ));
+
+  [primary-color] {
+    @include mat.chips-overrides((
+      label-text-color: var(--mat-sys-on-primary),
+      selected-label-text-color: var(--mat-sys-on-primary),
+      elevated-container-color: var(--mat-sys-primary),
+    ));
+
+    // Икон‑кнопки (mat-icon-button)
+    @include mat.icon-button-overrides((icon-color: var(--mat-sys-primary),
+      ripple-color: var(--mat-sys-on-primary-container),
+      // при необходимости — hover/focus/pressed state-layer-цвета:
+      state-layer-color: var(--mat-sys-primary),
+      disabled-state-layer-color: var(--mat-sys-on-surface),
+    ));
+  }
+
+  [secondary-color] {
+    @include mat.chips-overrides((
+      label-text-color: var(--mat-sys-on-secondary),
+      selected-label-text-color: var(--mat-sys-on-secondary),
+      elevated-container-color: var(--mat-sys-secondary),
+    ));
+
+    // Икон‑кнопки (mat-icon-button)
+    @include mat.icon-button-overrides((icon-color: var(--mat-sys-secondary),
+      ripple-color: var(--mat-sys-on-secondary-container),
+      // при необходимости — hover/focus/pressed state-layer-цвета:
+      state-layer-color: var(--mat-sys-secondary),
+      disabled-state-layer-color: var(--mat-sys-on-surface),
+    ));
+  }
+
+  [tertiary-color] {
+    @include mat.chips-overrides((
+      label-text-color: var(--mat-sys-on-tertiary),
+      selected-label-text-color: var(--mat-sys-on-tertiary),
+      elevated-container-color: var(--mat-sys-tertiary),
+    ));
+
+        // Икон‑кнопки (mat-icon-button)
+    @include mat.icon-button-overrides((icon-color: var(--mat-sys-tertiary),
+      ripple-color: var(--mat-sys-on-tertiary-container),
+      // при необходимости — hover/focus/pressed state-layer-цвета:
+      state-layer-color: var(--mat-sys-tertiary),
+      disabled-state-layer-color: var(--mat-sys-on-surface),
+    ));
+  }
+
+  [neutral-color] {
+    @include mat.chips-overrides((
+      label-text-color: var(--mat-sys-on-neutral),
+      selected-label-text-color: var(--neutral-text-color),
+      elevated-container-color: var(--neutral-background-color),
+    ));
+
+    // Икон‑кнопки (mat-icon-button)
+    @include mat.icon-button-overrides((icon-color: var(--mat-sys-primary),
+      ripple-color: var(--mat-sys-on-neutral-container),
+      // при необходимости — hover/focus/pressed state-layer-цвета:
+      state-layer-color: var(--mat-sys-neutral),
+      disabled-state-layer-color: var(--neutral-background-color),
+    ));
+  }
+
+  [error-color] {
+    @include mat.chips-overrides((
+      label-text-color: var(--mat-sys-on-error),
+      selected-label-text-color: var(--mat-sys-on-error),
+      elevated-container-color: var(--mat-sys-error),
+    ));
+  }
+}
+
 body {
-  background: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
@@ -148,30 +282,7 @@ body {
   height: 100%;
 }
 
-html,
-html.light {
-  --toolbar-gradient: var(--toolbar-gradient-light);
-  --stock-up: var(--stock-up-light);
-  --stock-down: #{mat.get-theme-color($light-theme, error, 30)};
-  --primary-90: #{mat.get-theme-color($light-theme, primary, 90)};
-
-  [primary-color] {
-    color: #{mat.get-theme-color($light-theme, primary, 60)};
-  }
-
-  --app-title-gradient: var(--app-title-gradient-light);
-
-}
-
-html.dark {
-  --toolbar-gradient: var(--toolbar-gradient-dark);
-  --stock-up: var(--stock-up-dark);
-  --stock-down: #{mat.get-theme-color($dark-theme, error, 80)};
-  --primary-90: #{mat.get-theme-color($dark-theme, primary, 90)};
-
-  [primary-color] {
-    color: #{mat.get-theme-color($dark-theme, primary, 95)};
-  }
-
-  --app-title-gradient: var(--app-title-gradient-light);
+.mat-mdc-table .mat-mdc-header-cell,
+.mat-mdc-table .mat-mdc-cell {
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
 }

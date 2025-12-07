@@ -2,4 +2,6 @@ export enum ERoute {
   BOARD = 'board',
   THEME_TEST = 'theme-test',
   SETTINGS = 'settings',
+  DATA_GRID = 'data-grid',
+  BONDS = 'bonds',
 }

@@ -41,60 +41,64 @@
 
 // websocket-connection-factory.ts
 import { Injectable } from '@angular/core';
-import { WebSocketConfig, WebSocketConnection } from './types';
+import { WebSocketConfig } from './types';
 import { Subject } from 'rxjs';
+import { webSocket, WebSocketSubject } from 'rxjs/webSocket';
 
 @Injectable()
 export class WebSocketConnectionFactory {
 
-  createConnection<T>(config: WebSocketConfig): WebSocketConnection<T> {
-    console.log('🔌 Creating WebSocket to:', config.url);
+  createConnection<T>(config: WebSocketConfig): WebSocketSubject<T> {
 
-    const ws = new WebSocket(config.url, config.protocol);
-    const messagesSubject = new Subject<T>();
+    return webSocket(config);
 
-    // Фабрика должна быть единственным источником событий WebSocket
-    // next ппозволено делать только фабрике
-    ws.onopen = (event) => {
-      console.log('✅ WebSocket opened');
-      if (config.openObserver) {
-        config.openObserver.next(event);
-      }
-    };
+    // console.log('🔌 Creating WebSocket to:', config.url);
 
-    ws.onmessage = (event) => {
-      // console.log('📥 Raw message:', event.data);
-      try {
-        const data = JSON.parse(event.data);
-        messagesSubject.next(data as T);
-      } catch (error) {
-        console.error('Error parsing message:', error);
-      }
-    };
+    // const ws = new WebSocket(config.url, config.protocol);
+    // const messagesSubject = new Subject<T>();
 
-    ws.onerror = (error) => {
-      console.error('❌ WebSocket error:', error);
-    };
+    // // Фабрика должна быть единственным источником событий WebSocket
+    // // next ппозволено делать только фабрике
+    // ws.onopen = (event) => {
+    //   console.log('✅ WebSocket opened');
+    //   if (config.openObserver) {
+    //     config.openObserver.next(event);
+    //   }
+    // };
 
-    ws.onclose = (event) => {
-      console.log('🔌 WebSocket closed:', event.code, event.reason);
-      if (config.closeObserver) {
-        config.closeObserver.next(event);
-      }
-      messagesSubject.complete();
-    };
+    // ws.onmessage = (event) => {
+    //   // console.log('📥 Raw message:', event.data);
+    //   try {
+    //     const data = JSON.parse(event.data);
+    //     messagesSubject.next(data as T);
+    //   } catch (error) {
+    //     console.error('Error parsing message:', error);
+    //   }
+    // };
 
-    return {
-      messages$: messagesSubject.asObservable(),
-      send: (data: any) => {
-        if (ws.readyState === WebSocket.OPEN) {
-          ws.send(JSON.stringify(data));
-        }
-      },
-      disconnect: () => {
-        ws.close();
-      },
-      isConnected: () => ws.readyState === WebSocket.OPEN
-    };
+    // ws.onerror = (error) => {
+    //   console.error('❌ WebSocket error:', error);
+    // };
+
+    // ws.onclose = (event) => {
+    //   console.log('🔌 WebSocket closed:', event.code, event.reason);
+    //   if (config.closeObserver) {
+    //     config.closeObserver.next(event);
+    //   }
+    //   messagesSubject.complete();
+    // };
+
+    // return {
+    //   messages$: messagesSubject.asObservable(),
+    //   send: (data: any) => {
+    //     if (ws.readyState === WebSocket.OPEN) {
+    //       ws.send(JSON.stringify(data));
+    //     }
+    //   },
+    //   disconnect: () => {
+    //     ws.close();
+    //   },
+    //   isConnected: () => ws.readyState === WebSocket.OPEN
+    // };
   }
 }

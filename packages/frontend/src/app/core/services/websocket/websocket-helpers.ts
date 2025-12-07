@@ -1,0 +1,53 @@
+import { map, merge, Observable, shareReplay, startWith } from 'rxjs';
+import { ConnectionStatus } from './types';
+
+export function createConnectionStatus(
+  open$: Observable<Event>,
+  close$: Observable<CloseEvent>,
+  url: string
+): Observable<ConnectionStatus> {
+  return merge(
+    open$.pipe(
+      map(() => ({
+        url,
+        status: 'connected' as const,
+        message: 'Connected to server',
+        timestamp: new Date()
+      }))
+    ),
+    close$.pipe(
+      map(event => ({
+        url,
+        status: getStatusFromCode(event.code),
+        message: getHumanReadableMessage(event.code, event.reason),
+        timestamp: new Date()
+      }))
+    )
+  ).pipe(
+    startWith({
+      url,
+      status: 'connecting' as const,
+      message: 'Establishing connection...',
+      timestamp: new Date()
+    }),
+    shareReplay(1)
+  );
+}
+
+function getStatusFromCode(code: number): ConnectionStatus['status'] {
+  if (code === 1000) return 'disconnected';
+  if (code === 1006) return 'error';
+  return 'error';
+}
+
+function getHumanReadableMessage(code: number, reason: string): string {
+  const messages: Record<number, string> = {
+    1000: 'Connection closed normally',
+    1005: 'No status received',
+    1006: 'Connection lost. Reconnecting...',
+    1011: 'Server error occurred',
+    1012: 'Server is restarting'
+  };
+
+  return messages[code] || reason || 'Connection issue';
+}

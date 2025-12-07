@@ -27,7 +27,7 @@ export class SidenavMenuComponent {
     {
       route: ERoute.BOARD,
       title: 'Dashboard',
-      icon: 'grid_view',
+      icon: 'table_chart',
       exact: true,
     },
     {
@@ -40,7 +40,15 @@ export class SidenavMenuComponent {
       route: ERoute.THEME_TEST,
       title: 'Theme Test',
       icon: 'palette',
-      exact: true }
+      exact: true
+    },
+    {
+      route: ERoute.DATA_GRID,
+      title: 'Data Grid',
+      icon: 'grid_view',
+      exact: true
+    },
   ];
+
 
 }

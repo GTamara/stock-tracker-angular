@@ -34,12 +34,12 @@
 
 
         <div class="instrument-price">
-          <span class="price price-animated" [appPriceAnimate]="item.price">
+          <span class="price" [appPriceAnimate]="item.price">
             {{ formatPrice(item.price, item.symbol) }} {{ getUnit(item) }}
           </span>
           <div class="changes">
             @if (item.change !== undefined) {
-            <span class="change-absolute price-animated"
+            <span class="change-absolute"
               [class.positive]="item.change > 0"
               [class.negative]="item.change < 0"
               [appPriceAnimate]="item.change"
@@ -63,7 +63,6 @@
       }
 
     </div>
-<app-spinner />
     @if (isLoading()) {
       <app-spinner />
     }
