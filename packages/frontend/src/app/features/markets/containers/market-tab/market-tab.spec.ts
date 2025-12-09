@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DataGridPage } from './data-grid-page';
+import { MarketTab } from './market-tab';
 
-describe('DataGridPage', () => {
-  let component: DataGridPage;
-  let fixture: ComponentFixture<DataGridPage>;
+describe('MarketTab', () => {
+  let component: MarketTab;
+  let fixture: ComponentFixture<MarketTab>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DataGridPage]
+      imports: [MarketTab]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(DataGridPage);
+    fixture = TestBed.createComponent(MarketTab);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

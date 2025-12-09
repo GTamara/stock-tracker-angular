@@ -4,277 +4,187 @@
 
 @use './colors' as *;
 
-/*  ------- Настройки темы -------  */
+$colors-theme: mat.define-theme((
+  color: (theme-type: light,
+      primary: theme_turquoise.$primary-palette,
+      tertiary: theme_turquoise.$tertiary-palette,
+    ),
+    density: (scale: -1),
+  ));
 
-// // 1. Две темы: светлая и тёмная, обе на одной палитре
-$light-theme: mat.define-theme((color: (theme-type: light,
-        primary: theme_turquoise.$primary-palette,
-        tertiary: theme_turquoise.$tertiary-palette,
-      ),
-      density: (scale: -1),
-    ));
 
-$dark-theme: mat.define-theme((color: (theme-type: dark,
-        primary: theme_turquoise.$primary-palette,
-        tertiary: theme_lime.$tertiary-palette,
-      ),
-      density: (scale: 0),
-    ));
 
+// светлая тема
 :root,
 :root.light {
+  color-scheme: light;
+
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: theme_turquoise.$primary-palette,
+      secondary: theme_turquoise.$secondary-palette,
+      tertiary: theme_turquoise.$tertiary-palette,
+      neutral: theme_turquoise.$neutral-palette,
+      neutral-variant: theme_turquoise.$neutral-variant-palette,
+      error: theme_turquoise.$error-palette,
+    ),
+    density: 0,
+  ));
+
   --toolbar-gradient: var(--toolbar-gradient-light);
   --stock-up: var(--stock-up-light);
-  --stock-down: #{mat.get-theme-color($light-theme, error, 30)};
-  --primary-90: #{mat.get-theme-color($light-theme, primary, 90)};
-  --neutral-background-color: #{mat.get-theme-color($dark-theme, neutral, 60)};
-  --neutral-text-color: mat.get-theme-color($light-theme, on-surface);
   --app-title-gradient: var(--app-title-gradient-light);
-@include mat.form-field-overrides((
-    container-height: 30px,          // уменьшить общую высоту
-    container-vertical-padding: 4px, // поджать внутренние отступы
-  ));
-  mat-icon[primary-color] {
-    color: #{mat.get-theme-color($light-theme, primary, 60)};
-  }
-
-  mat-icon[secondary-color] {
-    color: #{mat.get-theme-color($light-theme, secondary, 60)};
-  }
-
-  mat-icon[tertiary-color] {
-    color: #{mat.get-theme-color($light-theme, secondary, 60)};
-  }
-
-  mat-icon[neutral-color] {
-    color: var(--neutral-background-color);
-  }
-
-  mat-icon[error-color] {
-    color: #{mat.get-theme-color($light-theme, error, 60)};
-  }
-}
-
-:root.dark {
-  --toolbar-gradient: var(--toolbar-gradient-dark);
-  --stock-up: var(--stock-up-dark);
-  --stock-down: #{mat.get-theme-color($dark-theme, error, 80)};
-  --primary-90: #{mat.get-theme-color($dark-theme, primary, 90)};
-  --neutral-background-color: #{mat.get-theme-color($dark-theme, neutral, 20)};
-  --neutral-text-color: #{mat.get-theme-color($dark-theme, on-surface)};
-  --app-title-gradient: var(--app-title-gradient-light);
-
-  mat-icon[primary-color] {
-    color: #{mat.get-theme-color($dark-theme, primary, 95)};
-  }
-
-  mat-icon[secondary-color] {
-    color: #{mat.get-theme-color($dark-theme, secondary, 60)};
-  }
-
-  mat-icon[tertiary-color] {
-    color: #{mat.get-theme-color($dark-theme, tertiary, 60)};
-  }
-
-  mat-icon[neutral-color] {
-    color: #{mat.get-theme-color($dark-theme, neutral, 60)};
-  }
-
-  mat-icon[error-color] {
-    color: #{mat.get-theme-color($dark-theme, error, 60)};
-  }
-}
-
-
-:root,
-:root.light {
-  // базовые настройки кастомной темы
-  color-scheme: light;
-  @include mat.all-component-themes($light-theme);
-  @include mat.system-level-colors($light-theme);
-  @include mat.system-level-typography($light-theme);
+  --mat-primary-50: #{mat.get-theme-color($colors-theme, primary, 50)};
+  --mat-primary-60: #{mat.get-theme-color($colors-theme, primary, 60)};
+  --mat-primary-70: #{mat.get-theme-color($colors-theme, primary, 70)};
 
   @include mat.progress-spinner-overrides(
     (active-indicator-color: var(---mat-snack-bar-button-color))
   );
-
-  // Переопределение стилей компонентов
-  [primary-color] {
-    @include mat.button-color($light-theme, $color-variant: primary);
-    @include mat.checkbox-color($light-theme, $color-variant: primary);
-    @include mat.radio-color($light-theme, $color-variant: primary);
-    @include mat.slide-toggle-color($light-theme, $color-variant: primary);
-    @include mat.slider-color($light-theme, $color-variant: primary);
-  }
-
-  [secondary-color] {
-    @include mat.button-color($light-theme, $color-variant: secondary);
-    @include mat.checkbox-color($light-theme, $color-variant: secondary);
-    @include mat.radio-color($light-theme, $color-variant: secondary);
-    @include mat.slide-toggle-color($light-theme, $color-variant: secondary);
-    @include mat.slider-color($light-theme, $color-variant: secondary);
-  }
-
-  [tertiary-color] {
-    @include mat.button-color($light-theme, $color-variant: tertiary);
-    @include mat.checkbox-color($light-theme, $color-variant: tertiary);
-    @include mat.radio-color($light-theme, $color-variant: tertiary);
-    @include mat.slide-toggle-color($light-theme, $color-variant: tertiary);
-    @include mat.slider-color($light-theme, $color-variant: tertiary);
-  }
-
-  [neutral-color] {
-    // поверх переопределяем фон/текст из neutral‑палитры:
-    background-color: mat.get-theme-color($light-theme, neutral, 90);
-    color: mat.get-theme-color($light-theme, on-surface);
-  }
-
-  [error-color] {
-    @include mat.button-color($light-theme, $color-variant: error);
-    @include mat.checkbox-color($light-theme, $color-variant: error);
-    @include mat.radio-color($light-theme, $color-variant: error);
-    @include mat.slide-toggle-color($light-theme, $color-variant: error);
-    @include mat.slider-color($light-theme, $color-variant: error);
-  }
 }
 
+// тёмная тема
 :root.dark {
-  // базовые настройки кастомной темы
   color-scheme: dark;
-  @include mat.all-component-themes($dark-theme);
-  @include mat.system-level-colors($dark-theme);
-  @include mat.system-level-typography($dark-theme);
+
+  @include mat.theme((
+    color: (
+      theme-type: dark,
+      primary: theme_turquoise.$primary-palette,
+      secondary: theme_lime.$secondary-palette,
+      tertiary: theme_lime.$tertiary-palette,
+      neutral: theme_lime.$neutral-palette,
+      neutral-variant: theme_lime.$neutral-variant-palette,
+      error: theme_lime.$error-palette,
+
+    ),
+    density: 0,
+  ));
+
+  --toolbar-gradient: var(--toolbar-gradient-dark);
+  --stock-up: var(--stock-up-dark);
+  --app-title-gradient: var(--app-title-gradient-light);
 
   @include mat.progress-spinner-overrides((
     active-indicator-color: var(--mat-sys-tertiary)
   ));
 
-  // Переопределение стилей компонентов
-  [primary-color] {
-    @include mat.button-color($dark-theme, $color-variant: primary);
-    @include mat.checkbox-color($dark-theme, $color-variant: primary);
-    @include mat.radio-color($dark-theme, $color-variant: primary);
-    @include mat.slide-toggle-color($dark-theme, $color-variant: primary);
-    @include mat.slider-color($dark-theme, $color-variant: primary);
-  }
-
-  [secondary-color] {
-    @include mat.button-color($dark-theme, $color-variant: secondary);
-    @include mat.checkbox-color($dark-theme, $color-variant: secondary);
-    @include mat.radio-color($dark-theme, $color-variant: secondary);
-    @include mat.slide-toggle-color($dark-theme, $color-variant: secondary);
-    @include mat.slider-color($dark-theme, $color-variant: secondary);
-  }
-
-  [tertiary-color] {
-    @include mat.button-color($dark-theme, $color-variant: tertiary);
-    @include mat.checkbox-color($dark-theme, $color-variant: tertiary);
-    @include mat.radio-color($dark-theme, $color-variant: tertiary);
-    @include mat.slide-toggle-color($dark-theme, $color-variant: tertiary);
-    @include mat.slider-color($dark-theme, $color-variant: tertiary);
-
-  }
-
-  [neutral-color] {
-    background-color: mat.get-theme-color($dark-theme, neutral, 20);
-    color: mat.get-theme-color($dark-theme, on-surface);
-  }
-
-  [error-color] {
-    @include mat.button-color($dark-theme, $color-variant: error);
-    @include mat.checkbox-color($dark-theme, $color-variant: error);
-    @include mat.radio-color($dark-theme, $color-variant: error);
-    @include mat.slide-toggle-color($dark-theme, $color-variant: error);
-    @include mat.slider-color($dark-theme, $color-variant: error);
-  }
+  // при необходимости — свои overrides для dark
+  @include mat.form-field-overrides((
+    container-height: 30px,
+    container-vertical-padding: 4px,
+  ));
 }
 
 :root {
-  --page-padding: 1.5rem;
+  @include mat.system-classes();
 
-  // сделать только form-field плотнее
-  @include mat.form-field-density(-3);
+  --page-padding: 1.5rem;
+  --stock-down: var(--mat-sys-error);
+
   @include mat.form-field-overrides((
-    container-height: 30px,          // уменьшить общую высоту
-    container-vertical-padding: 4px, // поджать внутренние отступы
+    // container-height: 34px,
+    container-vertical-padding: 4px,
+  ));
+
+  @include mat.form-field-density(-5);
+
+  @include mat.table-overrides((
+    // background-color: orange,
+    // header-headline-color: red,
+    row-item-outline-color: var(--mat-sys-outline-variant),
+  ));
+
+  @include mat.tabs-overrides((
+    active-indicator-color: var(--mat-primary-70),
+    active-focus-indicator-color: var(--mat-primary-70),
+    active-label-text-color: var(--mat-sys-primary),
+    active-focus-label-text-color: var(--mat-primary-50),
+    active-ripple-color: var(--mat-sys-on-primary-container),
   ));
 
   [primary-color] {
-    @include mat.chips-overrides((
-      label-text-color: var(--mat-sys-on-primary),
-      selected-label-text-color: var(--mat-sys-on-primary),
-      elevated-container-color: var(--mat-sys-primary),
+    @include mat.button-overrides((
+      filled-container-color: var(--mat-sys-primary),
     ));
 
-    // Икон‑кнопки (mat-icon-button)
-    @include mat.icon-button-overrides((icon-color: var(--mat-sys-primary),
-      ripple-color: var(--mat-sys-on-primary-container),
-      // при необходимости — hover/focus/pressed state-layer-цвета:
-      state-layer-color: var(--mat-sys-primary),
-      disabled-state-layer-color: var(--mat-sys-on-surface),
+    @include mat.chips-overrides((
+      elevated-container-color: var(--mat-sys-primary), // фон "elevated" чипов
+      outline-color: var(--mat-sys-primary), // outline‑чипы
+      label-text-color: var(--mat-sys-on-primary),
+    ));
+
+    @include mat.icon-overrides((
+      color: var(--mat-primary-60),
+    ));
+  }
+
+  [accent-color] {
+    @include mat.icon-overrides((
+      color: var(--mat-primary-70),
     ));
   }
 
   [secondary-color] {
-    @include mat.chips-overrides((
-      label-text-color: var(--mat-sys-on-secondary),
-      selected-label-text-color: var(--mat-sys-on-secondary),
-      elevated-container-color: var(--mat-sys-secondary),
+    @include mat.button-overrides((
+      filled-container-color: var(--mat-sys-secondary),
     ));
 
-    // Икон‑кнопки (mat-icon-button)
-    @include mat.icon-button-overrides((icon-color: var(--mat-sys-secondary),
-      ripple-color: var(--mat-sys-on-secondary-container),
-      // при необходимости — hover/focus/pressed state-layer-цвета:
-      state-layer-color: var(--mat-sys-secondary),
-      disabled-state-layer-color: var(--mat-sys-on-surface),
+    @include mat.chips-overrides((
+      elevated-container-color: var(--mat-sys-secondary),
+      outline-color: var(--mat-sys-secondary),
+      label-text-color: var(--mat-sys-on-secondary),
+    ));
+
+    @include mat.icon-overrides((
+      color: var(--mat-sys-secondary),
     ));
   }
 
   [tertiary-color] {
-    @include mat.chips-overrides((
-      label-text-color: var(--mat-sys-on-tertiary),
-      selected-label-text-color: var(--mat-sys-on-tertiary),
-      elevated-container-color: var(--mat-sys-tertiary),
+    @include mat.button-overrides((
+      filled-container-color: var(--mat-sys-tertiary),
     ));
 
-        // Икон‑кнопки (mat-icon-button)
-    @include mat.icon-button-overrides((icon-color: var(--mat-sys-tertiary),
-      ripple-color: var(--mat-sys-on-tertiary-container),
-      // при необходимости — hover/focus/pressed state-layer-цвета:
-      state-layer-color: var(--mat-sys-tertiary),
-      disabled-state-layer-color: var(--mat-sys-on-surface),
+    @include mat.chips-overrides((
+      elevated-container-color: var(--mat-sys-tertiary-fixed-dim),
+      outline-color: var(--mat-sys-tertiary),
+      label-text-color: var(--mat-sys-on-surface),
+      hover-state-layer-color: var(--mat-sys-tertiary),
+    ));
+
+    @include mat.icon-overrides((
+      color: var(--mat-sys-tertiary),
     ));
   }
 
   [neutral-color] {
-    @include mat.chips-overrides((
-      label-text-color: var(--mat-sys-on-neutral),
-      selected-label-text-color: var(--neutral-text-color),
-      elevated-container-color: var(--neutral-background-color),
+    @include mat.button-overrides((
+      filled-container-color: var(--mat-sys-neutral),
     ));
 
-    // Икон‑кнопки (mat-icon-button)
-    @include mat.icon-button-overrides((icon-color: var(--mat-sys-primary),
-      ripple-color: var(--mat-sys-on-neutral-container),
-      // при необходимости — hover/focus/pressed state-layer-цвета:
-      state-layer-color: var(--mat-sys-neutral),
-      disabled-state-layer-color: var(--neutral-background-color),
+    @include mat.icon-overrides((
+      color: var(--mat-sys-neutral),
     ));
   }
 
   [error-color] {
+    @include mat.button-overrides((
+      filled-container-color: var(--mat-sys-error),
+    ));
+
     @include mat.chips-overrides((
       label-text-color: var(--mat-sys-on-error),
       selected-label-text-color: var(--mat-sys-on-error),
       elevated-container-color: var(--mat-sys-error),
+      outline-color: var(--mat-sys-error),
+    ));
+
+    @include mat.icon-overrides((
+      color: var(--mat-sys-error),
     ));
   }
-}
-
-body {
-  margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
 html,
@@ -282,7 +192,15 @@ body {
   height: 100%;
 }
 
-.mat-mdc-table .mat-mdc-header-cell,
-.mat-mdc-table .mat-mdc-cell {
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
 }
+
+// .active-tab {
+//   // border: 1px solid var(--mat-primary-50);
+//   border-radius: 50% 0 0 0;
+// }

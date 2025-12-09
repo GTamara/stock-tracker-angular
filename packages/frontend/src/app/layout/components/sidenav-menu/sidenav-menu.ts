@@ -31,6 +31,12 @@ export class SidenavMenuComponent {
       exact: true,
     },
     {
+      route: ERoute.MARKETS,
+      title: 'Markets',
+      icon: 'grid_view',
+      exact: true
+    },
+        {
       route: ERoute.SETTINGS,
       title: 'Settings',
       icon: 'settings',
@@ -40,12 +46,6 @@ export class SidenavMenuComponent {
       route: ERoute.THEME_TEST,
       title: 'Theme Test',
       icon: 'palette',
-      exact: true
-    },
-    {
-      route: ERoute.DATA_GRID,
-      title: 'Data Grid',
-      icon: 'grid_view',
       exact: true
     },
   ];

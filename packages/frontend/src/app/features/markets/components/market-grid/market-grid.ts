@@ -1,8 +1,10 @@
-import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
+import { SelectionModel } from '@angular/cdk/collections';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, input, InputSignal, ViewChild } from '@angular/core';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatRippleModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,7 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSort, MatSortModule } from '@angular/material/sort';
-import { MatColumnDef, MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 export interface Bond {
@@ -23,7 +25,7 @@ export interface Bond {
 }
 
 @Component({
-  selector: 'app-fin-instruments-grid',
+  selector: 'app-market-grid',
   imports: [
     MatTableModule,
     MatSortModule,
@@ -37,14 +39,15 @@ export interface Bond {
     MatRippleModule,
     MatFormFieldModule,
     MatInputModule,
+    MatCheckboxModule,
 
     DatePipe,
     DecimalPipe
   ],
-  templateUrl: './fin-instruments-grid.html',
-  styleUrl: './fin-instruments-grid.scss',
+  templateUrl: './market-grid.html',
+  styleUrl: './market-grid.scss',
 })
-export class FinInstrumentsGrid {
+export class MarketGridComponent {
 
 
   bonds: InputSignal<Bond[]> = input<Bond[]>([]);
@@ -53,11 +56,12 @@ export class FinInstrumentsGrid {
 
   @ViewChild(MatSort) sort!: MatSort;
 
-  displayedColumns = ['symbol', 'name', 'yield', 'maturity', 'price', 'change', 'actions'];
+  displayedColumns = ['select', 'symbol', 'name', 'yield', 'maturity', 'price', 'change', 'actions'];
   dataSource = new MatTableDataSource<Bond>([]);
   now = new Date();
 
-  // Вычисляемые сигналы для статистики
+  selection = new SelectionModel<Bond>(true, []);
+
   totalBonds = computed(() => this.bonds().length);
   avgYield = computed(() => {
     const bonds = this.bonds();
@@ -72,12 +76,10 @@ export class FinInstrumentsGrid {
     this.dataSource.sort = this.sort;
   }
 
-  // Автоматическое обновление данных при изменении входного сигнала
   ngOnChanges() {
     this.dataSource.data = this.bonds();
   }
 
-  // Методы форматирования
   getChangeIcon(change: number): string {
     return change >= 0 ? 'trending_up' : 'trending_down';
   }
@@ -146,5 +148,30 @@ export class FinInstrumentsGrid {
   applyFilter(event: Event): void {
     const filterValue = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filterValue.trim().toLowerCase();
+  }
+
+  //** Whether the number of selected elements matches the total number of rows. */
+  isAllSelected() {
+    const numSelected = this.selection.selected.length;
+    const numRows = this.dataSource.data.length;
+    return numSelected === numRows;
+  }
+
+  /** Selects all rows if they are not all selected; otherwise clear selection. */
+  toggleAllRows() {
+    if (this.isAllSelected()) {
+      this.selection.clear();
+      return;
+    }
+
+    this.selection.select(...this.dataSource.data);
+  }
+
+  /** The label for the checkbox on the passed row */
+  checkboxLabel(row?: Bond): string {
+    if (!row) {
+      return `${this.isAllSelected() ? 'deselect' : 'select'} all`;
+    }
+    return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row`;
   }
 }

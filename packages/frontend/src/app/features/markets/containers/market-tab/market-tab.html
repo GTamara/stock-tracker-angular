@@ -1,0 +1,9 @@
+<h2 class="page-title">
+  {{ title$ | async }}
+</h2>
+
+<app-market-grid
+  [bonds]="bonds"
+  [title]="'Мои облигации'"
+  [isLoading]="false"
+/>

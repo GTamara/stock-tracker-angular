@@ -9,27 +9,48 @@
   </mat-form-field>
 
   <!-- Статистика -->
-  <mat-chip-set>
+  <div class="chip-set">
     <mat-chip highlighted primary-color>
-      <mat-icon>list</mat-icon>
-      <span>Всего: {{ totalBonds() }}</span>
-    </mat-chip>
-
-    <mat-chip highlighted>
-      <mat-icon>trending_up</mat-icon>
-      Ср. доходность: {{ avgYield() | number:'1.2-2' }}%
+      <div class="content">
+        <mat-icon>list</mat-icon>
+        <span>Всего: {{ totalBonds() }}</span>
+      </div>
     </mat-chip>
 
     <mat-chip highlighted neutral-color>
-      <mat-icon>show_chart</mat-icon>
-      Рост: {{ positiveChanges() }}/{{ totalBonds() }}
+      <div class="content">
+        <mat-icon>show_chart</mat-icon>
+        Рост: {{ positiveChanges() }}/{{ totalBonds() }}
+      </div>
     </mat-chip>
-  </mat-chip-set>
+
+    <mat-chip highlighted tertiary-color>
+      <div class="content">
+        <mat-icon>trending_up</mat-icon>
+        Ср. доходность: {{ avgYield() | number:'1.2-2' }}%
+      </div>
+    </mat-chip>
+  </div>
 </div>
 
-<div class="table-container" [class.loading]="isLoading()">
+<div class="table-container container-for-queries">
   <mat-table [dataSource]="dataSource" matSort class="mat-elevation-z0">
-
+  <ng-container matColumnDef="select">
+    <mat-header-cell mat-header-cell *matHeaderCellDef class="select-cell">
+      <mat-checkbox (change)="$event ? toggleAllRows() : null"
+                    [checked]="selection.hasValue() && isAllSelected()"
+                    [indeterminate]="selection.hasValue() && !isAllSelected()"
+                    [aria-label]="checkboxLabel()">
+      </mat-checkbox>
+    </mat-header-cell>
+    <mat-cell *matCellDef="let row" class="select-cell">
+      <mat-checkbox (click)="$event.stopPropagation()"
+                    (change)="$event ? selection.toggle(row) : null"
+                    [checked]="selection.isSelected(row)"
+                    [aria-label]="checkboxLabel(row)">
+      </mat-checkbox>
+    </mat-cell>
+  </ng-container>
     <!-- Тикер -->
     <ng-container matColumnDef="symbol">
       <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
@@ -54,7 +75,7 @@
       <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
         <div class="column-header">
           <mat-icon>description</mat-icon>
-          <span>Название</span>
+          Название
         </div>
       </mat-header-cell>
       <mat-cell mat-cell *matCellDef="let bond" class="name-cell">
@@ -92,7 +113,7 @@
             [matTooltip]="getMaturityStatus(bond.maturity).tooltip">
             {{ getMaturityStatus(bond.maturity).icon }}
           </mat-icon>
-          <span>{{ bond.maturity }}</span>
+          {{ bond.maturity }}
         </div>
       </mat-cell>
     </ng-container>
@@ -131,29 +152,29 @@
 
     <!-- Действия -->
     <ng-container matColumnDef="actions">
-      <mat-header-cell mat-header-cell *matHeaderCellDef>
+      <mat-header-cell mat-header-cell *matHeaderCellDef class="actions-cell">
         <div class="column-header">
           <mat-icon>more_vert</mat-icon>
           <span>Действия</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let bond">
+      <mat-cell mat-cell *matCellDef="let bond" class="actions-cell">
         <div class="actions-content">
           <button mat-icon-button
             [matTooltip]="'Купить ' + bond.symbol"
             (click)="onBuyClick(bond, $event)"
           >
-            <mat-icon primary-color>shopping_cart</mat-icon>
+            <mat-icon primary-color class="action-icon">shopping_cart</mat-icon>
           </button>
 
           <button mat-icon-button [matTooltip]="'Добавить ' + bond.symbol + ' в отслеживаемые'"
             (click)="onAddToWatchlist(bond, $event)">
-            <mat-icon class="gold-color">star_border</mat-icon>
+            <mat-icon class="gold-color action-icon">star_border</mat-icon>
             <!-- star -->
           </button>
 
           <button mat-icon-button [matTooltip]="'Подробнее о ' + bond.symbol">
-            <mat-icon neutral-color>info</mat-icon>
+            <mat-icon neutral-color class="action-icon">info</mat-icon>
           </button>
         </div>
       </mat-cell>
@@ -177,6 +198,7 @@
 
   </mat-table>
 </div>
+
 <div class="footer-actions">
   <span class="last-update">Обновлено: {{ now | date:'dd.MM.yyyy HH:mm' }}</span>
   <button matButton="outlined">

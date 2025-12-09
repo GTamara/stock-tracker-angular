@@ -1,0 +1,20 @@
+<mat-tab-group
+  [(selectedIndex)]="activeTabIndex"
+  (selectedTabChange)="onTabChange($event)"
+>
+  @for (tab of tabs; track $index) {
+    <mat-tab
+      labelClass="active-tab"
+    >
+      <ng-template mat-tab-label>
+        <div class="tab">
+          <mat-icon primary-color class="tab__icon">
+            {{ tab.icon }}
+          </mat-icon>
+          {{ tab.label }}
+        </div>
+      </ng-template>
+      <router-outlet></router-outlet>
+    </mat-tab>
+  }
+</mat-tab-group>

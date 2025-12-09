@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FinInstrumentsGrid } from './fin-instruments-grid';
+import { MarketGridComponent } from './market-grid';
 
 describe('FinInstrumentsGrid', () => {
-  let component: FinInstrumentsGrid;
-  let fixture: ComponentFixture<FinInstrumentsGrid>;
+  let component: MarketGridComponent;
+  let fixture: ComponentFixture<MarketGridComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FinInstrumentsGrid]
+      imports: [MarketGridComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FinInstrumentsGrid);
+    fixture = TestBed.createComponent(MarketGridComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

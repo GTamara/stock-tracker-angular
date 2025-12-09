@@ -27,19 +27,15 @@ export const routes: Routes = [
       .then(m => m.ConnectionTestComponent),
   },
   {
-    path: ERoute.BONDS,
-    loadComponent: () => import('../pages/data-grid-page/data-grid-page')
-      .then(m => m.DataGridPageComponent),
-    data: {
-       title: 'Мои облигации',
-       icon: 'corporate_fare',
-    },
+  path: `${ERoute.MARKETS}`,
+    loadChildren: () => import('../features/markets/markets.routes')
+      .then(m => m.MARKETS_ROUTES),
   },
-  {
-    path: ERoute.DATA_GRID,
-    loadComponent: () => import('../pages/data-grid-page/data-grid-page')
-      .then(m => m.DataGridPageComponent),
-  },
+  // {
+  //   path: ERoute.DATA_GRID,
+  //   loadComponent: () => import('../pages/data-grid-page/data-grid-page')
+  //     .then(m => m.DataGridPageComponent),
+  // },
   {
     path: '**',
     redirectTo: ERoute.BOARD,
