@@ -63,7 +63,7 @@
         <div class="symbol-content">
           <mat-icon class="bond-icon" color="primary">currency_ruble</mat-icon>
           <div>
-            <strong class="symbol-text">{{ bond.symbol }}</strong>
+            <strong class="symbol-text">{{ bond.symbol }}</strong>&nbsp;
             <div class="type">ОФЗ</div>
           </div>
         </div>
@@ -152,13 +152,13 @@
 
     <!-- Действия -->
     <ng-container matColumnDef="actions">
-      <mat-header-cell mat-header-cell *matHeaderCellDef class="actions-cell">
+      <mat-header-cell mat-header-cell *matHeaderCellDef>
         <div class="column-header">
           <mat-icon>more_vert</mat-icon>
           <span>Действия</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let bond" class="actions-cell">
+      <mat-cell mat-cell *matCellDef="let bond">
         <div class="actions-content">
           <button mat-icon-button
             [matTooltip]="'Купить ' + bond.symbol"

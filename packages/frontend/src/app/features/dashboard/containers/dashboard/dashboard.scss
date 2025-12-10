@@ -1,14 +1,15 @@
-// .widgets-grid {
-//   display: grid;
-//   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-//   gap: 2rem;
-//   grid-auto-flow: dense;
-//   align-items: start;
-//   box-sizing: border-box;
-// }
+:host {
+  display: block;
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  container-type: inline-size;
+  padding: var(--page-padding);
+}
 
 .widgets-grid {
-  column-count: 3;
+  column-count: 4;
   column-gap: 2rem;
   column-fill: balance;
 
@@ -17,299 +18,33 @@
     display: inline-block; // Важно!
     width: 100%;
     margin-bottom: 2rem;
-    page-break-inside: avoid; // Для печати
+    page-break-inside: avoid; // Для печати!
   }
 }
 
-// Адаптивность
-@media (max-width: 1200px) {
+/* Стили для отзывчивого дизайна */
+:host {
+  container-type: inline-size;
+  container-name: host-container;
+}
+
+@container host-container (width <= 1500px) {
+  .widgets-grid {
+    column-count: 3;
+  }
+}
+
+@container host-container (width <= 1230px) {
   .widgets-grid {
     column-count: 2;
   }
 }
 
-@media (max-width: 768px) {
+@container host-container (width <= 800px) {
   .widgets-grid {
     column-count: 1;
+    margin: auto;
+    max-width: 600px;
   }
 }
 
-.instrument-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.instrument-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--mat-card-outlined-container-color);
-
-  &:last-child {
-    border-bottom: none;
-  }
-}
-
-.instrument-info {
-  display: flex;
-  flex-direction: column;
-
-  .symbol {
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--mat-sys-on-surface);
-  }
-
-  .name {
-    font-size: 12px;
-    color: var(--mat-sys-on-surface-variant);
-    margin-top: 2px;
-  }
-}
-
-.instrument-price {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-
-  .price {
-    font-weight: 600;
-    font-size: 14px;
-    color: #333;
-    margin-bottom: 2px;
-  }
-
-  .changes {
-    display: flex;
-    gap: 4px;
-    font-size: 12px;
-  }
-
-  .change-absolute,
-  .change-percent {
-    &.positive {
-      color: var(--stock-up);
-    }
-
-    &.negative {
-      color: var(--stock-down);
-    }
-  }
-}
-
-.region {
-  font-size: 10px;
-  color: var(--mat-sys-on-surface-variant);
-  opacity: 0.7;
-}
-
-.widget-card:nth-child(1) mat-icon {
-  color: #2196f3;
-}
-
-.widget-card:nth-child(2) mat-icon {
-  color: #ff9800;
-}
-
-.widget-card:nth-child(3) mat-icon {
-  color: #795548;
-}
-
-@media (max-width: 768px) {
-  .widgets-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .dashboard {
-    padding: 16px;
-
-    &-title {
-      font-size: 20px;
-      margin-bottom: 16px;
-      font-weight: var(--mat-sys-label-large-weight);
-    }
-  }
-
-  .instrument-price .changes {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1px;
-  }
-
-  .instrument-info {
-    .symbol {
-      font-size: 13px;
-    }
-
-    .name {
-      font-size: 11px;
-    }
-  }
-}
-
-
-// -------
-// Стили для виджета мировых индексов
-.widget-card {
-  mat-card-header {
-    border-bottom:
-      var(--mat-card-outlined-outline-width)
-      solid
-      var(--mat-card-filled-container-color);
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-
-    mat-card-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 18px;
-      font-weight: var(--mat-sys-label-large-weight);
-
-      mat-icon {
-        color: var(--mat-sys-primary);
-      }
-    }
-  }
-}
-
-.instrument-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.instrument-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--mat-card-outlined-container-color);
-
-  &:last-child {
-    border-bottom: none;
-  }
-}
-
-.instrument-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-
-  .symbol {
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--mat-sys-on-surface);
-    font-family: 'Roboto Mono', monospace;
-  }
-
-  .name-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .name {
-    font-size: 12px;
-    color: var(--mat-sys-on-surface-variant);
-  }
-
-  .region {
-    font-size: 10px;
-    color: var(--mat-sys-on-surface-variant);
-    opacity: 0.7;
-    padding: 2px 6px;
-    background-color: var(--mat-sys-surface-container-high);
-    border-radius: 10px;
-    line-height: 1;
-  }
-}
-
-.instrument-price {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  gap: 2px;
-
-  .price {
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--mat-sys-on-surface);
-    font-family: 'Roboto Mono', monospace;
-  }
-
-  .changes {
-    display: flex;
-    gap: 4px;
-    font-size: 12px;
-  }
-
-  .change-absolute, .change-percent {
-    &.positive {
-      color: var(--stock-up);
-    }
-
-    &.negative {
-      color: var(--stock-down);
-    }
-  }
-
-  .change-absolute {
-    font-weight: 500;
-  }
-
-  .change-percent {
-    opacity: 0.9;
-  }
-}
-
-.yield {
-  color: var(--stock-up);
-  font-weight: 500;
-}
-
-.maturity {
-  // color: #666;
-  font-size: 0.9em;
-}
-
-// Для мобильных
-@media (max-width: 768px) {
-  .instrument-item {
-    flex-direction: column;
-    gap: 8px;
-    align-items: stretch;
-  }
-
-  .instrument-price {
-    align-items: flex-start;
-    text-align: left;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-
-    .price {
-      font-size: 13px;
-    }
-
-    .changes {
-      font-size: 11px;
-    }
-  }
-
-  .instrument-info {
-    .symbol {
-      font-size: 13px;
-    }
-
-    .name {
-      font-size: 11px;
-    }
-  }
-}

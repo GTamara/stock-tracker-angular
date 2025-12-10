@@ -1,13 +1,17 @@
 <mat-card class="widget-card">
   <mat-card-header>
     <mat-card-title>
-      <mat-icon primary-color>{{ titleIcon() }}</mat-icon>
-      {{ title() }}
+      <div [routerLink]="routerLink()" class="card-title">
+        <mat-icon [attr.data-index]="cardIndex()">{{ titleIcon() }}</mat-icon>
+        <div class="wrapper">
+          <a class="link link-nice">{{ title() }}</a>
+        </div>
+      </div>
     </mat-card-title>
     <app-filter-menu [fields]="filterItems()" [sortState]="sortStateSubj.value" (changeSort)="sortData($event)">
     </app-filter-menu>
   </mat-card-header>
-
+{{ cardIndex() }}
   <mat-card-content>
     <div class="instrument-list">
       @for (item of sortedData$ | async; track $index) {
@@ -17,21 +21,6 @@
           <span class="symbol">{{ item.symbol }}</span>
           <span class="name">{{ item.name }}</span>
         </div>
-
-        <!-- Доходность (важное поле!) -->
-        @if (item?.yield !== undefined) {
-        <div class="yield">
-          Доходность: <strong>{{ item.yield }}%</strong>
-        </div>
-        }
-
-        @if (item.maturity !== undefined) {
-        <!-- Дата погашения -->
-        <div class="maturity">
-          Погашение: {{ item.maturity }}
-        </div>
-        }
-
 
         <div class="instrument-price">
           <span class="price" [appPriceAnimate]="item.price">

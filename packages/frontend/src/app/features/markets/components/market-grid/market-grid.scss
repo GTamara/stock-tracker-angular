@@ -11,31 +11,62 @@
   gap: 8px;
 }
 
+
+// Стили для таблицы лучше, чем у Material
 .table-container {
-  position: relative;
-  border-radius: 12px;
-  overflow: auto;
-  border: 1px solid var(--mat-sys-outline-variant);
+    position: relative;
+    border-radius: 12px;
+    border: 1px solid var(--mat-sys-outline-variant);
+    overflow-x: auto;
 
   mat-table {
-    // width: 100%;
-    // background: transparent;
+    width: min-content;
+    // Делаем САМУ ТАБЛИЦУ grid-контейнером
+    display: grid !important;
+    grid-template-columns:
+      60px
+      minmax(220px, auto)
+      minmax(140px, auto)
+      minmax(110px, auto)
+      minmax(140px, auto)
+      minmax(90px, auto)
+      minmax(110px, auto)
+      minmax(160px, auto);
 
-    mat-header-row {
-      background: var(--mat-sys-surface-container-low);
+    // Заголовок и строки - grid-элементы
+    mat-header-row,
+    mat-row {
+      // Ключевая строка!
+      display: contents !important;
 
-      mat-header-cell {
-        color: var(--mat-sys-on-surface-variant);
+      mat-header-cell,
+      mat-cell {
+        min-width: 0;
+        overflow: visible;
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+}
 
-        .column-header {
-          @include flex-cell;
 
-          mat-icon {
-            font-size: 18px;
-            width: 18px;
-            height: 18px;
-            opacity: 0.8;
-          }
+.table-container {
+  mat-header-row {
+    background: var(--mat-sys-surface-container-low);
+
+    mat-header-cell {
+      color: var(--mat-sys-on-surface-variant);
+
+      .column-header {
+        @include flex-cell;
+        flex-direction: column;
+
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+          opacity: 0.8;
         }
       }
     }
@@ -93,7 +124,6 @@
 .symbol-content {
   @include flex-cell;
   gap: 15px;
-  flex-shrink: 0;
 
   .symbol-text {
     font-size: 15px;
@@ -140,18 +170,14 @@
   font-weight: 600;
 }
 
-.actions-cell {
-  min-width: 82px;
+.actions-content {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
 
-  .actions-content {
-    display: flex;
-    gap: 4px;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-
-    .gold-color {
-      color: #d3b303 !important;
-    }
+  .gold-color {
+    color: #d3b303 !important;
   }
 }
 
@@ -204,47 +230,38 @@
   }
 }
 
+/* Стили для отзывчивого дизайна */
+
 :host {
   container-type: inline-size;
   container-name: host-container;
 }
 
 @container host-container (width <= 1000px) {
-  .header .chip-set mat-icon {
-    display: none;
-  }
+  .header {
+      .chip-set {
+        display: flex;
+        gap: 10px;
 
-  .column-header {
-    flex-direction: column;
+        mat-icon {
+          display: none;
+        }
+      }
   }
 }
 
 @container host-container (width <= 800px) {
 
-  .table-container {
-    overflow-x: auto;
-
-    mat-table {
-      min-width: 900px;
-
-      mat-icon:not(.action-icon):not(.column-header mat-icon) {
-        display: none;
-      }
-    }
-  }
-
+  mat-icon:not(.action-icon):not(.column-header mat-icon),
   .chip-set mat-icon {
     display: none;
   }
 }
 
-@container host-container (width <= 650px) {
-  .header {
-
-    .chip-set {
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
+@container host-container (width <= 750px) {
+  .chip-set {
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 }
 
@@ -262,7 +279,5 @@
       flex-grow: 1;
       order: 1;
     }
-
-
   }
 }

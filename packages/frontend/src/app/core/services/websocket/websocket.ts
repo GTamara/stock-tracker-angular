@@ -6,10 +6,12 @@ import { ConnectionStatus } from './types';
 
 interface StockState {
   subscribedStocks: string[];
+  symbols: string[];
 }
 
 const defaultState: StockState = {
-  subscribedStocks: []
+  subscribedStocks: [],
+  symbols: [],
 };
 
 export interface StockMessage {
@@ -18,7 +20,7 @@ export interface StockMessage {
   symbols?: string[];
 }
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class WebsocketService extends ComponentStore<StockState> {
 
   private readonly startConnectionSubj = new Subject<void>();

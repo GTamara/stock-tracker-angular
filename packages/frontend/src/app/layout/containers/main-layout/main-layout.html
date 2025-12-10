@@ -1,10 +1,13 @@
 <mat-toolbar class="toolbar">
   <button matIconButton (click)="snav.toggle()"><mat-icon>menu</mat-icon></button>
-  <h1 class="app-name">Stock Tracker</h1>
-  <!-- <app-add-todo-btn /> -->
+  <div data-text="Stock Tracker" class="app-name-wrapper">
+    <span class="app-name-shadow">Stock Tracker</span>
+    <h1 class="app-name" aria-hidden="true">Stock Tracker</h1>
+
+  </div>
 </mat-toolbar>
 
-<mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="isMobile() ? 56 : 0">
+<mat-sidenav-container class="sidenav-container">
   <mat-sidenav #snav [mode]="isMobile() ? 'over' : 'side'" [fixedInViewport]="isMobile()" fixedTopGap="56"
     [style.width.px]="280">
     <app-sidenav-menu />

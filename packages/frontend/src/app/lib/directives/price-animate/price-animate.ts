@@ -38,3 +38,66 @@ export class PriceAnimateDirective {
     });
   }
 }
+
+// import {
+//   Directive,
+//   HostBinding,
+// } from '@angular/core';
+
+// @Directive({
+//   selector: '[priceAnimation]',
+// })
+// export class PriceAnimationDirective {
+//   private isUpdated = false;
+//   private direction: 'up' | 'down' | null = null;
+//   private timeoutId: number | null = null;
+
+//   @HostBinding('class')
+//   get hostClasses(): string {
+//     const classes: string[] = [];
+
+//     if (this.isUpdated) {
+//       classes.push('price-updated');
+//     }
+
+//     if (this.direction) {
+//       classes.push(this.direction);
+//     }
+
+//     return classes.join(' ');
+//   }
+
+//   private triggerAnimation(isUp: boolean): void {
+//     // сбрасываем предыдущее состояние
+//     this.isUpdated = false;
+//     this.direction = null;
+//     if (this.timeoutId !== null) {
+//       clearTimeout(this.timeoutId);
+//       this.timeoutId = null;
+//     }
+
+//     const dir: 'up' | 'down' = isUp ? 'up' : 'down';
+
+//     // ждём следующий кадр, чтобы CSS-анимация гарантированно перезапустилась
+//     requestAnimationFrame(() => {
+//       this.direction = dir;
+//       this.isUpdated = true;
+
+//       this.timeoutId = window.setTimeout(() => {
+//         this.isUpdated = false;
+//         // если нужно убрать и направление по окончании:
+//         // this.direction = null;
+//         this.timeoutId = null;
+//       }, 700);
+//     });
+//   }
+
+//   // вызовите этот метод из директивы, когда меняется цена
+//   public animateUp(): void {
+//     this.triggerAnimation(true);
+//   }
+
+//   public animateDown(): void {
+//     this.triggerAnimation(false);
+//   }
+// }

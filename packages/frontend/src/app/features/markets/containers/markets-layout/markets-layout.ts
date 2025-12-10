@@ -6,6 +6,7 @@ import { ERoute } from '../../../../routing/types';
 import { MatIconModule } from '@angular/material/icon';
 import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
 import { WebSocketConnectionFactory } from '../../../../core/services/websocket/websocket-connection-factory';
+import { MarketsFacadeService } from '../../services/markets-facade/markets-facade';
 
 type Tab = {
   type: ETabTypes;
@@ -25,6 +26,7 @@ type Tab = {
   providers: [
     WebSocketConnectionFactory,
     PriceWebSocketService,
+    MarketsFacadeService,
   ],
   templateUrl: './markets-layout.html',
   styleUrl: './markets-layout.scss',

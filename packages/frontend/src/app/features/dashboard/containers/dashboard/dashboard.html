@@ -9,6 +9,8 @@
       title="Российские акции"
       titleIcon="trending_up"
       [isLoading]="isLoading"
+      [cardIndex]="0"
+      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.STOCKS"
     ></app-fin-instrument-card>
   }
 
@@ -20,6 +22,8 @@
       title="Курсы валют"
       titleIcon="currency_exchange"
       [isLoading]="isLoading"
+      [cardIndex]="1"
+      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.CURRENCIES"
     ></app-fin-instrument-card>
   }
 
@@ -31,6 +35,8 @@
       title="Сырьевой рынок"
       titleIcon="local_gas_station"
       [isLoading]="isLoading"
+      [cardIndex]="2"
+      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.COMMODITIES"
     ></app-fin-instrument-card>
   }
 
@@ -42,6 +48,8 @@
       title="Индексы РФ"
       titleIcon="landscape"
       [isLoading]="isLoading"
+      [cardIndex]="3"
+      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.RUSSIAN_INDICES"
     ></app-fin-instrument-card>
   }
 
@@ -53,6 +61,8 @@
       title="Мировые индексы"
       titleIcon="public"
       [isLoading]="isLoading"
+      [cardIndex]="4"
+      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.WORLD_INDICES"
     ></app-fin-instrument-card>
   }
 
@@ -64,6 +74,8 @@
       title="Криптовалюты"
       titleIcon="currency_bitcoin"
       [isLoading]="isLoading"
+      [cardIndex]="5"
+      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.CRYPTO"
     ></app-fin-instrument-card>
   }
 
@@ -75,6 +87,8 @@
       title="ETF фонды"
       titleIcon="pie_chart"
       [isLoading]="isLoading"
+      [cardIndex]="0"
+      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.ETFs"
     ></app-fin-instrument-card>
   }
 
@@ -86,6 +100,8 @@
       title="Облигации"
       titleIcon="savings"
       [isLoading]="isLoading"
+      [cardIndex]="1"
+      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.BONDS"
     ></app-fin-instrument-card>
   }
 </div>

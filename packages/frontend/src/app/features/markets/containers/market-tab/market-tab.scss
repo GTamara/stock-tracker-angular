@@ -1,18 +1,12 @@
 :host {
   display: block;
   position: relative;
-  height: 100%;
   box-sizing: border-box;
   padding: var(--page-padding);
 }
 
 .page-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  margin: 0;
+  text-align: center;
 
   .title-icon {
     color: var(--mat-sys-primary);

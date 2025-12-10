@@ -5,25 +5,82 @@
     justify-content: space-between;
     align-items: center;
     border-bottom:
-      var(--mat-card-outlined-outline-width) solid var(--mat-card-filled-container-color);
-    margin-bottom: 16px;
+      var(--mat-card-outlined-outline-width)
+      solid
+      var(--mat-card-filled-container-color);
+    margin-bottom: 1rem;
     padding-bottom: 12px;
 
-    mat-card-title {
+    .card-title {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 18px;
-      font-weight: var(--mat-sys-label-large-weight);
-      margin: 0;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--mat-sys-secondary);
+      cursor: pointer;
     }
 
-    button[mat-icon-button] {
-      color: var(--mat-sys-on-surface-variant);
+    mat-icon {
+      font-size: 26px;
 
-      &:hover {
-        background-color: var(--mat-sys-hover-state-layer-opacity);
+      // атрибутные селекторы
+      &[data-index="0"] {
+        color: #00a8e6;
       }
+
+      &[data-index="1"] {
+        color: #dcae1e;
+      }
+
+      &[data-index="2"] {
+        color: #c628aa;
+      }
+
+      &[data-index="3"] {
+        color: #03b33a;
+      }
+
+      &[data-index="4"] {
+        color: #7325ea;
+      }
+
+      &[data-index="5"] {
+        color: #b60909;
+      }
+    }
+
+  }
+}
+
+// Для темной темы
+:host-context(.dark) {
+
+  mat-card-header  mat-icon {
+
+    &[data-index="0"] {
+      color: #55c8f3;
+    }
+
+    &[data-index="1"] {
+      color: #f7d569;
+    }
+
+    &[data-index="2"] {
+      color: #f57de0;
+    }
+
+    &[data-index="3"] {
+      color: #2cfe6e;
+    }
+
+    &[data-index="4"] {
+      color: #b388f5;
+    }
+
+    &[data-index="5"] {
+      color: #ff7d5e;
     }
   }
 }
@@ -36,6 +93,7 @@
 
 .instrument-item {
   display: flex;
+  gap: 30px;
   justify-content: space-between;
   align-items: center;
   padding: 8px 0;
@@ -52,14 +110,13 @@
 
   .symbol {
     font-weight: 600;
-    font-size: 14px;
     color: var(--mat-sys-on-surface);
   }
 
   .name {
-    font-size: 12px;
     color: var(--mat-sys-on-surface-variant);
     margin-top: 2px;
+    font-size: 1.1rem;
   }
 }
 
@@ -71,7 +128,6 @@
 
   .price {
     font-weight: 600;
-    font-size: 14px;
     color: var(--mat-sys-on-surface);
     margin-bottom: 2px;
   }
@@ -79,7 +135,6 @@
   .changes {
     display: flex;
     gap: 4px;
-    font-size: 12px;
   }
 
   .change-absolute,
@@ -90,73 +145,6 @@
 
     &.negative {
       color: var(--stock-down);
-    }
-  }
-}
-
-.anumation {
-  position: relative;
-
-
-
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: -5px;
-    right: -5px;
-    bottom: -2px;
-    background: rgba(255, 235, 59, 0);
-    border-radius: 3px;
-    z-index: -1;
-    pointer-events: none;
-    transition: background-color 0.3s ease;
-  }
-}
-
-@keyframes highlight-fade {
-  0% {
-    background: rgba(255, 235, 59, 0.3);
-    transform: scale(1);
-  }
-  50% {
-    background: rgba(255, 235, 59, 0.15);
-    transform: scale(1.02);
-  }
-  100% {
-    background: rgba(255, 235, 59, 0);
-    transform: scale(1);
-  }
-}
-
-// Иконки для разных типов карточек
-.widget-card:nth-child(1) mat-icon {
-  color: var(--mat-sys-primary);
-}
-
-.widget-card:nth-child(2) mat-icon {
-  color: var(--mat-sys-tertiary);
-}
-
-.widget-card:nth-child(3) mat-icon {
-  color: var(--mat-sys-secondary);
-}
-
-@media (max-width: 768px) {
-  .instrument-price .changes {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1px;
-  }
-
-  .instrument-info {
-    .symbol {
-      font-size: 13px;
-    }
-
-    .name {
-      font-size: 11px;
     }
   }
 }

@@ -1,3 +1,25 @@
+@use '@angular/material' as mat;
+@use './themes/theme-turquoise' as theme_turquoise;
+
+$colors-theme: mat.define-theme((
+  color: (theme-type: light,
+      primary: theme_turquoise.$primary-palette,
+      tertiary: theme_turquoise.$tertiary-palette,
+    ),
+    density: (scale: -1),
+  ));
+
+:root,
+:root.light {
+  --accent-dark-color: var(--mat-primary-50);
+  --accent-color: var(--mat-primary-60);
+  --accent-light-color: var(--mat-primary-70);
+}
+
+:root.dark {
+  --accent-color: #1d8a8c;
+}
+
 :root {
   --toolbar-gradient-light: linear-gradient(30deg,
       #abd5bd 0%,
@@ -18,7 +40,7 @@
       #a0c6d2 25%,
       #b4e0c8 50%,
       /* Яркий зелёный в центре */
-      #a0c6d2 75%,
+      #a0c6d2 85%,
       #abd5bd 100%);
 
   --toolbar-gradient-dark: linear-gradient(60deg, #2c5282 0%, #2dadae 100%);
@@ -53,6 +75,10 @@
 
   --stock-up-dark: #00e676;
   --stock-up-light: #269561;
+
+  --mat-primary-50: #{mat.get-theme-color($colors-theme, primary, 50)};
+  --mat-primary-60: #{mat.get-theme-color($colors-theme, primary, 60)};
+  --mat-primary-70: #{mat.get-theme-color($colors-theme, primary, 70)};
   // --stock-down-light: #ba1a1a;
   // --stock-down-dark: #ba1a1a;
 }

@@ -7,8 +7,9 @@ import { DashboardFacadeService } from '../../services/dashboard-facade/dashboar
 import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
 import { WebSocketConnectionFactory } from '../../../../core/services/websocket/websocket-connection-factory';
 import { SortField } from '../../types/fin-instrument-types';
-import { tap } from 'rxjs';
 import { LocaleService } from '../../../../core/services/locale/locale';
+import { ERoute } from '../../../../routing/types';
+import { ETabTypes } from '../../../markets/types';
 
 interface FinancialInstrument {
   symbol: string;
@@ -16,7 +17,7 @@ interface FinancialInstrument {
   price: number;
   change: number;
   changePercent: number;
-  unit?: string; // опционально для валют и сырья
+  unit?: string; // для валют и сырья
   region?: string;
 }
 
@@ -50,6 +51,9 @@ export class DashboardComponent implements OnDestroy {
   readonly bonds$ = this.dashboardFacadeService.bonds$;
   readonly etfs$ = this.dashboardFacadeService.etfs$;
   readonly isLoading$ = this.dashboardFacadeService.isLoading$;
+
+  ERoute = ERoute;
+  ETabTypes = ETabTypes;
 
   constructor() {
     this.dashboardFacadeService.connectAll();

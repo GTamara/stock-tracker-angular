@@ -10,20 +10,21 @@ import { toObservable } from '@angular/core/rxjs-interop';
 import { PriceAnimateDirective } from '../../../../lib/directives/price-animate/price-animate';
 import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
 import { FilterMenuComponent } from '../../../../lib/ui/filter-menu/filter-menu';
+import { RouterLink, RouterModule } from "@angular/router";
 
 @Component({
   selector: 'app-fin-instrument-card',
   imports: [
     AsyncPipe,
-
     MatCardModule,
     MatIconModule,
     MatMenuModule,
-
     FilterMenuComponent,
     PriceAnimateDirective,
     SpinnerComponent,
-  ],
+    RouterLink,
+    RouterModule,
+],
   templateUrl: './fin-instrument-card.html',
   styleUrls: [
     './fin-instrument-card.scss',
@@ -37,6 +38,8 @@ export class FinInstrumentCard {
   titleIcon: InputSignal<string> = input<string>('');
   filterItems: InputSignal<SortField[]> = input<SortField[]>([]);
   isLoading: InputSignal<boolean> = input<boolean>(false);
+  cardIndex: InputSignal<number> = input<number>(0);
+  routerLink: InputSignal<string> = input.required<string>();
 
   sortStateSubj = new BehaviorSubject<SortState>({
     field: {

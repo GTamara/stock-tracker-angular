@@ -1,0 +1,35 @@
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 25px;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--accent-color);
+  transition: color 0.5s;
+}
+
+.link-nice::after {
+  content: '';
+  display: block;
+  width: 0%;
+  height: 2px;
+  margin-top: -1px;
+  background-color: black;
+  transition: width 300ms, background-color 0.5s;
+}
+
+.link-nice:hover::after {
+  width: 100%;
+  background-color: var(--accent-color);
+}
