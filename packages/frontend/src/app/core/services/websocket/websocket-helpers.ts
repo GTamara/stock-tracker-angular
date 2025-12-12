@@ -1,5 +1,6 @@
 import { map, merge, Observable, shareReplay, startWith } from 'rxjs';
 import { ConnectionStatus } from './types';
+import { WebSocketSubject } from 'rxjs/webSocket';
 
 export function createConnectionStatus(
   open$: Observable<Event>,
@@ -50,4 +51,8 @@ function getHumanReadableMessage(code: number, reason: string): string {
   };
 
   return messages[code] || reason || 'Connection issue';
+}
+
+export function isConnected<T>(socketSubj: WebSocketSubject<T> | null): boolean {
+  return socketSubj !== null && !socketSubj.closed;
 }

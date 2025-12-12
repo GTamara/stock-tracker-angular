@@ -1,4 +1,5 @@
 import { Observable, Subject } from 'rxjs';
+import { EFinancialInstrumentCategories, FinancialInstrument } from '../../models/financial-instrument';
 
 // types.ts
 export enum EProtocols {
@@ -23,25 +24,28 @@ export interface ConnectionStatus {
   timestamp: Date;
 }
 
-// export interface WebSocketConnection<T = any> {
-//   messages$: Observable<T>;
-//   send: (data: any) => void;
-//   disconnect: () => void;
-//   isConnected: () => boolean;
-// }
-
 export enum MessageType {
-  SUBSCRIBE = 'SUBSCRIBE',
-  UNSUBSCRIBE = 'UNSUBSCRIBE',
-  CONNECTION = 'CONNECTION',
-  CONNECTED = 'CONNECTED',
-  DISCONNECTED = 'DISCONNECTED',
+  // Запросы подписки (frontend → backend)
+  SUBSCRIBE_ALL = 'SUBSCRIBE_ALL',
+  SUBSCRIBE_CATEGORIES = 'SUBSCRIBE_CATEGORIES',
+  SUBSCRIBE_SYMBOLS = 'SUBSCRIBE_SYMBOLS',
+
+  // Ответы на подписку (backend → frontend)
+  SUBSCRIBED_CATEGORIES = 'SUBSCRIBED_CATEGORIES', // На категории
+  SUBSCRIBED_SYMBOLS = 'SUBSCRIBED_SYMBOLS',       // На символы
+
+  // Данные
+  PRICE_UPDATE = 'PRICE_UPDATE',
   INITIAL_DATA = 'INITIAL_DATA',
-  SUBSCRIBED_SYMBOLS = 'SUBSCRIBED_SYMBOLS',
+
+  // Соединение
+  CONNECTED = 'CONNECTED',
+  CLOSE = 'CLOSE',
+  DISCONNECTED = 'DISCONNECTED',
   PING = 'PING',
   PONG = 'PONG',
-  CLOSE = 'CLOSE',
-  ERROR = 'ERROR',
-  PRICE_UPDATE = 'PRICE_UPDATE',
-
+  ERROR = 'ERROR'
 }
+
+export type PriceData = Record<EFinancialInstrumentCategories, FinancialInstrument[]>;
+

@@ -1,74 +1,187 @@
 import { WebSocketServer } from 'ws';
-import * as data from './data.js';
+
 import * as dataUpdater from './data-updater.js';
 
-// Данные для отправки
-const financialData = {
-    stocks: data.stocks,
-    currencies: data.currencies,
-    commodities: data.commodities,
-    worldIndices: data.worldIndices,
-    russianIndices: data.russianIndices,
-    crypto: data.crypto,
-    bonds: data.bonds,
-    etfs: data.etfs,
-};
-
-console.log('📊 Financial data loaded', data.currencies);
-
 export function createPriceWebSocketServer(server) {
-    console.log('🔌 Creating Price WebSocket server');
 
     const priceWss = new WebSocketServer({
         server,
         path: '/prices'
     });
 
+    // Храним подписки в памяти (client -> категории)
+    const clientSubscriptions = new Map(); // Map<WebSocket, string[]>
+
     priceWss.on('connection', (ws, req) => {
         console.log('✅ Price WS: Client connected');
+        const clientId = Date.now() + Math.random(); // Уникальный ID
+        clientSubscriptions.set(ws, []); // Начально пустые подписки
 
         // Отправляем CONNECTED (заглавными, как в MessageType enum)
         ws.send(JSON.stringify({
             type: 'CONNECTED',
-            service: 'price-feed',
+            message: 'Connected',
             timestamp: new Date().toISOString()
         }));
 
+        // Обработка входящих сообщений
+        ws.on('message', (rawMessage) => {
+            try {
+                const message = JSON.parse(rawMessage);
+                console.log('📥 Received:', message.type);
+
+                switch (message.type) {
+                    case 'SUBSCRIBE_CATEGORIES':
+                        handleSubscribeCategories(ws, message);
+                        break;
+
+                    case 'SUBSCRIBE_SYMBOLS':
+                        handleSubscribeSymbols(ws, message);
+                        break;
+
+                    case 'SUBSCRIBE_ALL':
+                        handleSubscribeAll(ws);
+                        break;
+
+                    case 'UNSUBSCRIBE':
+                        handleUnsubscribe(ws);
+                        break;
+
+                    case 'PING':
+                        ws.send(JSON.stringify({
+                            type: 'PONG',
+                            timestamp: new Date().toISOString()
+                        }));
+                        break;
+                }
+            } catch (error) {
+                console.error('❌ Error processing message:', error);
+                ws.send(JSON.stringify({
+                    type: 'ERROR',
+                    error: 'Invalid message format',
+                    timestamp: new Date().toISOString()
+                }));
+            }
+        });
+        
         // Первоначальные данные
         setTimeout(() => {
             ws.send(JSON.stringify({
-                type: 'PRICE_UPDATE',
-                data: financialData,
+                type: 'INITIAL_DATA',
+                success: true,
+                message: 'Initial data sent',
                 timestamp: new Date().toISOString()
             }));
-        }, 1000);
+        }, 2000);
 
-        // Обновления каждые 3 секунды
+        // Обновления каждые 1.5 секунды
         const interval = setInterval(() => {
+            
             if (ws.readyState === 1) {
-                // Обновляем данные
-                const updatedData = dataUpdater.generateUpdatedData(financialData);
+                const subscriptions = clientSubscriptions.get(ws) || [];
+                if (subscriptions.length > 0) {
+                    // Обновляем данные
+                    const updatedData = dataUpdater.generateUpdatedData(subscriptions);
+                    // Обновляем глобальные данные для следующих итераций
+                    Object.assign(financialData, updatedData); 
+                    ws.send(JSON.stringify({
+                        type: 'PRICE_UPDATE',
+                        success: true,
+                        payload: {
+                            data: updatedData,
+                        },
+                        timestamp: new Date().toISOString()
+                    }));
 
-                ws.send(JSON.stringify({
-                    type: 'PRICE_UPDATE',
-                    data: updatedData,
-                    timestamp: new Date().toISOString()
-                }));
+                } else {
+                    ws.send(JSON.stringify({
+                        type: 'ERROR',
+                        error: 'No subscriptions found',
+                        timestamp: new Date().toISOString(),
+                    }));
+                }
+                
 
-                // Обновляем глобальные данные для следующих итераций
-                Object.assign(financialData, updatedData);
+                
+                
             }
         }, 1500);
 
         ws.on('close', () => {
             console.log('📈 Price WebSocket client disconnected');
             clearInterval(interval);
+            clientSubscriptions.delete(ws); // Очищаем подписки
+
+            ws.send(JSON.stringify({
+                type: 'DISCONNECTED',
+                success: true,
+                message: 'Disconnected',
+                timestamp: new Date().toISOString()
+            }));
         });
 
         ws.on('error', (error) => {
             console.error('❌ Price WebSocket error:', error);
         });
     });
+
+     // Функции обработчики
+    function handleSubscribeCategories(ws, message) {
+        const categories = message.payload?.subscribedCategories || [];
+        
+        if (categories.length === 0) {
+            ws.send(JSON.stringify({
+                type: 'ERROR',
+                error: 'No categories provided',
+                timestamp: new Date().toISOString()
+            }));
+            return;
+        }
+        
+        // Сохраняем подписки
+        clientSubscriptions.set(ws, categories);
+        
+        // Отправляем подтверждение
+        ws.send(JSON.stringify({
+            type: 'SUBSCRIBED_CATEGORIES',
+            payload: {
+                subscribedCategories: categories
+            },
+            success: true,
+            timestamp: new Date().toISOString()
+        }));
+        
+        console.log(`📊 Client subscribed to categories:`, categories);
+    }
+
+    function handleSubscribeSymbols(ws, message) {
+        // TODO: реализовать позже
+        console.log('Symbol subscription not implemented yet');
+    }
+    
+    function handleSubscribeAll(ws) {
+        const allCategories = Object.keys(financialData);
+        clientSubscriptions.set(ws, allCategories);
+        
+        ws.send(JSON.stringify({
+            type: 'SUBSCRIBED_CATEGORIES',
+            payload: {
+                subscribedCategories: allCategories
+            },
+            success: true,
+            timestamp: new Date().toISOString()
+        }));
+    }
+    
+    function handleUnsubscribe(ws) {
+        clientSubscriptions.set(ws, []);
+        ws.send(JSON.stringify({
+            type: 'UNSUBSCRIBED',
+            message: 'Unsubscribed',
+            success: true,
+            timestamp: new Date().toISOString()
+        }));
+    }
 
     return priceWss;
 }

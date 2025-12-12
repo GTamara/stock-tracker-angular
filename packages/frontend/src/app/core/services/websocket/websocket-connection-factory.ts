@@ -42,7 +42,6 @@
 // websocket-connection-factory.ts
 import { Injectable } from '@angular/core';
 import { WebSocketConfig } from './types';
-import { Subject } from 'rxjs';
 import { webSocket, WebSocketSubject } from 'rxjs/webSocket';
 
 @Injectable()
@@ -50,7 +49,7 @@ export class WebSocketConnectionFactory {
 
   createConnection<T>(config: WebSocketConfig): WebSocketSubject<T> {
 
-    return webSocket(config);
+    return webSocket<T>(config);
 
     // console.log('🔌 Creating WebSocket to:', config.url);
 

@@ -1,3 +1,5 @@
+import { EFinancialInstrumentCategories } from '../../core/models/financial-instrument';
+
 export enum ETabTypes {
   CURRENCIES = 'currencies',
   COMMODITIES = 'commodities',
@@ -9,4 +11,7 @@ export enum ETabTypes {
   ETFs = 'etfs',
 }
 
-
+export type RequestedDataSubscriptionState = {
+  categories: Set<EFinancialInstrumentCategories>;
+  symbols: Map<EFinancialInstrumentCategories, Set<string>>; // Категория → Символы
+}

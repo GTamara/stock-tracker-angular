@@ -1,88 +1,54 @@
 import { inject, Injectable } from '@angular/core';
 import { WebSocketConnectionFactory } from './websocket-connection-factory';
 import { ComponentStore } from '@ngrx/component-store';
-import { ConnectionStatus, EProtocols, MessageType, WebSocketConfig } from './types';
-import { FinancialInstrument } from '../../models/financial-instrument';
-import { catchError, EMPTY, exhaustMap, finalize, Observable, Subject, tap } from 'rxjs';
+import { ConnectionStatus, EProtocols, MessageType, PriceData, WebSocketConfig } from './types';
+import { EFinancialInstrumentCategories, FinancialInstrument, isFinancialInstrumentCategoryGuard, isFinancialInstrumentKeyGuard } from '../../models/financial-instrument';
+import { catchError, EMPTY, exhaustMap, filter, finalize, Observable, Subject, tap } from 'rxjs';
 import { ToastService } from '../../toast/toast.service';
 import { mergeCollectionsToSet } from '../../utils/helper-functions/merge-collections';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { createConnectionStatus } from './websocket-helpers';
+import { createConnectionStatus, isConnected } from './websocket-helpers';
 import { WebSocketSubject } from 'rxjs/webSocket';
 
 export interface PriceMessage {
   type: MessageType;
-  data?: {
-    stocks?: FinancialInstrument[];
-    currencies?: FinancialInstrument[];
-    commodities?: FinancialInstrument[];
-    russianIndices?: FinancialInstrument[];
-    worldIndices?: FinancialInstrument[];
-    crypto?: FinancialInstrument[];
-    bonds?: FinancialInstrument[];
-    etfs?: FinancialInstrument[];
+  payload?: {
+    // Для PRICE_UPDATE
+    data?: Record<EFinancialInstrumentCategories, FinancialInstrument[]>;
+    // Для SUBSCRIBE_CATEGORIES
+    subscribedCategories?: EFinancialInstrumentCategories[];
+    // Для SUBSCRIBE_SYMBOLS
+    symbols?: Record<EFinancialInstrumentCategories, string[]>;
   };
-  subscribedSymbols?: {
-    stocks?: string[];
-    currencies?: string[];
-    commodities?: string[];
-    russianIndices?: string[];
-    worldIndices?: string[];
-    crypto?: string[];
-    bonds?: string[];
-    etfs?: string[];
-  };
+  success?: boolean;
   error?: string;
-
+  message?: string;
+  timestamp?: number;
 }
+
+type Test = NonNullable<PriceMessage['payload']> extends { data: infer T } ? T : never;
 
 interface State {
   isLoading: boolean;
   error: string | null;
-  subscribedSymbols: {
-    stocks: Set<string>;
-    currencies: Set<string>;
-    commodities: Set<string>;
-    russianIndices: Set<string>;
-    worldIndices: Set<string>;
-    crypto: Set<string>;
-    bonds: Set<string>;
-    etfs: Set<string>;
-  };
-  data: {
-    stocks: FinancialInstrument[];
-    currencies: FinancialInstrument[];
-    commodities: FinancialInstrument[];
-    russianIndices: FinancialInstrument[];
-    worldIndices: FinancialInstrument[];
-    crypto: FinancialInstrument[];
-    bonds: FinancialInstrument[];
-    etfs: FinancialInstrument[];
-  };
+  // данные, которые прислал бэк
+  data: Record<EFinancialInstrumentCategories, FinancialInstrument[]>;
+  // категории, на которые подписан фронт
+  subscribedCategories?: EFinancialInstrumentCategories[];
 }
 
 const defaultState: State = {
   isLoading: false,
   error: null,
-  subscribedSymbols: {
-    stocks: new Set(),
-    currencies: new Set(),
-    commodities: new Set(),
-    russianIndices: new Set(),
-    worldIndices: new Set(),
-    crypto: new Set(),
-    bonds: new Set(),
-    etfs: new Set(),
-  },
   data: {
-    stocks: [],
-    currencies: [],
-    commodities: [],
-    russianIndices: [],
-    worldIndices: [],
-    crypto: [],
-    bonds: [],
-    etfs: [],
+    [EFinancialInstrumentCategories.STOCKS]: [],
+    [EFinancialInstrumentCategories.CURRENCIES]: [],
+    [EFinancialInstrumentCategories.COMMODITIES]: [],
+    [EFinancialInstrumentCategories.RUSSIAN_INDICES]: [],
+    [EFinancialInstrumentCategories.WORLD_INDICES]: [],
+    [EFinancialInstrumentCategories.CRYPTO]: [],
+    [EFinancialInstrumentCategories.BONDS]: [],
+    [EFinancialInstrumentCategories.ETFs]: [],
   }
 };
 
@@ -92,7 +58,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
   private factory = inject(WebSocketConnectionFactory);
   private toastService = inject(ToastService);
 
-  private connection: WebSocketSubject<PriceMessage> | null = null;
+  private priceSocketSubject: WebSocketSubject<PriceMessage> | null = null;
   readonly openConnectionSubj$ = new Subject<Event>();
   readonly closeConnectionSubj$ = new Subject<CloseEvent>();
 
@@ -139,10 +105,10 @@ export class PriceWebSocketService extends ComponentStore<State> {
       exhaustMap(() => {
         const connection: WebSocketSubject<PriceMessage>
           = this.factory.createConnection<PriceMessage>(this.config);
-        this.connection = connection;
+        this.priceSocketSubject = connection;
 
         // Слушаем сообщения
-        return this.connection.pipe(
+        return this.priceSocketSubject.pipe(
           tap((message: PriceMessage) => {
             this.handleMessage(message);
           }),
@@ -158,62 +124,92 @@ export class PriceWebSocketService extends ComponentStore<State> {
     );
   });
 
-  disconnect(): void {
-    if (this.connection) {
-      this.connection.complete();
+  readonly subscribeCategories = this.effect((trigger$: Observable<EFinancialInstrumentCategories[]>) => {
+    return trigger$.pipe(
+      filter(() => isConnected(this.priceSocketSubject)),
+      tap((categories: EFinancialInstrumentCategories[]) => {
+        this.priceSocketSubject?.next({
+          type: MessageType.SUBSCRIBE_CATEGORIES,
+          payload: {
+            subscribedCategories: categories
+          }
+        });
+      }),
+      catchError(error => {
+        console.error('Subscription error:', error);
+        return EMPTY;
+      })
+    );
+  });
 
-      this.connection = null;
+  // (categories: EFinancialInstrumentCategories[]) {
+  //   this.connection?.next({
+  //     type: MessageType.SUBSCRIBE_CATEGORIES,
+  //     payload: {
+  //       subscribedCategories: categories
+  //     }
+  //   });
+  // }
+
+  disconnect(): void {
+    if (this.priceSocketSubject) {
+      this.priceSocketSubject.complete();
+
+      this.priceSocketSubject = null;
     }
   }
 
   handleMessage(message: PriceMessage): void {
     switch (message.type) {
       case MessageType.CONNECTED:
-        console.log('✅ WebSocket connected successfully');
+        console.log('✅ CONNECTED msg type');
         break;
-      case MessageType.SUBSCRIBED_SYMBOLS:
-        this.patchState(state => {
-          return {
-            ...state,
-            subscribedSymbols: this.mergeAllSubscribedSymbols(
-              state.subscribedSymbols,
-              message.subscribedSymbols
-            ),
-          }
-        });
-        console.log('📈 subscribed to:', message.subscribedSymbols);
-        break;
+      // case MessageType.SUBSCRIBED_SYMBOLS:
+      //   this.patchState(state => {
+      //     return {
+      //       ...state,
+      //       subscribedSymbols: this.mergeAllSubscribedSymbols(
+      //         state.subscribedSymbols,
+      //         message.subscribedSymbols
+      //       ),
+      //     }
+      //   });
+      //   console.log('📈 subscribed to:', message.subscribedSymbols);
+
       case MessageType.PRICE_UPDATE:
         // console.log('PRICE_UPDATE', message);
-        // Обработка обновлений цен
         if (this.firstMessage) {
           this.patchState({ isLoading: false });
           this.firstMessage = false;
-          console.log('🔌!!!!!!!!!!!! connecting finished');
+        }
+        const data = message.payload?.data;
+
+        if (!data) {
+          return;
         }
         this.patchState(state => {
           return {
             ...state,
-            data: this.mergePriceData(state.data, message.data)
+            data: this.mergePriceData(state.data, data)
           }
         });
-        console.log('📊 !!!Price update received');
+        console.log('🔌 PRICE_UPDATE msg type');
         break;
       case MessageType.ERROR:
         this.toastService.showError(message.error ?? 'WebSocket connection error');
-        console.error('💥 WebSocket error:', message.error);
+        console.error('💥 ERROR msg type', message.error);
         break;
       case MessageType.DISCONNECTED:
-        console.log('❌ WebSocket disconnected');
+        console.log('❌ DISCONNECTED msg type');
         break;
       case MessageType.CLOSE:
-        console.log('❌ WebSocket closed');
+        console.log('❌ CLOSE msg type. WebSocket closed');
         break;
       case MessageType.INITIAL_DATA:
-        console.log('📊 Initial data received');
+        console.log('📊 INITIAL_DATA msg type');
         break;
       case MessageType.PONG:
-        console.log('📊 Pong received');
+        console.log('📊 PONG msg type');
     }
   }
 
@@ -223,32 +219,42 @@ export class PriceWebSocketService extends ComponentStore<State> {
     return EMPTY;
   }
 
-  mergeAllSubscribedSymbols(
-    symbols1: State['subscribedSymbols'],
-    symbols2: PriceMessage['subscribedSymbols']
-  ): State['subscribedSymbols'] {
-    return {
-      stocks: mergeCollectionsToSet(symbols1.stocks, symbols2?.stocks ?? []),
-      currencies: mergeCollectionsToSet(symbols1.currencies, symbols2?.currencies ?? []),
-      commodities: mergeCollectionsToSet(symbols1.commodities, symbols2?.commodities ?? []),
-      russianIndices: mergeCollectionsToSet(symbols1.russianIndices, symbols2?.russianIndices ?? []),
-      worldIndices: mergeCollectionsToSet(symbols1.worldIndices, symbols2?.worldIndices ?? []),
-      crypto: mergeCollectionsToSet(symbols1.crypto, symbols2?.crypto ?? []),
-      bonds: mergeCollectionsToSet(symbols1.bonds, symbols2?.bonds ?? []),
-      etfs: mergeCollectionsToSet(symbols1.etfs, symbols2?.etfs ?? []),
-    };
-  }
+  // mergeAllSubscribedSymbols(
+  //   symbols1: State['subscribedSymbols'],
+  //   symbols2: PriceMessage['subscribedSymbols']
+  // ): State['subscribedSymbols'] {
+  //   return {
+  //     stocks: mergeCollectionsToSet(symbols1.stocks, symbols2?.stocks ?? []),
+  //     currencies: mergeCollectionsToSet(symbols1.currencies, symbols2?.currencies ?? []),
+  //     commodities: mergeCollectionsToSet(symbols1.commodities, symbols2?.commodities ?? []),
+  //     russianIndices: mergeCollectionsToSet(symbols1.russianIndices, symbols2?.russianIndices ?? []),
+  //     worldIndices: mergeCollectionsToSet(symbols1.worldIndices, symbols2?.worldIndices ?? []),
+  //     crypto: mergeCollectionsToSet(symbols1.crypto, symbols2?.crypto ?? []),
+  //     bonds: mergeCollectionsToSet(symbols1.bonds, symbols2?.bonds ?? []),
+  //     etfs: mergeCollectionsToSet(symbols1.etfs, symbols2?.etfs ?? []),
+  //   };
+  // }
 
-  mergePriceData(storedData: State['data'], newData: PriceMessage['data']): State['data'] {
+  mergePriceData(storedData: State['data'], newData: PriceData): State['data'] {
+
     if (!newData) {
       return storedData;
     }
     const resultData = { ...storedData };
-    const keysToUpdate = Object.keys(newData);
+    const categoriesToUpdate = Object.keys(newData) as EFinancialInstrumentCategories[];
 
-    keysToUpdate.forEach(key => {
-      const newInstruments = newData[key as keyof State['data']];
-      const storedInstruments = [...resultData[key as keyof State['data']]];
+    if (!newData) {
+      return storedData;
+    }
+    categoriesToUpdate.forEach(category => {
+
+      if (!isFinancialInstrumentCategoryGuard(category)) {
+        console.error(`Unknown category`, category);
+        return;
+      }
+
+      const newInstruments = newData[category];
+      const storedInstruments = [...resultData[category]];
 
       for (const newInstrument of newInstruments ?? []) {
         const index = storedInstruments.findIndex(i => i.symbol === newInstrument.symbol);
@@ -260,7 +266,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
           storedInstruments.push(newInstrument);
         }
       }
-      resultData[key as keyof State['data']] = storedInstruments;
+      resultData[category] = storedInstruments;
     });
 
     return resultData;

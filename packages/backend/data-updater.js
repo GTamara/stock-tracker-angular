@@ -1,45 +1,78 @@
-export function generateUpdatedData(currentData) {
-    return {
-        stocks: updateInstruments(currentData.stocks, {
-            changeProbability: 0.2,       // 20% акций меняются - видно движение
-            maxChangePercent: 0.15        // но изменение маленькое (±0.15%)
-        }),
+import * as data from './data.js';
 
-        currencies: updateInstruments(currentData.currencies, {
-            changeProbability: 0.2,       // 10% валют
-            maxChangePercent: 0.05        // еле заметное изменение
-        }),
+// Данные для отправки
+export const financialData = {
+    stocks: data.stocks,
+    currencies: data.currencies,
+    commodities: data.commodities,
+    worldIndices: data.worldIndices,
+    russianIndices: data.russianIndices,
+    crypto: data.crypto,
+    bonds: data.bonds,
+    etfs: data.etfs,
+};
 
-        commodities: updateInstruments(currentData.commodities, {
-            changeProbability: 0.25,      // Сырье волатильнее
-            maxChangePercent: 0.3
-        }),
+export function generateUpdatedData(categories) {
+    const result = {};
 
-        worldIndices: updateInstruments(currentData.worldIndices, {
-            changeProbability: 0.15,
-            maxChangePercent: 0.1
-        }),
+    if (!Array.isArray(categories)) {
+        throw new Error('Categories must be an array');
+    }
 
-        russianIndices: updateInstruments(currentData.russianIndices, {
-            changeProbability: 0.18,
-            maxChangePercent: 0.12
-        }),
+    categories.forEach((category) => {
+        result[category] = updateInstruments(financialData[category], getVolatility(category));
+    });
+    return result;
+}
 
-        crypto: updateInstruments(currentData.crypto, {
-            changeProbability: 0.18,
-            maxChangePercent: 0.12
-        }),
-
-        bonds: updateInstruments(currentData.bonds, {
-            changeProbability: 0.18,
-            maxChangePercent: 0.12
-        }),
-
-        etfs: updateInstruments(currentData.etfs, {
-            changeProbability: 0.18,
-            maxChangePercent: 0.12
-        }),
-    };
+function getVolatility(category) {
+    switch (category) {
+        case 'stocks':
+            return {
+                changeProbability: 0.2,       // 20% акций меняются - видно движение
+                maxChangePercent: 0.15        // но изменение маленькое (±0.15%)
+            };
+        case 'currencies':
+            return {
+                changeProbability: 0.2,       // 10% валют
+                maxChangePercent: 0.05        // еле заметное изменение
+            };
+        case 'commodities':
+            return {
+                changeProbability: 0.25,      // Сырье волатильнее
+                maxChangePercent: 0.3
+            };
+        case 'worldIndices':
+            return {
+                changeProbability: 0.15,
+                maxChangePercent: 0.1
+            };
+        case 'russianIndices':
+            return {
+                changeProbability: 0.18,
+                maxChangePercent: 0.12
+            };
+        case 'crypto':
+            return {
+                changeProbability: 0.18,
+                maxChangePercent: 0.12
+            };
+        case 'bonds':
+            return {
+                changeProbability: 0.18,
+                maxChangePercent: 0.12
+            };
+        case 'etfs':
+            return {
+                changeProbability: 0.18,
+                maxChangePercent: 0.12
+            };
+        default:
+            return {
+                changeProbability: 0.18,
+                maxChangePercent: 0.12
+            };
+    }
 }
 
 function updateInstruments(instruments, config) {

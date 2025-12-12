@@ -150,6 +150,38 @@
       </mat-cell>
     </ng-container>
 
+    <!-- % -->
+    <ng-container matColumnDef="changePercent">
+      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+        <div class="column-header">
+          <mat-icon>change_circle</mat-icon>
+          <span>Change %</span>
+        </div>
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let bond">
+        <div class="change-content" [style.color]="getChangeColor(bond.changePercent)">
+          <mat-icon>{{ getChangeIcon(bond.changePercent) }}</mat-icon>
+          <span class="change-value">{{ formatChange(bond.changePercent) }}%</span>
+        </div>
+      </mat-cell>
+    </ng-container>
+
+        <!-- Volume -->
+    <ng-container matColumnDef="volume">
+      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+        <div class="column-header">
+          <mat-icon>change_circle</mat-icon>
+          <span>Volume</span>
+        </div>
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let bond">
+        <div class="change-content" [style.color]="getChangeColor(bond.volume)">
+          <mat-icon>{{ getChangeIcon(bond.volume) }}</mat-icon>
+          <span class="change-value">{{ formatChange(bond.volume) }}%</span>
+        </div>
+      </mat-cell>
+    </ng-container>
+
     <!-- Действия -->
     <ng-container matColumnDef="actions">
       <mat-header-cell mat-header-cell *matHeaderCellDef>
