@@ -27,6 +27,8 @@ export interface ConnectionStatus {
 export enum MessageType {
   // Запросы подписки (frontend → backend)
   SUBSCRIBE_ALL = 'SUBSCRIBE_ALL',
+  UNSUBSCRIBE_ALL = 'UNSUBSCRIBE_ALL',
+
   SUBSCRIBE_CATEGORIES = 'SUBSCRIBE_CATEGORIES',
   SUBSCRIBE_SYMBOLS = 'SUBSCRIBE_SYMBOLS',
 

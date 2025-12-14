@@ -1,4 +1,4 @@
-import { Component, inject, signal, WritableSignal } from '@angular/core';
+import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { Router, RouterModule, RouterOutlet } from '@angular/router';
 import { ETabTypes } from '../../types';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
@@ -31,10 +31,16 @@ type Tab = {
   templateUrl: './markets-layout.html',
   styleUrl: './markets-layout.scss',
 })
-export class MarketsLayoutComponent {
+export class MarketsLayoutComponent implements OnInit {
+
+  private readonly marketsFacade = inject(MarketsFacadeService);
 
   activeTabIndex: WritableSignal<number> = signal(0);
   router = inject(Router);
+
+  ngOnInit(): void {
+    this.marketsFacade.startMarketFeed();
+  }
 
   tabs: Tab[] = [
     {

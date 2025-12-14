@@ -10,6 +10,16 @@ export interface FinancialInstrument {
   maturity?: string;
 }
 
+export type BondInstrument = FinancialInstrument & {
+  yield: number;
+  maturity: string;
+}
+
+export type StockInstrument = FinancialInstrument & {
+  changePercent: number;
+  unit?: string;
+}
+
 export enum EFinancialInstrumentCategories {
   CURRENCIES = 'currencies',
   COMMODITIES = 'commodities',

@@ -1,9 +1,9 @@
 import { inject, Injectable } from '@angular/core';
 import { WebSocketConnectionFactory } from './websocket-connection-factory';
 import { ComponentStore } from '@ngrx/component-store';
-import { ConnectionStatus, EProtocols, MessageType, PriceData, WebSocketConfig } from './types';
+import { ConnectionStatus, EProtocols, MessageType, WebSocketConfig } from './types';
 import { EFinancialInstrumentCategories, FinancialInstrument, isFinancialInstrumentCategoryGuard, isFinancialInstrumentKeyGuard } from '../../models/financial-instrument';
-import { catchError, EMPTY, exhaustMap, filter, finalize, Observable, Subject, tap } from 'rxjs';
+import { catchError, EMPTY, exhaustMap, filter, finalize, Observable, of, Subject, tap } from 'rxjs';
 import { ToastService } from '../../toast/toast.service';
 import { mergeCollectionsToSet } from '../../utils/helper-functions/merge-collections';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -59,21 +59,23 @@ export class PriceWebSocketService extends ComponentStore<State> {
   private toastService = inject(ToastService);
 
   private priceSocketSubject: WebSocketSubject<PriceMessage> | null = null;
-  readonly openConnectionSubj$ = new Subject<Event>();
-  readonly closeConnectionSubj$ = new Subject<CloseEvent>();
+  readonly priceWebSocket$ = this.priceSocketSubject?.asObservable();
+  private readonly openConnectionSubj = new Subject<Event>();
+  readonly openConnection$ = this.openConnectionSubj.asObservable();
+  private readonly closeConnectionSubj = new Subject<CloseEvent>();
 
   private config: WebSocketConfig = {
     url: 'ws://localhost:3001/prices',
     protocol: EProtocols.PRICES_WS,
     reconnectInterval: 5000,
     maxRetries: 5,
-    openObserver: this.openConnectionSubj$,
-    closeObserver: this.closeConnectionSubj$,
+    openObserver: this.openConnectionSubj,
+    closeObserver: this.closeConnectionSubj,
   };
 
   readonly connectionStatus$: Observable<ConnectionStatus> = createConnectionStatus(
-    this.openConnectionSubj$,
-    this.closeConnectionSubj$,
+    this.openConnectionSubj,
+    this.closeConnectionSubj,
     this.config.url
   );
 
@@ -82,6 +84,8 @@ export class PriceWebSocketService extends ComponentStore<State> {
   constructor() {
     super(defaultState);
   }
+
+  readonly rawMessages$ = this.priceSocketSubject?.asObservable() ?? of(null);
 
   readonly isLoading$ = this.select(state => state.isLoading);
   readonly error$ = this.select(state => state.error);
@@ -93,6 +97,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
   readonly crypto$ = this.select(state => state.data.crypto);
   readonly bonds$ = this.select(state => state.data.bonds);
   readonly etfs$ = this.select(state => state.data.etfs);
+  readonly allData$ = this.select(state => state.data);
 
   readonly connect = this.effect((trigger$: Observable<void>) => {
     if (this.firstMessage) {
@@ -124,10 +129,13 @@ export class PriceWebSocketService extends ComponentStore<State> {
     );
   });
 
-  readonly subscribeCategories = this.effect((trigger$: Observable<EFinancialInstrumentCategories[]>) => {
-    return trigger$.pipe(
+  readonly subscribeCategories = this.effect((
+    categiries$: Observable<EFinancialInstrumentCategories[]>
+  ) => {
+    return categiries$.pipe(
       filter(() => isConnected(this.priceSocketSubject)),
       tap((categories: EFinancialInstrumentCategories[]) => {
+        console.log('🚀 Sending subscription:', categories);
         this.priceSocketSubject?.next({
           type: MessageType.SUBSCRIBE_CATEGORIES,
           payload: {
@@ -142,14 +150,16 @@ export class PriceWebSocketService extends ComponentStore<State> {
     );
   });
 
-  // (categories: EFinancialInstrumentCategories[]) {
-  //   this.connection?.next({
-  //     type: MessageType.SUBSCRIBE_CATEGORIES,
-  //     payload: {
-  //       subscribedCategories: categories
-  //     }
-  //   });
-  // }
+  unsubscribeAllCategories = this.effect((trigger$: Observable<void>) => {
+    return trigger$.pipe(
+      filter(() => isConnected(this.priceSocketSubject)),
+      tap(() => {
+        this.priceSocketSubject?.next({
+          type: MessageType.UNSUBSCRIBE_ALL
+        });
+      })
+    )
+  });
 
   disconnect(): void {
     if (this.priceSocketSubject) {
@@ -177,7 +187,6 @@ export class PriceWebSocketService extends ComponentStore<State> {
       //   console.log('📈 subscribed to:', message.subscribedSymbols);
 
       case MessageType.PRICE_UPDATE:
-        // console.log('PRICE_UPDATE', message);
         if (this.firstMessage) {
           this.patchState({ isLoading: false });
           this.firstMessage = false;
@@ -235,7 +244,10 @@ export class PriceWebSocketService extends ComponentStore<State> {
   //   };
   // }
 
-  mergePriceData(storedData: State['data'], newData: PriceData): State['data'] {
+  mergePriceData(
+    storedData: State['data'],
+    newData: Record<EFinancialInstrumentCategories, FinancialInstrument[]>
+  ): State['data'] {
 
     if (!newData) {
       return storedData;

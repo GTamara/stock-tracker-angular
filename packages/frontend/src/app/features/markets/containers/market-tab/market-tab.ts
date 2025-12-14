@@ -1,10 +1,13 @@
-import { Component, computed, inject, OnDestroy, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { ETabTypes } from '../../types';
 import { MarketGridComponent } from '../../components/market-grid/market-grid';
 import { ActivatedRoute } from '@angular/router';
-import { map, Observable } from 'rxjs';
+import { catchError, combineLatest, EMPTY, map, Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { MarketsFacadeService } from '../../services/markets-facade/markets-facade';
+import { GridConfig } from './data-grid-config';
+import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
 
 @Component({
   selector: 'app-market-tab',
@@ -12,29 +15,52 @@ import { AsyncPipe } from '@angular/common';
     MatIconModule,
 
     MarketGridComponent,
+    SpinnerComponent,
 
     AsyncPipe,
   ],
   templateUrl: './market-tab.html',
   styleUrl: './market-tab.scss',
 })
-export class MarketTabComponent implements OnDestroy, OnInit {
+export class MarketTabComponent {
 
   route: ActivatedRoute = inject(ActivatedRoute);
-  // routeParameter = this.route.snapshot.paramMap.get('type');
+  facadeService = inject(MarketsFacadeService);
 
-  title: WritableSignal<string> = signal(
-    this.getPageTitle(ETabTypes.STOCKS)
+  readonly data$ = this.facadeService.data$;
+
+  readonly title$: Observable<string> = this.facadeService.currentTab$.pipe(
+    map(tab => this.getPageTitle(tab)),
+    catchError((e) => {
+      console.error(e.message);
+      return EMPTY;
+    }),
   );
 
-  title$: Observable<string> = new Observable();
+  readonly columns$ = this.facadeService.currentTab$.pipe(
+    map(tab => {
+      const category = this.facadeService.getCategoryByTabType(tab);
+      return GridConfig.getColumnsByCategory(category);
+    }),
+  );
+
+  readonly gridState$ = combineLatest([
+    this.data$,
+    this.columns$
+  ]).pipe(
+    map(([data, columns]) => {
+      if (data === undefined || columns === undefined) {
+        return { type: 'loading' } as const;
+      }
+      if (data === null || columns === null) {
+        return { type: 'error', message: 'Ошибка загрузки' } as const;
+      }
+      return { type: 'loaded', data, columns } as const;
+    })
+  );
 
   getPageTitle(type: ETabTypes): string {
-    const routeParameter = this.route.snapshot.paramMap.get('type');
 
-    if (!routeParameter || !this.isTabTypeGuard(routeParameter)) {
-      throw new Error('Tab type not found');
-    }
     const titles = {
       [ETabTypes.STOCKS]: 'Stock Market - Real-time Quotes & Analysis',
       [ETabTypes.CURRENCIES]: 'Currency Exchange Rates & Forex Trading',
@@ -46,45 +72,6 @@ export class MarketTabComponent implements OnDestroy, OnInit {
       [ETabTypes.BONDS]: 'Bond Market: Government & Corporate Bonds Yields'
     };
 
-    return titles[routeParameter];
-  }
-
-  bonds = [
-    { symbol: 'SU26238', name: 'ОФЗ 26238', price: 98.50, change: 0.15, yield: 8.20, maturity: '15.09.2038' },
-    { symbol: 'SU26237', name: 'ОФЗ 26237', price: 101.20, change: -0.30, yield: 7.80, maturity: '22.05.2035' },
-    { symbol: 'SU26230', name: 'ОФЗ 26230', price: 99.80, change: 0.25, yield: 8.05, maturity: '18.11.2032' },
-    { symbol: 'SU26229', name: 'ОФЗ 26229', price: 102.50, change: 0.40, yield: 7.60, maturity: '30.03.2030' },
-    { symbol: 'RU000A105WQ9', name: 'Газпром 002Р', price: 97.30, change: -0.20, yield: 9.10, maturity: '12.12.2029' },
-    { symbol: 'RU000A106YV1', name: 'Сбербанк 001Р', price: 101.80, change: 0.35, yield: 8.40, maturity: '25.07.2031' },
-    { symbol: 'RU000A107BM7', name: 'РЖД 001Р', price: 96.90, change: 0.10, yield: 9.30, maturity: '14.10.2033' },
-    { symbol: 'RU000A107VJ6', name: 'Роснефть 001Р', price: 99.20, change: -0.15, yield: 8.90, maturity: '05.04.2034' }
-  ];
-
-  isTabTypeGuard(tabType: string | null): tabType is ETabTypes {
-    if (tabType === null) return false;
-
-    const validTypes = new Set(Object.values(ETabTypes));
-    return validTypes.has(tabType as ETabTypes);
-  }
-
-  ngOnDestroy(): void {
-    console.log('OnDestroy');
-  }
-
-  ngOnInit(): void {
-    this.title$ = this.route.paramMap.pipe(
-      map(params => {
-        console.log('params', params);
-        const type = params.get('type');
-
-        if (type && this.isTabTypeGuard(type)) {
-          this.title.set(this.getPageTitle(type));
-          return this.getPageTitle(type);
-        } else {
-          throw new Error('Tab type not found');
-        }
-
-      }),
-    )
+    return titles[type];
   }
 }

@@ -1,6 +1,6 @@
 import { SelectionModel } from '@angular/cdk/collections';
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { Component, computed, input, InputSignal, ViewChild } from '@angular/core';
+import { Component, computed, input, InputSignal, Signal, ViewChild } from '@angular/core';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -14,15 +14,9 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { FinancialInstrument, FinancialInstrumentKey } from '../../../../core/models/financial-instrument';
 
-export interface Bond {
-  symbol: string;
-  name: string;
-  price: number;
-  change: number;
-  yield: number;
-  maturity: string;
-}
+type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
 
 @Component({
   selector: 'app-market-grid',
@@ -49,27 +43,35 @@ export interface Bond {
 })
 export class MarketGridComponent {
 
-
-  bonds: InputSignal<Bond[]> = input<Bond[]>([]);
+  items: InputSignal<FinancialInstrument[]> = input.required<FinancialInstrument[]>();
+  columns = input.required<Array<keyof FinancialInstrument>>();
   isLoading: InputSignal<boolean> = input<boolean>(false);
-  title: InputSignal<string> = input<string>('Облигации');
 
   @ViewChild(MatSort) sort!: MatSort;
 
-  displayedColumns = ['select', 'symbol', 'name', 'yield', 'maturity', 'price', 'change', 'actions'];
-  dataSource = new MatTableDataSource<Bond>([]);
+  displayedColumns: Signal<DisplayedColumns[]> = computed(() => {
+    const columns = this.columns();
+    return ['select', ...columns, 'actions'];
+  });
+
+  dataSource = new MatTableDataSource<FinancialInstrument>([]);
   now = new Date();
 
-  selection = new SelectionModel<Bond>(true, []);
+  selection = new SelectionModel<FinancialInstrument>(true, []);
 
-  totalBonds = computed(() => this.bonds().length);
+  totalBonds = computed(() => this.items().length);
+
   avgYield = computed(() => {
-    const bonds = this.bonds();
-    if (bonds.length === 0) return 0;
-    return bonds.reduce((sum, bond) => sum + bond.yield, 0) / bonds.length;
+    if (!this.columns().includes('yield')) {
+      return null;
+    }
+    const items = this.items();
+    const itemsWithYield = items as Array<FinancialInstrument & { yield: number }>;
+    return itemsWithYield.reduce((sum, it) => sum + it.yield, 0) / items.length;
   });
+
   positiveChanges = computed(() =>
-    this.bonds().filter(bond => bond.change >= 0).length
+    this.items().filter(it => it.change >= 0).length
   );
 
   ngAfterViewInit() {
@@ -77,7 +79,7 @@ export class MarketGridComponent {
   }
 
   ngOnChanges() {
-    this.dataSource.data = this.bonds();
+    this.dataSource.data = this.items();
   }
 
   getChangeIcon(change: number): string {
@@ -130,17 +132,17 @@ export class MarketGridComponent {
     return `${yieldValue.toFixed(2)}%`;
   }
 
-  onRowClick(bond: Bond): void {
+  onRowClick(bond: FinancialInstrument): void {
     console.log('Selected bond:', bond);
     // Здесь можно эмиттить событие
   }
 
-  onBuyClick(bond: Bond, event: Event): void {
+  onBuyClick(bond: FinancialInstrument, event: Event): void {
     event.stopPropagation();
     console.log('Buy bond:', bond);
   }
 
-  onAddToWatchlist(bond: Bond, event: Event): void {
+  onAddToWatchlist(bond: FinancialInstrument, event: Event): void {
     event.stopPropagation();
     console.log('Add to watchlist:', bond);
   }
@@ -168,7 +170,7 @@ export class MarketGridComponent {
   }
 
   /** The label for the checkbox on the passed row */
-  checkboxLabel(row?: Bond): string {
+  checkboxLabel(row?: FinancialInstrument): string {
     if (!row) {
       return `${this.isAllSelected() ? 'deselect' : 'select'} all`;
     }

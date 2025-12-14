@@ -43,8 +43,8 @@ export function createPriceWebSocketServer(server) {
                         handleSubscribeAll(ws);
                         break;
 
-                    case 'UNSUBSCRIBE':
-                        handleUnsubscribe(ws);
+                    case 'UNSUBSCRIBE_ALL':
+                        handleUnsubscribeAll(ws);
                         break;
 
                     case 'PING':
@@ -83,7 +83,7 @@ export function createPriceWebSocketServer(server) {
                     // Обновляем данные
                     const updatedData = dataUpdater.generateUpdatedData(subscriptions);
                     // Обновляем глобальные данные для следующих итераций
-                    Object.assign(financialData, updatedData); 
+                    Object.assign(dataUpdater.financialData, updatedData); 
                     ws.send(JSON.stringify({
                         type: 'PRICE_UPDATE',
                         success: true,
@@ -107,8 +107,8 @@ export function createPriceWebSocketServer(server) {
             }
         }, 1500);
 
-        ws.on('close', () => {
-            console.log('📈 Price WebSocket client disconnected');
+        ws.on('close', (code, reason) => {
+            console.log('📈 Price WebSocket disconnected', code, reason);
             clearInterval(interval);
             clientSubscriptions.delete(ws); // Очищаем подписки
 
@@ -127,9 +127,10 @@ export function createPriceWebSocketServer(server) {
 
      // Функции обработчики
     function handleSubscribeCategories(ws, message) {
-        const categories = message.payload?.subscribedCategories || [];
+        const currentCategories = clientSubscriptions.get(ws) || [];
+        const newCategories = message.payload?.subscribedCategories || [];
         
-        if (categories.length === 0) {
+        if (newCategories.length === 0) {
             ws.send(JSON.stringify({
                 type: 'ERROR',
                 error: 'No categories provided',
@@ -137,21 +138,22 @@ export function createPriceWebSocketServer(server) {
             }));
             return;
         }
+        const resultCategories = [...currentCategories, ...newCategories];
         
         // Сохраняем подписки
-        clientSubscriptions.set(ws, categories);
+        clientSubscriptions.set(ws, resultCategories);
         
         // Отправляем подтверждение
         ws.send(JSON.stringify({
             type: 'SUBSCRIBED_CATEGORIES',
             payload: {
-                subscribedCategories: categories
+                subscribedCategories: resultCategories
             },
             success: true,
             timestamp: new Date().toISOString()
         }));
         
-        console.log(`📊 Client subscribed to categories:`, categories);
+        console.log(`📊 Client subscribed to categories:`, resultCategories);
     }
 
     function handleSubscribeSymbols(ws, message) {
@@ -173,11 +175,11 @@ export function createPriceWebSocketServer(server) {
         }));
     }
     
-    function handleUnsubscribe(ws) {
+    function handleUnsubscribeAll(ws) {
         clientSubscriptions.set(ws, []);
         ws.send(JSON.stringify({
             type: 'UNSUBSCRIBED',
-            message: 'Unsubscribed',
+            message: 'Unsubscribed from all categories',
             success: true,
             timestamp: new Date().toISOString()
         }));

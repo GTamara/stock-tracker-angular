@@ -1,9 +1,26 @@
 <h2 class="page-title">
   {{ title$ | async }}
 </h2>
+{{data$ | async}}
 
+@let state = gridState$ | async;
+@switch (state?.type) {
+  @case ('loading') {
+    <app-spinner></app-spinner>
+  }
+  @case ('error') {
+    <div>{{ state?.message }}</div>
+  }
+  @case ('loaded') {
+    <app-market-grid
+      [items]="state?.data ?? []"
+      [columns]="state?.columns ?? []"
+      [isLoading]="false"
+    />
+  }
+}
 <app-market-grid
-  [bonds]="bonds"
-  [title]="'Мои облигации'"
+  [items]="(data$ | async) ?? []"
+  [columns]="(columns$ | async) ?? []"
   [isLoading]="false"
 />
