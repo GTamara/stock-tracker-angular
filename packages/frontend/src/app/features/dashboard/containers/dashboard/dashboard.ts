@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -37,7 +37,7 @@ interface FinancialInstrument {
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.scss']
 })
-export class DashboardComponent implements OnDestroy {
+export class DashboardComponent implements OnInit {
 
   private readonly dashboardFacadeService = inject(DashboardFacadeService);
   private readonly localeService = inject(LocaleService);
@@ -55,10 +55,6 @@ export class DashboardComponent implements OnDestroy {
   ERoute = ERoute;
   ETabTypes = ETabTypes;
 
-  constructor() {
-    this.dashboardFacadeService.connectAll();
-  }
-
   filterItems: SortField[] = [
     { title: 'По инструменту', code: 'symbol' },
     { title: 'По цене', code: 'price' },
@@ -67,6 +63,10 @@ export class DashboardComponent implements OnDestroy {
     { title: 'По объему', code: 'volume' },
 
   ];
+
+  ngOnInit(): void {
+    this.dashboardFacadeService.connectAndSubscribe();
+  }
 
   // Форматирование цены
   formatPrice(price: number, symbol?: string): string {
@@ -115,9 +115,5 @@ export class DashboardComponent implements OnDestroy {
         maximumFractionDigits,
       }
     );
-  }
-
-  ngOnDestroy(): void {
-    this.dashboardFacadeService.disconnectAll();
   }
 }

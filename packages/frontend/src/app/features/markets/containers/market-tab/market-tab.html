@@ -1,9 +1,13 @@
 <h2 class="page-title">
   {{ title$ | async }}
 </h2>
-{{data$ | async}}
+<!-- <pre>{{data$ | async | json}}</pre>
+<br>
+<br> -->
 
 @let state = gridState$ | async;
+<!-- {{ state?.columns | json }} -->
+  {{state?.type}}
 @switch (state?.type) {
   @case ('loading') {
     <app-spinner></app-spinner>
@@ -19,8 +23,8 @@
     />
   }
 }
-<app-market-grid
+<!-- <app-market-grid
   [items]="(data$ | async) ?? []"
   [columns]="(columns$ | async) ?? []"
   [isLoading]="false"
-/>
+/> -->

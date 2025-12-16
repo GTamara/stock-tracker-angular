@@ -1,17 +1,18 @@
 import { inject, Injectable } from '@angular/core';
 import { WebSocketConnectionFactory } from './websocket-connection-factory';
 import { ComponentStore } from '@ngrx/component-store';
-import { ConnectionStatus, EProtocols, MessageType, WebSocketConfig } from './types';
+import { WSConnectionState, EProtocols, EMessageType, WebSocketConfig, WSConnectionStatuses } from './types';
 import { EFinancialInstrumentCategories, FinancialInstrument, isFinancialInstrumentCategoryGuard, isFinancialInstrumentKeyGuard } from '../../models/financial-instrument';
-import { catchError, EMPTY, exhaustMap, filter, finalize, Observable, of, Subject, tap } from 'rxjs';
+import { catchError, defer, EMPTY, exhaustMap, filter, finalize, Observable, of, shareReplay, Subject, switchMap, tap } from 'rxjs';
 import { ToastService } from '../../toast/toast.service';
 import { mergeCollectionsToSet } from '../../utils/helper-functions/merge-collections';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { createConnectionStatus, isConnected } from './websocket-helpers';
+import { createIsConnectionReady, createTransportConnectionStatus, isConnected } from './websocket-helpers';
 import { WebSocketSubject } from 'rxjs/webSocket';
+import { WebSocketStateService } from './websocket-state.service';
 
 export interface PriceMessage {
-  type: MessageType;
+  type: EMessageType;
   payload?: {
     // Для PRICE_UPDATE
     data?: Record<EFinancialInstrumentCategories, FinancialInstrument[]>;
@@ -32,7 +33,7 @@ interface State {
   isLoading: boolean;
   error: string | null;
   // данные, которые прислал бэк
-  data: Record<EFinancialInstrumentCategories, FinancialInstrument[]>;
+  data: Record<EFinancialInstrumentCategories, FinancialInstrument[] | null>;
   // категории, на которые подписан фронт
   subscribedCategories?: EFinancialInstrumentCategories[];
 }
@@ -41,14 +42,14 @@ const defaultState: State = {
   isLoading: false,
   error: null,
   data: {
-    [EFinancialInstrumentCategories.STOCKS]: [],
-    [EFinancialInstrumentCategories.CURRENCIES]: [],
-    [EFinancialInstrumentCategories.COMMODITIES]: [],
-    [EFinancialInstrumentCategories.RUSSIAN_INDICES]: [],
-    [EFinancialInstrumentCategories.WORLD_INDICES]: [],
-    [EFinancialInstrumentCategories.CRYPTO]: [],
-    [EFinancialInstrumentCategories.BONDS]: [],
-    [EFinancialInstrumentCategories.ETFs]: [],
+    [EFinancialInstrumentCategories.STOCKS]: null,
+    [EFinancialInstrumentCategories.CURRENCIES]: null,
+    [EFinancialInstrumentCategories.COMMODITIES]: null,
+    [EFinancialInstrumentCategories.RUSSIAN_INDICES]: null,
+    [EFinancialInstrumentCategories.WORLD_INDICES]: null,
+    [EFinancialInstrumentCategories.CRYPTO]: null,
+    [EFinancialInstrumentCategories.BONDS]: null,
+    [EFinancialInstrumentCategories.ETFs]: null,
   }
 };
 
@@ -56,10 +57,22 @@ const defaultState: State = {
 export class PriceWebSocketService extends ComponentStore<State> {
 
   private factory = inject(WebSocketConnectionFactory);
+  private wsStateService = inject(WebSocketStateService);
   private toastService = inject(ToastService);
 
   private priceSocketSubject: WebSocketSubject<PriceMessage> | null = null;
-  readonly priceWebSocket$ = this.priceSocketSubject?.asObservable();
+  // readonly priceMessages$ = this.priceSocketSubject?.asObservable() ;
+  // Вычисляется ПРИ СОЗДАНИИ СЕРВИСА!
+  // В этот момент priceSocketSubject = undefined
+  // ⇒ priceMessages$ = EMPTY (навсегда!)
+
+  readonly priceMessages$ = defer(() =>
+    this.priceSocketSubject?.asObservable() ?? EMPTY
+  );
+  // defer создаёт Observable ЛЕНИВО
+  // Вычисляется ПРИ КАЖДОЙ ПОДПИСКЕ!
+  // ⇒ Когда подписываемся — subject уже создан!
+
   private readonly openConnectionSubj = new Subject<Event>();
   readonly openConnection$ = this.openConnectionSubj.asObservable();
   private readonly closeConnectionSubj = new Subject<CloseEvent>();
@@ -73,19 +86,33 @@ export class PriceWebSocketService extends ComponentStore<State> {
     closeObserver: this.closeConnectionSubj,
   };
 
-  readonly connectionStatus$: Observable<ConnectionStatus> = createConnectionStatus(
-    this.openConnectionSubj,
-    this.closeConnectionSubj,
-    this.config.url
+  readonly transportConnectionState$: Observable<WSConnectionState>
+    = this.wsStateService.createTransportConnectionStatus(
+      this.openConnectionSubj,
+      this.closeConnectionSubj,
+      this.config.url
+    );
+
+  readonly isConnectionReady$ = createIsConnectionReady(
+    this.priceMessages$.pipe(
+      filter((msg): msg is PriceMessage => msg !== null),
+    )
   );
 
   firstMessage = true;
 
   constructor() {
     super(defaultState);
+
+    // подписка на поток изменений состояния соединения.
+    this.syncWsStateEffect(this.transportConnectionState$);
   }
 
-  readonly rawMessages$ = this.priceSocketSubject?.asObservable() ?? of(null);
+  private readonly syncWsStateEffect = this.effect((state$: Observable<WSConnectionState>) => {
+    return state$.pipe(
+      tap(state => this.wsStateService.updateState(state)),
+    )
+  });
 
   readonly isLoading$ = this.select(state => state.isLoading);
   readonly error$ = this.select(state => state.error);
@@ -122,6 +149,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
             return EMPTY;
           }),
           finalize(() => {
+            this.disconnect();
             console.log('WebSocket connection finished');
           })
         );
@@ -137,7 +165,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
       tap((categories: EFinancialInstrumentCategories[]) => {
         console.log('🚀 Sending subscription:', categories);
         this.priceSocketSubject?.next({
-          type: MessageType.SUBSCRIBE_CATEGORIES,
+          type: EMessageType.SUBSCRIBE_CATEGORIES,
           payload: {
             subscribedCategories: categories
           }
@@ -155,23 +183,49 @@ export class PriceWebSocketService extends ComponentStore<State> {
       filter(() => isConnected(this.priceSocketSubject)),
       tap(() => {
         this.priceSocketSubject?.next({
-          type: MessageType.UNSUBSCRIBE_ALL
+          type: EMessageType.UNSUBSCRIBE_ALL
         });
       })
     )
   });
 
-  disconnect(): void {
+  subscribeAllCategories = this.effect((trigger$: Observable<void>) => {
+    return trigger$.pipe(
+      filter(() => isConnected(this.priceSocketSubject)),
+      tap(() => {
+        this.priceSocketSubject?.next({
+          type: EMessageType.SUBSCRIBE_ALL
+        });
+      }),
+      catchError(error => {
+        console.error('Subscription error:', error);
+        return EMPTY;
+      }),
+    )
+  })
+
+  disconnect(): void {console.log('disconnect!!!');
     if (this.priceSocketSubject) {
       this.priceSocketSubject.complete();
 
       this.priceSocketSubject = null;
+
+      this.wsStateService.updateState({
+        status: WSConnectionStatuses.DISCONNECTED,
+        message: 'Disconnected',
+        timestamp: new Date()
+      });
     }
   }
 
   handleMessage(message: PriceMessage): void {
     switch (message.type) {
-      case MessageType.CONNECTED:
+      case EMessageType.CONNECTED:
+        this.wsStateService.updateState({
+          status: WSConnectionStatuses.CONNECTED,
+          message: 'Connected',
+          timestamp: new Date(),
+        });
         console.log('✅ CONNECTED msg type');
         break;
       // case MessageType.SUBSCRIBED_SYMBOLS:
@@ -186,7 +240,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
       //   });
       //   console.log('📈 subscribed to:', message.subscribedSymbols);
 
-      case MessageType.PRICE_UPDATE:
+      case EMessageType.PRICE_UPDATE:
         if (this.firstMessage) {
           this.patchState({ isLoading: false });
           this.firstMessage = false;
@@ -202,22 +256,22 @@ export class PriceWebSocketService extends ComponentStore<State> {
             data: this.mergePriceData(state.data, data)
           }
         });
-        console.log('🔌 PRICE_UPDATE msg type');
+        // console.log('🔌 PRICE_UPDATE msg type');
         break;
-      case MessageType.ERROR:
+      case EMessageType.ERROR:
         this.toastService.showError(message.error ?? 'WebSocket connection error');
         console.error('💥 ERROR msg type', message.error);
         break;
-      case MessageType.DISCONNECTED:
+      case EMessageType.DISCONNECTED:
         console.log('❌ DISCONNECTED msg type');
         break;
-      case MessageType.CLOSE:
+      case EMessageType.CLOSE:
         console.log('❌ CLOSE msg type. WebSocket closed');
         break;
-      case MessageType.INITIAL_DATA:
-        console.log('📊 INITIAL_DATA msg type');
+      case EMessageType.INITIAL_DATA:
+        // console.log('📊 INITIAL_DATA msg type');
         break;
-      case MessageType.PONG:
+      case EMessageType.PONG:
         console.log('📊 PONG msg type');
     }
   }
@@ -266,7 +320,9 @@ export class PriceWebSocketService extends ComponentStore<State> {
       }
 
       const newInstruments = newData[category];
-      const storedInstruments = [...resultData[category]];
+      const storedInstruments = [
+        ...resultData[category] ?? []
+      ];
 
       for (const newInstrument of newInstruments ?? []) {
         const index = storedInstruments.findIndex(i => i.symbol === newInstrument.symbol);

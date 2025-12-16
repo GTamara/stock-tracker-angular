@@ -21,23 +21,23 @@
 
   mat-table {
     width: min-content;
-    // Делаем САМУ ТАБЛИЦУ grid-контейнером
+//     // Делаем САМУ ТАБЛИЦУ grid-контейнером
     display: grid !important;
-    grid-template-columns:
-      60px
-      minmax(220px, auto)
-      minmax(140px, auto)
-      minmax(110px, auto)
-      minmax(140px, auto)
-      minmax(90px, auto)
-      minmax(110px, auto)
-      minmax(160px, auto);
+//     grid-template-columns:
+//       60px
+//       minmax(220px, auto)
+//       minmax(140px, auto)
+//       minmax(110px, auto)
+//       minmax(140px, auto)
+//       minmax(90px, auto)
+//       minmax(110px, auto)
+//       minmax(160px, auto);
 
-    // Заголовок и строки - grid-элементы
+//     // Заголовок и строки - grid-элементы
     mat-header-row,
     mat-row {
       // Ключевая строка!
-      display: contents !important;
+      // display: contents !important;
 
       mat-header-cell,
       mat-cell {
@@ -49,7 +49,6 @@
     }
   }
 }
-
 
 .table-container {
   mat-header-row {
@@ -86,7 +85,7 @@
 }
 
 .select-cell {
-  max-width: 70px;
+  max-width: 60px;
   padding-inline: 15px;
 }
 
@@ -121,23 +120,8 @@
   }
 }
 
-.symbol-content {
-  @include flex-cell;
-  gap: 15px;
-
-  .symbol-text {
-    font-size: 15px;
-  }
-
-  .type {
-    display: inline-block;
-    font-size: 11px;
-    color: var(--mat-sys-on-surface-variant);
-    background: var(--mat-sys-surface-container-high);
-    padding: 2px 8px;
-    border-radius: 4px;
-    margin-top: 2px;
-  }
+.symbol-text {
+  font-size: 15px;
 }
 
 .yield-content {
@@ -230,54 +214,54 @@
   }
 }
 
-/* Стили для отзывчивого дизайна */
+// /* Стили для отзывчивого дизайна */
 
-:host {
-  container-type: inline-size;
-  container-name: host-container;
-}
+// :host {
+//   container-type: inline-size;
+//   container-name: host-container;
+// }
 
-@container host-container (width <= 1000px) {
-  .header {
-      .chip-set {
-        display: flex;
-        gap: 10px;
+// @container host-container (width <= 1000px) {
+//   .header {
+//       .chip-set {
+//         display: flex;
+//         gap: 10px;
 
-        mat-icon {
-          display: none;
-        }
-      }
-  }
-}
+//         mat-icon {
+//           display: none;
+//         }
+//       }
+//   }
+// }
 
-@container host-container (width <= 800px) {
+// @container host-container (width <= 800px) {
 
-  mat-icon:not(.action-icon):not(.column-header mat-icon),
-  .chip-set mat-icon {
-    display: none;
-  }
-}
+//   mat-icon:not(.action-icon):not(.column-header mat-icon),
+//   .chip-set mat-icon {
+//     display: none;
+//   }
+// }
 
-@container host-container (width <= 750px) {
-  .chip-set {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-}
+// @container host-container (width <= 750px) {
+//   .chip-set {
+//     flex-wrap: wrap;
+//     justify-content: flex-end;
+//   }
+// }
 
-@container host-container (width <= 550px) {
-  .header {
-    flex-wrap: wrap;
-    gap: 1rem;
+// @container host-container (width <= 550px) {
+//   .header {
+//     flex-wrap: wrap;
+//     gap: 1rem;
 
-    .chip-set {
-      width: 100%;
-    }
+//     .chip-set {
+//       width: 100%;
+//     }
 
-    .search-field {
-      width: 100%;
-      flex-grow: 1;
-      order: 1;
-    }
-  }
-}
+//     .search-field {
+//       width: 100%;
+//       flex-grow: 1;
+//       order: 1;
+//     }
+//   }
+// }

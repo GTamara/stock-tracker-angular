@@ -8,6 +8,7 @@ import { RouterOutlet } from '@angular/router';
 import {MediaMatcher} from '@angular/cdk/layout';
 import { MatListModule } from '@angular/material/list';
 import { SidenavMenuComponent } from '../../components/sidenav-menu/sidenav-menu';
+import { ConnectionStatusComponent } from '../../components/connection-status/connection-status';
 
 @Component({
   selector: 'app-main-layout',
@@ -21,6 +22,7 @@ import { SidenavMenuComponent } from '../../components/sidenav-menu/sidenav-menu
     MatListModule,
 
     SidenavMenuComponent,
+    ConnectionStatusComponent,
   ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss',

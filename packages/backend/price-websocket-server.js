@@ -100,10 +100,6 @@ export function createPriceWebSocketServer(server) {
                         timestamp: new Date().toISOString(),
                     }));
                 }
-                
-
-                
-                
             }
         }, 1500);
 
@@ -162,7 +158,7 @@ export function createPriceWebSocketServer(server) {
     }
     
     function handleSubscribeAll(ws) {
-        const allCategories = Object.keys(financialData);
+        const allCategories = Object.keys(dataUpdater.financialData);
         clientSubscriptions.set(ws, allCategories);
         
         ws.send(JSON.stringify({

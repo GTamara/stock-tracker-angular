@@ -1,14 +1,11 @@
 
-
 <div class="header">
-  <!-- Поиск -->
   <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
     <mat-label>Поиск облигаций</mat-label>
     <input matInput (keyup)="applyFilter($event)">
     <mat-icon matSuffix>search</mat-icon>
   </mat-form-field>
 
-  <!-- Статистика -->
   <div class="chip-set">
     <mat-chip highlighted primary-color>
       <div class="content">
@@ -34,7 +31,7 @@
 </div>
 
 <div class="table-container container-for-queries">
-  <mat-table [dataSource]="dataSource" matSort class="mat-elevation-z0">
+  <mat-table [dataSource]="dataSource" [trackBy]="trackByFn" matSort class="mat-elevation-z0">
   <ng-container matColumnDef="select">
     <mat-header-cell mat-header-cell *matHeaderCellDef class="select-cell">
       <mat-checkbox (change)="$event ? toggleAllRows() : null"
@@ -59,14 +56,8 @@
           <span>Тикер</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let bond">
-        <div class="symbol-content">
-          <mat-icon class="bond-icon" color="primary">currency_ruble</mat-icon>
-          <div>
-            <strong class="symbol-text">{{ bond.symbol }}</strong>&nbsp;
-            <div class="type">ОФЗ</div>
-          </div>
-        </div>
+      <mat-cell mat-cell *matCellDef="let it">
+        <strong class="symbol-text">{{ it.symbol }}</strong>&nbsp;
       </mat-cell>
     </ng-container>
 
@@ -78,12 +69,12 @@
           Название
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let bond" class="name-cell">
-        {{ bond.name }}
+      <mat-cell mat-cell *matCellDef="let it" class="name-cell">
+        {{ it.name }}
       </mat-cell>
     </ng-container>
 
-    <!-- Доходность -->
+            <!-- Доходность -->
     <ng-container matColumnDef="yield">
       <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
         <div class="column-header">
@@ -91,29 +82,10 @@
           <span>Доходность</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let bond">
-        <div class="yield-content" [style.color]="getYieldColor(bond.yield)">
+      <mat-cell mat-cell *matCellDef="let it">
+        <div class="yield-content" [style.color]="getYieldColor(it.yield)">
           <mat-icon primary-color>trending_up</mat-icon>
-          <span class="yield-value">{{ formatYield(bond.yield) }}</span>
-        </div>
-      </mat-cell>
-    </ng-container>
-
-    <!-- Погашение -->
-    <ng-container matColumnDef="maturity">
-      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
-        <div class="column-header">
-          <mat-icon>calendar_month</mat-icon>
-          <span>Погашение</span>
-        </div>
-      </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let bond">
-        <div class="maturity-content">
-          <mat-icon [style.color]="getMaturityStatus(bond.maturity).color"
-            [matTooltip]="getMaturityStatus(bond.maturity).tooltip">
-            {{ getMaturityStatus(bond.maturity).icon }}
-          </mat-icon>
-          {{ bond.maturity }}
+          <span class="yield-value">{{ formatYield(it.yield) }}</span>
         </div>
       </mat-cell>
     </ng-container>
@@ -126,9 +98,9 @@
           <span>Цена</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let bond" class="price-cell">
+      <mat-cell mat-cell *matCellDef="let it" class="price-cell">
         <div class="price-content">
-          <span class="price-value">{{ formatPrice(bond.price) }}</span>
+          <span class="price-value">{{ formatPrice(it.price) }}</span>
           <span class="currency">₽</span>
         </div>
       </mat-cell>
@@ -142,10 +114,29 @@
           <span>Изменение</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let bond">
-        <div class="change-content" [style.color]="getChangeColor(bond.change)">
-          <mat-icon>{{ getChangeIcon(bond.change) }}</mat-icon>
-          <span class="change-value">{{ formatChange(bond.change) }}%</span>
+      <mat-cell mat-cell *matCellDef="let it">
+        <div class="change-content" [style.color]="getChangeColor(it.change)">
+          <mat-icon>{{ getChangeIcon(it.change) }}</mat-icon>
+          <span class="change-value">{{ formatChange(it.change) }}%</span>
+        </div>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Погашение -->
+    <ng-container matColumnDef="maturity">
+      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+        <div class="column-header">
+          <mat-icon>calendar_month</mat-icon>
+          <span>Погашение</span>
+        </div>
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let it">
+        <div class="maturity-content">
+          <mat-icon [style.color]="getMaturityStatus(it.maturity).color"
+            [matTooltip]="getMaturityStatus(it.maturity).tooltip">
+            {{ getMaturityStatus(it.maturity).icon }}
+          </mat-icon>
+          {{ it.maturity }}
         </div>
       </mat-cell>
     </ng-container>
@@ -155,13 +146,13 @@
       <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
         <div class="column-header">
           <mat-icon>change_circle</mat-icon>
-          <span>Change %</span>
+          <span>Change&nbsp;%</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let bond">
-        <div class="change-content" [style.color]="getChangeColor(bond.changePercent)">
-          <mat-icon>{{ getChangeIcon(bond.changePercent) }}</mat-icon>
-          <span class="change-value">{{ formatChange(bond.changePercent) }}%</span>
+      <mat-cell mat-cell *matCellDef="let it">
+        <div class="change-content" [style.color]="getChangeColor(it.changePercent)">
+          <mat-icon>{{ getChangeIcon(it.changePercent) }}</mat-icon>
+          <span class="change-value">{{ formatChange(it.changePercent) }}%</span>
         </div>
       </mat-cell>
     </ng-container>
@@ -174,11 +165,24 @@
           <span>Volume</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let bond">
-        <div class="change-content" [style.color]="getChangeColor(bond.volume)">
-          <mat-icon>{{ getChangeIcon(bond.volume) }}</mat-icon>
-          <span class="change-value">{{ formatChange(bond.volume) }}%</span>
+      <mat-cell mat-cell *matCellDef="let it">
+        <div class="change-content" [style.color]="getChangeColor(it.volume)">
+          <mat-icon>{{ getChangeIcon(it.volume) }}</mat-icon>
+          <span class="change-value">{{ formatChange(it.volume) }}%</span>
         </div>
+      </mat-cell>
+    </ng-container>
+
+        <!-- Регион -->
+    <ng-container matColumnDef="region">
+      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+        <div class="column-header">
+          <mat-icon>region</mat-icon>
+          Регион
+        </div>
+      </mat-header-cell>
+      <mat-cell mat-cell *matCellDef="let it" class="name-cell">
+        {{ it.region }}
       </mat-cell>
     </ng-container>
 
@@ -190,22 +194,22 @@
           <span>Действия</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let bond">
+      <mat-cell mat-cell *matCellDef="let it">
         <div class="actions-content">
           <button mat-icon-button
-            [matTooltip]="'Купить ' + bond.symbol"
-            (click)="onBuyClick(bond, $event)"
+            [matTooltip]="'Купить ' + it.symbol"
+            (click)="onBuyClick(it, $event)"
           >
             <mat-icon primary-color class="action-icon">shopping_cart</mat-icon>
           </button>
 
-          <button mat-icon-button [matTooltip]="'Добавить ' + bond.symbol + ' в отслеживаемые'"
-            (click)="onAddToWatchlist(bond, $event)">
+          <button mat-icon-button [matTooltip]="'Добавить ' + it.symbol + ' в отслеживаемые'"
+            (click)="onAddToWatchlist(it, $event)">
             <mat-icon class="gold-color action-icon">star_border</mat-icon>
             <!-- star -->
           </button>
 
-          <button mat-icon-button [matTooltip]="'Подробнее о ' + bond.symbol">
+          <button mat-icon-button [matTooltip]="'Подробнее о ' + it.symbol">
             <mat-icon neutral-color class="action-icon">info</mat-icon>
           </button>
         </div>
@@ -213,11 +217,11 @@
     </ng-container>
 
     <!-- Заголовок -->
-    <mat-header-row *matHeaderRowDef="displayedColumns" class="header-row"></mat-header-row>
+    <mat-header-row *matHeaderRowDef="displayedColumns()" class="header-row"></mat-header-row>
 
     <!-- Строки -->
-    <mat-row *matRowDef="let bond; columns: displayedColumns;" class="row" matRipple
-      (click)="onRowClick(bond)"></mat-row>
+    <mat-row *matRowDef="let it; columns: displayedColumns();" class="row" matRipple
+      (click)="onRowClick(it)"></mat-row>
 
     <!-- Нет данных -->
     <ng-template matNoDataRow>

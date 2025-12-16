@@ -176,4 +176,8 @@ export class MarketGridComponent {
     }
     return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row`;
   }
+
+  trackByFn = (index: number, item: FinancialInstrument): string => {
+    return item.symbol; // Уникальный идентификатор
+  };
 }

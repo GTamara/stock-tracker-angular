@@ -1,51 +1,70 @@
-import { EFinancialInstrumentCategories, FinancialInstrumentKey, isFinancialInstrumentKeyGuard } from '../../../../core/models/financial-instrument';
-
-const ALL_COLUMNS = {
-  SYMBOL: 'symbol',
-  NAME: 'name',
-  PRICE: 'price',
-  CHANGE: 'change',
-  CHANGE_PERCENT: 'changePercent',
-  YIELD: 'yield',
-  MATURITY: 'maturity'
-} as const;
+import { ALL_FI_KEYS, EFinancialInstrumentCategories, FinancialInstrumentKey, isFinancialInstrumentKeyGuard } from '../../../../core/models/financial-instrument';
 
 const COLUMN_SETS = {
-  BONDS: [
-    ALL_COLUMNS.SYMBOL,
-    ALL_COLUMNS.NAME,
-    ALL_COLUMNS.PRICE,
-    ALL_COLUMNS.CHANGE,
-    ALL_COLUMNS.CHANGE_PERCENT,
-    ALL_COLUMNS.YIELD,
-    ALL_COLUMNS.MATURITY
+  [EFinancialInstrumentCategories.BONDS]: [
+    ALL_FI_KEYS.SYMBOL,
+    ALL_FI_KEYS.NAME,
+    ALL_FI_KEYS.YIELD,
+    ALL_FI_KEYS.PRICE,
+    ALL_FI_KEYS.CHANGE,
+    ALL_FI_KEYS.CHANGE_PERCENT,
+    ALL_FI_KEYS.MATURITY
   ] as const,
 
-  STOCKS: [
-    ALL_COLUMNS.SYMBOL,
-    ALL_COLUMNS.NAME,
-    ALL_COLUMNS.PRICE,
-    ALL_COLUMNS.CHANGE,
-    ALL_COLUMNS.CHANGE_PERCENT,
-    ALL_COLUMNS.YIELD
+  [EFinancialInstrumentCategories.STOCKS]: [
+    ALL_FI_KEYS.SYMBOL,
+    ALL_FI_KEYS.NAME,
+    ALL_FI_KEYS.PRICE,
+    ALL_FI_KEYS.CHANGE,
+    ALL_FI_KEYS.CHANGE_PERCENT,
+  ] as const,
+
+  INDIXES: [
+    ALL_FI_KEYS.SYMBOL,
+    ALL_FI_KEYS.NAME,
+    ALL_FI_KEYS.PRICE,
+    ALL_FI_KEYS.CHANGE,
+    ALL_FI_KEYS.CHANGE_PERCENT,
+    ALL_FI_KEYS.REGION,
+  ] as const,
+
+  [EFinancialInstrumentCategories.CURRENCIES]: [
+    ALL_FI_KEYS.SYMBOL,
+    ALL_FI_KEYS.NAME,
+    ALL_FI_KEYS.PRICE,
+    ALL_FI_KEYS.CHANGE,
+    ALL_FI_KEYS.CHANGE_PERCENT,
   ] as const,
 } as const;
 
 export class GridConfig {
 
-  static getColumnsByCategory(category: EFinancialInstrumentCategories): FinancialInstrumentKey[] {
+  static getColumnsSetByCategory(category: EFinancialInstrumentCategories): FinancialInstrumentKey[] {
     let columns: readonly string[];
 
-    if (category === EFinancialInstrumentCategories.BONDS) {
-      columns = COLUMN_SETS.BONDS;
-    } else {
-      columns = COLUMN_SETS.STOCKS
+    switch (category) {
+      case EFinancialInstrumentCategories.BONDS:
+        columns = COLUMN_SETS[EFinancialInstrumentCategories.BONDS];
+        break;
+      case EFinancialInstrumentCategories.WORLD_INDICES:
+      case EFinancialInstrumentCategories.RUSSIAN_INDICES:
+        columns = COLUMN_SETS.INDIXES;
+        break;
+      case EFinancialInstrumentCategories.ETFs:
+      case EFinancialInstrumentCategories.COMMODITIES:
+      case EFinancialInstrumentCategories.CURRENCIES:
+        columns = COLUMN_SETS[EFinancialInstrumentCategories.CURRENCIES];
+        break;
+      case EFinancialInstrumentCategories.CRYPTO:
+      case EFinancialInstrumentCategories.STOCKS:
+        columns = COLUMN_SETS[EFinancialInstrumentCategories.STOCKS];
+        break;
     }
 
     if (columns.every(isFinancialInstrumentKeyGuard)) {
       return [...columns];
     } else {
-      console.error('Некорректные колонки');
+      console.error('Некорректные колонки:', columns);
       return [] as FinancialInstrumentKey[];
     }
   }

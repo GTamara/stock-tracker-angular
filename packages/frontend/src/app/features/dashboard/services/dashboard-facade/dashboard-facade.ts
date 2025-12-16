@@ -1,9 +1,10 @@
 import { inject, Injectable } from '@angular/core';
 import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
-import { tap } from 'rxjs';
+import { filter, first, Observable, switchMap, take, tap, timeout } from 'rxjs';
+import { ComponentStore } from '@ngrx/component-store';
 
 @Injectable()
-export class DashboardFacadeService {
+export class DashboardFacadeService extends ComponentStore<{}> {
 
   private readonly priceWebSocketService = inject(PriceWebSocketService);
 
@@ -17,11 +18,24 @@ export class DashboardFacadeService {
   readonly etfs$ = this.priceWebSocketService.etfs$;
   readonly isLoading$ = this.priceWebSocketService.isLoading$;
 
-  connectAll() {
-    this.priceWebSocketService.connect();
-  }
+  readonly connectAndSubscribe = this.effect((trigger$: Observable<void>) => trigger$.pipe(
+     tap(() => console.log('1. connect()', Date.now())),
+    tap(() => this.priceWebSocketService.connect()),
+    tap(() => console.log('2. switching', Date.now())),
+    switchMap(() =>
 
-  disconnectAll() {
-    this.priceWebSocketService.disconnect();
-  }
+      this.priceWebSocketService.isConnectionReady$.pipe(
+        tap(() => console.log('3. inside switchMap', Date.now())),
+        // Фильтруем только true
+        filter(ready => ready === true),
+        // Берём первый true
+        take(1),
+        // Подписываемся внутри
+        tap(() => {
+          console.log('2. Ready! Subscribing...');
+          this.priceWebSocketService.subscribeAllCategories();
+        }),
+      )
+    )
+  ));
 }

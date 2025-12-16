@@ -4,7 +4,7 @@ import { ETabTypes } from '../../types';
 import { MarketGridComponent } from '../../components/market-grid/market-grid';
 import { ActivatedRoute } from '@angular/router';
 import { catchError, combineLatest, EMPTY, map, Observable } from 'rxjs';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, JsonPipe } from '@angular/common';
 import { MarketsFacadeService } from '../../services/markets-facade/markets-facade';
 import { GridConfig } from './data-grid-config';
 import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
@@ -18,6 +18,7 @@ import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
     SpinnerComponent,
 
     AsyncPipe,
+    JsonPipe,
   ],
   templateUrl: './market-tab.html',
   styleUrl: './market-tab.scss',
@@ -40,7 +41,7 @@ export class MarketTabComponent {
   readonly columns$ = this.facadeService.currentTab$.pipe(
     map(tab => {
       const category = this.facadeService.getCategoryByTabType(tab);
-      return GridConfig.getColumnsByCategory(category);
+      return GridConfig.getColumnsSetByCategory(category);
     }),
   );
 
@@ -49,10 +50,11 @@ export class MarketTabComponent {
     this.columns$
   ]).pipe(
     map(([data, columns]) => {
-      if (data === undefined || columns === undefined) {
+      console.log(data, columns);
+      if (data === undefined || data === null || columns === undefined ) {
         return { type: 'loading' } as const;
       }
-      if (data === null || columns === null) {
+      if (columns === null) {
         return { type: 'error', message: 'Ошибка загрузки' } as const;
       }
       return { type: 'loaded', data, columns } as const;

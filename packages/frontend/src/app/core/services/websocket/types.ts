@@ -18,13 +18,23 @@ export interface WebSocketConfig {
   closeObserver?: Subject<CloseEvent>;
 }
 
-export interface ConnectionStatus {
-  status: 'connecting' | 'connected' | 'disconnected' | 'error';
+export const WSConnectionStatuses = {
+  CONNECTING: 'connecting',
+  CONNECTED: 'connected',
+  DISCONNECTED: 'disconnected',
+  ERROR: 'error'
+} as const;
+
+export type WSConnectionStatus = typeof WSConnectionStatuses[keyof typeof WSConnectionStatuses];
+//'connecting' | 'connected' | 'disconnected' | 'error';
+
+export interface WSConnectionState {
+  status: WSConnectionStatus;
   message: string;
   timestamp: Date;
 }
 
-export enum MessageType {
+export enum EMessageType {
   // Запросы подписки (frontend → backend)
   SUBSCRIBE_ALL = 'SUBSCRIBE_ALL',
   UNSUBSCRIBE_ALL = 'UNSUBSCRIBE_ALL',

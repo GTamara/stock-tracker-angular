@@ -8,6 +8,16 @@
 
 .settings-card {
   max-width: 600px;
+  padding: 1rem;
+}
+
+mat-card-header {
+  justify-content: center;
+  padding-block-end: 1.8rem;
+}
+
+mat-card-title {
+  font-size: 24px;
 }
 
 .setting-row {

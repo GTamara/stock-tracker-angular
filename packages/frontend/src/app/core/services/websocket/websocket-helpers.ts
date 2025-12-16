@@ -1,12 +1,13 @@
-import { map, merge, Observable, shareReplay, startWith } from 'rxjs';
-import { ConnectionStatus } from './types';
+import { distinctUntilChanged, filter, map, merge, Observable, shareReplay, startWith, take, tap } from 'rxjs';
+import { EMessageType, WSConnectionState } from './types';
 import { WebSocketSubject } from 'rxjs/webSocket';
+import { EventType } from '@angular/router';
 
-export function createConnectionStatus(
+export function createTransportConnectionStatus(
   open$: Observable<Event>,
   close$: Observable<CloseEvent>,
   url: string
-): Observable<ConnectionStatus> {
+): Observable<WSConnectionState> {
   return merge(
     open$.pipe(
       map(() => ({
@@ -35,7 +36,19 @@ export function createConnectionStatus(
   );
 }
 
-function getStatusFromCode(code: number): ConnectionStatus['status'] {
+export function createIsConnectionReady<T extends { type: EMessageType }>(
+  messages$: Observable<T>
+): Observable<boolean> {
+  return messages$.pipe(
+    filter(msg => msg.type === EMessageType.CONNECTED),
+    // take(1),
+    map(() => true),
+    // startWith(false),
+    // shareReplay(1),
+  )
+}
+
+function getStatusFromCode(code: number): WSConnectionState['status'] {
   if (code === 1000) return 'disconnected';
   if (code === 1006) return 'error';
   return 'error';

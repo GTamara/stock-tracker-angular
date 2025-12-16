@@ -28,7 +28,10 @@ export class MarketsFacadeService extends ComponentStore<{}> {
     switchMap(tab => {
       const category = this.getCategoryByTabType(tab);
       return this.socketService.allData$.pipe(
-        map(data => data[category] || [])
+        map(data => {
+          console.log('DATA', data);
+          return data[category];
+        }),
       );
     })
   )
@@ -103,7 +106,7 @@ export class MarketsFacadeService extends ComponentStore<{}> {
   ) => {
     return trigger$.pipe(
       tap(() => this.socketService.connect()),
-      switchMap(() => this.socketService.openConnection$.pipe(
+      switchMap(() => this.socketService.isConnectionReady$.pipe(
         switchMap(() => this.currentTab$.pipe(
           filter(isTabTypeGuard),
           map(tab => {

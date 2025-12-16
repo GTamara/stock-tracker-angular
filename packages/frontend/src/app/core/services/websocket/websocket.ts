@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { ComponentStore } from '@ngrx/component-store';
 import { catchError, map, merge, mergeMap, Observable, of, share, shareReplay, startWith, Subject, tap, throttleTime } from 'rxjs';
 import { webSocket, WebSocketSubject } from 'rxjs/webSocket';
-import { ConnectionStatus } from './types';
+import { WSConnectionState } from './types';
 
 interface StockState {
   subscribedStocks: string[];
@@ -161,7 +161,7 @@ export class WebsocketService extends ComponentStore<StockState> {
     );
   });
 
-  readonly websocketState$: Observable<ConnectionStatus> = merge(
+  readonly websocketState$: Observable<WSConnectionState> = merge(
     this.openConnectionSubj$.pipe(
       map(() => ({
         status: 'connected' as const,

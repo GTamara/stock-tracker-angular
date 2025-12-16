@@ -1,0 +1,113 @@
+// lamp.component.scss
+.lamp {
+  --size: 32px; // будет переопределяться компонентом
+  --blur: calc(var(--size) * 0.03125); // 1px при 32px
+
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.1) 20%,
+    transparent 50%
+  );
+  transition: all 0.3s ease;
+
+  // Основа лампочки
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255, 255, 255, 0.3) 0deg,
+      rgba(255, 255, 255, 0.1) 90deg,
+      rgba(255, 255, 255, 0.05) 180deg,
+      rgba(255, 255, 255, 0.2) 270deg,
+      rgba(255, 255, 255, 0.3) 360deg
+    );
+    z-index: 1;
+  }
+
+  // Блик
+  &::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--size) * 0.2);    // 20%
+    left: calc(var(--size) * 0.2);   // 20%
+    width: calc(var(--size) * 0.15); // 15%
+    height: calc(var(--size) * 0.15); // 15%
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    filter: blur(var(--blur));
+    z-index: 2;
+  }
+}
+
+// Эффекты свечения (размерозависимые)
+.status {
+  $glow-multiplier: 0.3125; // 10px при 32px
+
+  &--connecting {
+    background-color: #ff9800;
+    box-shadow:
+      0 0 calc(var(--size) * #{$glow-multiplier}) #ff9800,
+      0 0 calc(var(--size) * 0.625) #ff9800,
+      0 0 calc(var(--size) * 0.9375) #ff9800,
+      inset 0 0 calc(var(--size) * 0.46875) rgba(255, 152, 0, 0.5);
+  }
+
+  &--connected {
+    background-color: #4caf50;
+    box-shadow:
+      0 0 calc(var(--size) * #{$glow-multiplier}) #4caf50,
+      0 0 calc(var(--size) * 0.625) #4caf50,
+      0 0 calc(var(--size) * 0.9375) #4caf50,
+      inset 0 0 calc(var(--size) * 0.46875) rgba(76, 175, 80, 0.5);
+  }
+
+  &--disconnected {
+    background-color: #f44336;
+    box-shadow:
+      0 0 calc(var(--size) * 0.15625) #f44336,
+      0 0 calc(var(--size) * #{$glow-multiplier}) #f44336,
+      inset 0 0 calc(var(--size) * #{$glow-multiplier}) rgba(244, 67, 54, 0.5);
+  }
+
+  &--error {
+    background-color: #ff4081;
+    box-shadow:
+      0 0 calc(var(--size) * #{$glow-multiplier}) #ff4081,
+      0 0 calc(var(--size) * 0.625) #ff4081,
+      0 0 calc(var(--size) * 0.9375) #ff4081,
+      inset 0 0 calc(var(--size) * 0.46875) rgba(255, 64, 129, 0.5);
+  }
+}
+
+// Пульсация для connected
+:host-context(.status--connected) .lamp {
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    box-shadow:
+      0 0 calc(var(--size) * 0.3125) #4caf50,
+      0 0 calc(var(--size) * 0.625) #4caf50,
+      0 0 calc(var(--size) * 0.9375) #4caf50,
+      inset 0 0 calc(var(--size) * 0.46875) rgba(76, 175, 80, 0.5);
+  }
+  to {
+    box-shadow:
+      0 0 calc(var(--size) * 0.46875) #4caf50,
+      0 0 calc(var(--size) * 0.9375) #4caf50,
+      0 0 calc(var(--size) * 1.40625) #4caf50,
+      inset 0 0 calc(var(--size) * 0.625) rgba(76, 175, 80, 0.7);
+  }
+}
