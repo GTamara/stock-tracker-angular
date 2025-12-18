@@ -23,7 +23,9 @@
     }
 
     mat-icon {
-      font-size: 26px;
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
 
       // атрибутные селекторы
       &[data-index="0"] {

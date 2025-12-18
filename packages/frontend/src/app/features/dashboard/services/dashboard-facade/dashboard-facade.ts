@@ -19,23 +19,13 @@ export class DashboardFacadeService extends ComponentStore<{}> {
   readonly isLoading$ = this.priceWebSocketService.isLoading$;
 
   readonly connectAndSubscribe = this.effect((trigger$: Observable<void>) => trigger$.pipe(
-     tap(() => console.log('1. connect()', Date.now())),
     tap(() => this.priceWebSocketService.connect()),
-    tap(() => console.log('2. switching', Date.now())),
     switchMap(() =>
-
       this.priceWebSocketService.isConnectionReady$.pipe(
-        tap(() => console.log('3. inside switchMap', Date.now())),
-        // Фильтруем только true
         filter(ready => ready === true),
-        // Берём первый true
         take(1),
-        // Подписываемся внутри
-        tap(() => {
-          console.log('2. Ready! Subscribing...');
-          this.priceWebSocketService.subscribeAllCategories();
-        }),
+        tap(() => this.priceWebSocketService.subscribeAllCategories()),
       )
-    )
+    ),
   ));
 }

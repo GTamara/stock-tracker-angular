@@ -8,6 +8,13 @@
   padding: var(--page-padding);
 }
 
+.dashboard-title {
+  margin-bottom: 24px;
+  font-weight: var(--mat-sys-label-large-weight);
+  font-size: 27px;
+  text-align: center;
+}
+
 .widgets-grid {
   column-count: 4;
   column-gap: 2rem;

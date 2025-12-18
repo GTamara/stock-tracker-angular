@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import { ERoute } from './types';
+import { FavoritesTabComponent } from '../features/favorites/containers/favorites/favorites';
+import { DashboardComponent } from '../features/dashboard/containers/dashboard/dashboard';
 
 export const routes: Routes = [
 
@@ -8,13 +10,10 @@ export const routes: Routes = [
     redirectTo: ERoute.BOARD,
     pathMatch: 'full',
   },
-    {
+  {
     path: ERoute.BOARD,
-    loadComponent: () => import('../pages/dashboard-page/dashboard-page')
-      .then(m => m.DashboardPageComponent),
-    // providers: [
-    //   PriceWebSocketService,
-    // ],
+    loadComponent: () => import('../features/dashboard/containers/dashboard/dashboard')
+      .then(m => m.DashboardComponent),
   },
   {
     path: ERoute.SETTINGS,
@@ -27,15 +26,15 @@ export const routes: Routes = [
       .then(m => m.ConnectionTestComponent),
   },
   {
-  path: `${ERoute.MARKETS}`,
+    path: `${ERoute.MARKETS}`,
     loadChildren: () => import('../features/markets/markets.routes')
       .then(m => m.MARKETS_ROUTES),
   },
-  // {
-  //   path: ERoute.DATA_GRID,
-  //   loadComponent: () => import('../pages/data-grid-page/data-grid-page')
-  //     .then(m => m.DataGridPageComponent),
-  // },
+  {
+    path: `${ERoute.FAVORITES}`,
+    loadComponent: () => import('../features/favorites/containers/favorites/favorites')
+      .then(m => m.FavoritesTabComponent),
+  },
   {
     path: '**',
     redirectTo: ERoute.BOARD,

@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { ETabTypes } from '../../types';
-import { MarketGridComponent } from '../../components/market-grid/market-grid';
+import { MarketGridComponent } from '../../../shared-components/market-grid/market-grid';
 import { ActivatedRoute } from '@angular/router';
 import { catchError, combineLatest, EMPTY, map, Observable } from 'rxjs';
 import { AsyncPipe, JsonPipe } from '@angular/common';

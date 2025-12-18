@@ -16,14 +16,16 @@ import { RouterLink, RouterModule } from "@angular/router";
   selector: 'app-fin-instrument-card',
   imports: [
     AsyncPipe,
+    RouterLink,
+    RouterModule,
+
     MatCardModule,
     MatIconModule,
     MatMenuModule,
+
     FilterMenuComponent,
     PriceAnimateDirective,
     SpinnerComponent,
-    RouterLink,
-    RouterModule,
 ],
   templateUrl: './fin-instrument-card.html',
   styleUrls: [

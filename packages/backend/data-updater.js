@@ -12,17 +12,38 @@ export const financialData = {
     etfs: data.etfs,
 };
 
-export function generateUpdatedData(categories) {
-    const result = {};
+export function generateUpdatedData(subscriptions) {
+    const result = new Map();
 
-    if (!Array.isArray(categories)) {
-        throw new Error('Categories must be an array');
+    for (const [category, symbols] of subscriptions) {
+        const categoryData = financialData[category];
+        const instrumentsToUpdate = symbols === 'all' 
+            ? categoryData
+            : categoryData.filter(i => symbols.has(i.symbol));
+
+        const updatedInstruments = updateInstruments(instrumentsToUpdate, getVolatility(category));
+
+        result.set(
+            category, 
+            updatedInstruments,
+        );
+        updateGlobalFinantialData(category, updatedInstruments);
     }
-
-    categories.forEach((category) => {
-        result[category] = updateInstruments(financialData[category], getVolatility(category));
-    });
     return result;
+}
+
+function updateGlobalFinantialData (category, instruments) {
+    const currentInstruments = financialData[category];
+    instruments.forEach(instrument => {
+        let curInstrument = currentInstruments.find(i => i.symbol === instrument.symbol);
+        if (curInstrument) {
+            curInstrument = instrument;
+        } else {
+            console.error(`Can't find instrument ${instrument.symbol} in category ${category}`);
+        }
+        console.log('curInstrument', curInstrument);
+        console.log('instrument', instrument);
+    });
 }
 
 function getVolatility(category) {
@@ -76,6 +97,7 @@ function getVolatility(category) {
 }
 
 function updateInstruments(instruments, config) {
+    
     return instruments.map(instrument => {
         // 1. ВЫБИРАЕМ СЛУЧАЙНЫЕ ИНСТРУМЕНТЫ (а не каждый)
         if (Math.random() > config.changeProbability) {
@@ -106,4 +128,5 @@ function updateInstruments(instruments, config) {
             changePercent: Number(changePercent.toFixed(2))
         };
     });
+
 }

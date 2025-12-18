@@ -1,107 +1,93 @@
 @let isLoading = (isLoading$ | async) ?? false;
+
+<h1 class="dashboard-title">Финансовый дашборд</h1>
+
 <div class="widgets-grid">
+  <app-fin-instrument-card
+    [data]="(stocks$ | async) ?? []"
+    class="widget-card"
+    [filterItems]="filterItems"
+    title="Российские акции"
+    titleIcon="trending_up"
+    [isLoading]="isLoading"
+    [cardIndex]="0"
+    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.STOCKS"
+  ></app-fin-instrument-card>
 
-  @if (stocks$ | async; as stocks) {
-    <app-fin-instrument-card
-      [data]="stocks"
-      class="widget-card"
-      [filterItems]="filterItems"
-      title="Российские акции"
-      titleIcon="trending_up"
-      [isLoading]="isLoading"
-      [cardIndex]="0"
-      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.STOCKS"
-    ></app-fin-instrument-card>
-  }
+  <app-fin-instrument-card
+    [data]="(currencies$ | async) ?? []"
+    class="widget-card"
+    [filterItems]="filterItems"
+    title="Курсы валют"
+    titleIcon="currency_exchange"
+    [isLoading]="isLoading"
+    [cardIndex]="1"
+    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.CURRENCIES"
+  ></app-fin-instrument-card>
 
-  @if (currencies$ | async; as currencies) {
-    <app-fin-instrument-card
-      [data]="currencies"
-      class="widget-card"
-      [filterItems]="filterItems"
-      title="Курсы валют"
-      titleIcon="currency_exchange"
-      [isLoading]="isLoading"
-      [cardIndex]="1"
-      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.CURRENCIES"
-    ></app-fin-instrument-card>
-  }
+  <app-fin-instrument-card
+    [data]="(commodities$ | async) ?? []"
+    class="widget-card"
+    [filterItems]="filterItems"
+    title="Сырьевой рынок"
+    titleIcon="local_gas_station"
+    [isLoading]="isLoading"
+    [cardIndex]="2"
+    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.COMMODITIES"
+  ></app-fin-instrument-card>
 
-  @if (commodities$ | async; as commodities) {
-    <app-fin-instrument-card
-      [data]="commodities"
-      class="widget-card"
-      [filterItems]="filterItems"
-      title="Сырьевой рынок"
-      titleIcon="local_gas_station"
-      [isLoading]="isLoading"
-      [cardIndex]="2"
-      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.COMMODITIES"
-    ></app-fin-instrument-card>
-  }
+  <app-fin-instrument-card
+    [data]="(russianIndices$ | async) ?? []"
+    class="widget-card"
+    [filterItems]="filterItems"
+    title="Индексы РФ"
+    titleIcon="landscape"
+    [isLoading]="isLoading"
+    [cardIndex]="3"
+    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.RUSSIAN_INDICES"
+  ></app-fin-instrument-card>
 
-  @if (russianIndices$ | async; as russianIndices) {
-    <app-fin-instrument-card
-      [data]="russianIndices"
-      class="widget-card"
-      [filterItems]="filterItems"
-      title="Индексы РФ"
-      titleIcon="landscape"
-      [isLoading]="isLoading"
-      [cardIndex]="3"
-      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.RUSSIAN_INDICES"
-    ></app-fin-instrument-card>
-  }
+  <app-fin-instrument-card
+    [data]="(worldIndices$ | async) ?? []"
+    class="widget-card"
+    [filterItems]="filterItems"
+    title="Мировые индексы"
+    titleIcon="public"
+    [isLoading]="isLoading"
+    [cardIndex]="4"
+    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.WORLD_INDICES"
+  ></app-fin-instrument-card>
 
-  @if (worldIndices$ | async; as worldIndices) {
-    <app-fin-instrument-card
-      [data]="worldIndices"
-      class="widget-card"
-      [filterItems]="filterItems"
-      title="Мировые индексы"
-      titleIcon="public"
-      [isLoading]="isLoading"
-      [cardIndex]="4"
-      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.WORLD_INDICES"
-    ></app-fin-instrument-card>
-  }
+  <app-fin-instrument-card
+    [data]="(crypto$ | async) ?? []"
+    class="widget-card"
+    [filterItems]="filterItems"
+    title="Криптовалюты"
+    titleIcon="currency_bitcoin"
+    [isLoading]="isLoading"
+    [cardIndex]="5"
+    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.CRYPTO"
+  ></app-fin-instrument-card>
 
-  @if (crypto$ | async; as crypto) {
-    <app-fin-instrument-card
-      [data]="crypto"
-      class="widget-card"
-      [filterItems]="filterItems"
-      title="Криптовалюты"
-      titleIcon="currency_bitcoin"
-      [isLoading]="isLoading"
-      [cardIndex]="5"
-      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.CRYPTO"
-    ></app-fin-instrument-card>
-  }
+  <app-fin-instrument-card
+    [data]="(bonds$ | async) ?? []"
+    class="widget-card"
+    [filterItems]="filterItems"
+    title="ETF фонды"
+    titleIcon="pie_chart"
+    [isLoading]="isLoading"
+    [cardIndex]="0"
+    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.ETFs"
+  ></app-fin-instrument-card>
 
-  @if (bonds$ | async; as bonds) {
-    <app-fin-instrument-card
-      [data]="bonds"
-      class="widget-card"
-      [filterItems]="filterItems"
-      title="ETF фонды"
-      titleIcon="pie_chart"
-      [isLoading]="isLoading"
-      [cardIndex]="0"
-      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.ETFs"
-    ></app-fin-instrument-card>
-  }
-
-  @if (etfs$ | async; as etfs) {
-    <app-fin-instrument-card
-      [data]="etfs"
-      class="widget-card"
-      [filterItems]="filterItems"
-      title="Облигации"
-      titleIcon="savings"
-      [isLoading]="isLoading"
-      [cardIndex]="1"
-      [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.BONDS"
-    ></app-fin-instrument-card>
-  }
+  <app-fin-instrument-card
+    [data]="(etfs$ | async) ?? []"
+    class="widget-card"
+    [filterItems]="filterItems"
+    title="Облигации"
+    titleIcon="savings"
+    [isLoading]="isLoading"
+    [cardIndex]="1"
+    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.BONDS"
+  ></app-fin-instrument-card>
 </div>

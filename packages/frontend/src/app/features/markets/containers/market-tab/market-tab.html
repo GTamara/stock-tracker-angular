@@ -1,13 +1,8 @@
 <h2 class="page-title">
   {{ title$ | async }}
 </h2>
-<!-- <pre>{{data$ | async | json}}</pre>
-<br>
-<br> -->
 
 @let state = gridState$ | async;
-<!-- {{ state?.columns | json }} -->
-  {{state?.type}}
 @switch (state?.type) {
   @case ('loading') {
     <app-spinner></app-spinner>

@@ -36,7 +36,13 @@ export class SidenavMenuComponent {
       icon: 'grid_view',
       exact: true
     },
-        {
+    {
+      route: ERoute.FAVORITES,
+      title: 'Favorites',
+      icon: 'star',
+      exact: true
+    },
+    {
       route: ERoute.SETTINGS,
       title: 'Settings',
       icon: 'settings',

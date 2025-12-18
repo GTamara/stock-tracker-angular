@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DashboardPageComponent } from './dashboard-page';
+import { FavoritesTabComponent } from './favorites';
 
-describe('DashboardPage', () => {
-  let component: DashboardPageComponent;
-  let fixture: ComponentFixture<DashboardPageComponent>;
+describe('FavoritesTabComponent', () => {
+  let component: FavoritesTabComponent;
+  let fixture: ComponentFixture<FavoritesTabComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DashboardPageComponent]
+      imports: [FavoritesTabComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(DashboardPageComponent);
+    fixture = TestBed.createComponent(FavoritesTabComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

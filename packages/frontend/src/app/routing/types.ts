@@ -5,4 +5,5 @@ export enum ERoute {
   DATA_GRID = 'data-grid',
   BONDS = 'bonds',
   MARKETS = 'markets',
+  FAVORITES = 'favorites',
 }

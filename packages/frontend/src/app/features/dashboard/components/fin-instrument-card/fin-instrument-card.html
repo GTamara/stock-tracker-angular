@@ -11,7 +11,7 @@
     <app-filter-menu [fields]="filterItems()" [sortState]="sortStateSubj.value" (changeSort)="sortData($event)">
     </app-filter-menu>
   </mat-card-header>
-{{ cardIndex() }}
+
   <mat-card-content>
     <div class="instrument-list">
       @for (item of sortedData$ | async; track $index) {

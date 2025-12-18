@@ -10,7 +10,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { createIsConnectionReady, createTransportConnectionStatus, isConnected } from './websocket-helpers';
 import { WebSocketSubject } from 'rxjs/webSocket';
 import { WebSocketStateService } from './websocket-state.service';
-
+import { convertMapToObject } from '../../../lib/utils/helper-functions/convert-map-to-object';
+import { All } from '../../models/types';
 export interface PriceMessage {
   type: EMessageType;
   payload?: {
@@ -33,24 +34,25 @@ interface State {
   isLoading: boolean;
   error: string | null;
   // данные, которые прислал бэк
-  data: Record<EFinancialInstrumentCategories, FinancialInstrument[] | null>;
-  // категории, на которые подписан фронт
-  subscribedCategories?: EFinancialInstrumentCategories[];
+  data: Record<EFinancialInstrumentCategories, FinancialInstrument[] | undefined>;
+  // подписки фронта
+  subscriptions?: Map<EFinancialInstrumentCategories, Set<string> | All> | undefined;
 }
 
 const defaultState: State = {
   isLoading: false,
   error: null,
   data: {
-    [EFinancialInstrumentCategories.STOCKS]: null,
-    [EFinancialInstrumentCategories.CURRENCIES]: null,
-    [EFinancialInstrumentCategories.COMMODITIES]: null,
-    [EFinancialInstrumentCategories.RUSSIAN_INDICES]: null,
-    [EFinancialInstrumentCategories.WORLD_INDICES]: null,
-    [EFinancialInstrumentCategories.CRYPTO]: null,
-    [EFinancialInstrumentCategories.BONDS]: null,
-    [EFinancialInstrumentCategories.ETFs]: null,
-  }
+    [EFinancialInstrumentCategories.STOCKS]: undefined,
+    [EFinancialInstrumentCategories.CURRENCIES]: undefined,
+    [EFinancialInstrumentCategories.COMMODITIES]: undefined,
+    [EFinancialInstrumentCategories.RUSSIAN_INDICES]: undefined,
+    [EFinancialInstrumentCategories.WORLD_INDICES]: undefined,
+    [EFinancialInstrumentCategories.CRYPTO]: undefined,
+    [EFinancialInstrumentCategories.BONDS]: undefined,
+    [EFinancialInstrumentCategories.ETFs]: undefined,
+  },
+  subscriptions: undefined,
 };
 
 @Injectable()
@@ -61,8 +63,9 @@ export class PriceWebSocketService extends ComponentStore<State> {
   private toastService = inject(ToastService);
 
   private priceSocketSubject: WebSocketSubject<PriceMessage> | null = null;
+
   // readonly priceMessages$ = this.priceSocketSubject?.asObservable() ;
-  // Вычисляется ПРИ СОЗДАНИИ СЕРВИСА!
+  // priceMessages$ Вычисляется ПРИ СОЗДАНИИ СЕРВИСА!
   // В этот момент priceSocketSubject = undefined
   // ⇒ priceMessages$ = EMPTY (навсегда!)
 
@@ -157,6 +160,27 @@ export class PriceWebSocketService extends ComponentStore<State> {
     );
   });
 
+  readonly subscribeSymbols = this.effect((
+    symbols$: Observable<Map<EFinancialInstrumentCategories, Set<string> | All>>
+  ) => {
+    return symbols$.pipe(
+      filter(() => isConnected(this.priceSocketSubject)),
+      tap(symbols => {
+        console.log('🚀 Sending subscription:', symbols);
+        this.priceSocketSubject?.next({
+          type: EMessageType.SUBSCRIBE_SYMBOLS,
+          payload: {
+            symbols: convertMapToObject(symbols)
+          }
+        });
+      }),
+      catchError(error => {
+        console.error('Subscription error:', error);
+        return EMPTY;
+      })
+    );
+  })
+
   readonly subscribeCategories = this.effect((
     categiries$: Observable<EFinancialInstrumentCategories[]>
   ) => {
@@ -204,7 +228,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
     )
   })
 
-  disconnect(): void {console.log('disconnect!!!');
+  disconnect(): void {
     if (this.priceSocketSubject) {
       this.priceSocketSubject.complete();
 
@@ -228,17 +252,20 @@ export class PriceWebSocketService extends ComponentStore<State> {
         });
         console.log('✅ CONNECTED msg type');
         break;
-      // case MessageType.SUBSCRIBED_SYMBOLS:
-      //   this.patchState(state => {
-      //     return {
-      //       ...state,
-      //       subscribedSymbols: this.mergeAllSubscribedSymbols(
-      //         state.subscribedSymbols,
-      //         message.subscribedSymbols
-      //       ),
-      //     }
-      //   });
-      //   console.log('📈 subscribed to:', message.subscribedSymbols);
+
+      case EMessageType.SUBSCRIBED_SYMBOLS:
+        // this.patchState(state => {
+        //   return {
+        //     ...state,
+        //     subscribedSymbols: this.mergeAllSubscribedSymbols(
+        //       state.subscribedSymbols,
+        //       message.subscribedSymbols
+        //     ),
+        //   }
+        // });
+        console.log('SUBSCRIBED_SYMBOLS:', message.payload);
+        break;
+
 
       case EMessageType.PRICE_UPDATE:
         if (this.firstMessage) {

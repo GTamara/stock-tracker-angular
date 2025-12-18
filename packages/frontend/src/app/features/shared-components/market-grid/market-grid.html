@@ -100,7 +100,7 @@
       </mat-header-cell>
       <mat-cell mat-cell *matCellDef="let it" class="price-cell">
         <div class="price-content">
-          <span class="price-value">{{ formatPrice(it.price) }}</span>
+          <span [appPriceAnimate]="it.price" class="price-value">{{ formatPrice(it.price) }}</span>
           <span class="currency">₽</span>
         </div>
       </mat-cell>
@@ -117,7 +117,7 @@
       <mat-cell mat-cell *matCellDef="let it">
         <div class="change-content" [style.color]="getChangeColor(it.change)">
           <mat-icon>{{ getChangeIcon(it.change) }}</mat-icon>
-          <span class="change-value">{{ formatChange(it.change) }}%</span>
+          <span [appPriceAnimate]="it.change" class="change-value">{{ formatChange(it.change) }}%</span>
         </div>
       </mat-cell>
     </ng-container>
@@ -152,7 +152,7 @@
       <mat-cell mat-cell *matCellDef="let it">
         <div class="change-content" [style.color]="getChangeColor(it.changePercent)">
           <mat-icon>{{ getChangeIcon(it.changePercent) }}</mat-icon>
-          <span class="change-value">{{ formatChange(it.changePercent) }}%</span>
+          <span [appPriceAnimate]="it.changePercent" class="change-value">{{ formatChange(it.changePercent) }}%</span>
         </div>
       </mat-cell>
     </ng-container>
@@ -206,7 +206,6 @@
           <button mat-icon-button [matTooltip]="'Добавить ' + it.symbol + ' в отслеживаемые'"
             (click)="onAddToWatchlist(it, $event)">
             <mat-icon class="gold-color action-icon">star_border</mat-icon>
-            <!-- star -->
           </button>
 
           <button mat-icon-button [matTooltip]="'Подробнее о ' + it.symbol">

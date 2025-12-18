@@ -14,13 +14,16 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { FinancialInstrument, FinancialInstrumentKey } from '../../../../core/models/financial-instrument';
+import { FinancialInstrument, FinancialInstrumentKey } from '../../../core/models/financial-instrument';
+import { PriceAnimateDirective } from '../../../lib/directives/price-animate/price-animate';
 
 type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
 
 @Component({
   selector: 'app-market-grid',
   imports: [
+    PriceAnimateDirective,
+
     MatTableModule,
     MatSortModule,
     MatCardModule,
@@ -36,10 +39,13 @@ type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
     MatCheckboxModule,
 
     DatePipe,
-    DecimalPipe
+    DecimalPipe,
   ],
   templateUrl: './market-grid.html',
-  styleUrl: './market-grid.scss',
+  styleUrls: [
+    './market-grid.scss',
+    '../../../lib/directives/price-animate/price-animate.scss',
+  ],
 })
 export class MarketGridComponent {
 
