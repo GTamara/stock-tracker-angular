@@ -6,7 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 import { catchError, combineLatest, EMPTY, map, Observable } from 'rxjs';
 import { AsyncPipe, JsonPipe } from '@angular/common';
 import { MarketsFacadeService } from '../../services/markets-facade/markets-facade';
-import { GridConfig } from './data-grid-config';
+import { GridConfig } from '../../../shared-components/market-grid/data-grid-config';
 import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
 
 @Component({

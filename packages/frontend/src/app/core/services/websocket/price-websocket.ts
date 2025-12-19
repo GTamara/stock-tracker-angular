@@ -12,6 +12,7 @@ import { WebSocketSubject } from 'rxjs/webSocket';
 import { WebSocketStateService } from './websocket-state.service';
 import { convertMapToObject } from '../../../lib/utils/helper-functions/convert-map-to-object';
 import { All } from '../../models/types';
+import { convertMapToArray } from '../../../lib/utils/helper-functions/convert-map-to-array';
 export interface PriceMessage {
   type: EMessageType;
   payload?: {
@@ -28,13 +29,13 @@ export interface PriceMessage {
   timestamp?: number;
 }
 
-type Test = NonNullable<PriceMessage['payload']> extends { data: infer T } ? T : never;
+// type Test = NonNullable<PriceMessage['payload']> extends { data: infer T } ? T : never;
 
 interface State {
   isLoading: boolean;
   error: string | null;
   // данные, которые прислал бэк
-  data: Record<EFinancialInstrumentCategories, FinancialInstrument[] | undefined>;
+  data: Record<EFinancialInstrumentCategories, Map<string, FinancialInstrument> | undefined>;
   // подписки фронта
   subscriptions?: Map<EFinancialInstrumentCategories, Set<string> | All> | undefined;
 }
@@ -119,15 +120,26 @@ export class PriceWebSocketService extends ComponentStore<State> {
 
   readonly isLoading$ = this.select(state => state.isLoading);
   readonly error$ = this.select(state => state.error);
-  readonly stocks$ = this.select(state => state.data.stocks);
-  readonly currencies$ = this.select(state => state.data.currencies);
-  readonly commodities$ = this.select(state => state.data.commodities);
-  readonly russianIndices$ = this.select(state => state.data.russianIndices);
-  readonly worldIndices$ = this.select(state => state.data.worldIndices);
-  readonly crypto$ = this.select(state => state.data.crypto);
-  readonly bonds$ = this.select(state => state.data.bonds);
-  readonly etfs$ = this.select(state => state.data.etfs);
-  readonly allData$ = this.select(state => state.data);
+  readonly stocks$ = this.select(state => convertMapToArray(state.data.stocks));
+  readonly currencies$ = this.select(state => convertMapToArray(state.data.currencies));
+  readonly commodities$ = this.select(state => convertMapToArray(state.data.commodities));
+  readonly russianIndices$ = this.select(state => convertMapToArray(state.data.russianIndices));
+  readonly worldIndices$ = this.select(state => convertMapToArray(state.data.worldIndices));
+  readonly crypto$ = this.select(state => convertMapToArray(state.data.crypto));
+  readonly bonds$ = this.select(state => convertMapToArray(state.data.bonds));
+  readonly etfs$ = this.select(state => convertMapToArray(state.data.etfs));
+  readonly allData$ = this.select(state => {
+    return {
+      [EFinancialInstrumentCategories.STOCKS]: convertMapToArray(state.data.stocks),
+      [EFinancialInstrumentCategories.CURRENCIES]: convertMapToArray(state.data.currencies),
+      [EFinancialInstrumentCategories.COMMODITIES]: convertMapToArray(state.data.commodities),
+      [EFinancialInstrumentCategories.RUSSIAN_INDICES]: convertMapToArray(state.data.russianIndices),
+      [EFinancialInstrumentCategories.WORLD_INDICES]: convertMapToArray(state.data.worldIndices),
+      [EFinancialInstrumentCategories.CRYPTO]: convertMapToArray(state.data.crypto),
+      [EFinancialInstrumentCategories.BONDS]: convertMapToArray(state.data.bonds),
+      [EFinancialInstrumentCategories.ETFs]: convertMapToArray(state.data.etfs),
+    };
+  });
 
   readonly connect = this.effect((trigger$: Observable<void>) => {
     if (this.firstMessage) {
@@ -336,9 +348,6 @@ export class PriceWebSocketService extends ComponentStore<State> {
     const resultData = { ...storedData };
     const categoriesToUpdate = Object.keys(newData) as EFinancialInstrumentCategories[];
 
-    if (!newData) {
-      return storedData;
-    }
     categoriesToUpdate.forEach(category => {
 
       if (!isFinancialInstrumentCategoryGuard(category)) {
@@ -347,23 +356,16 @@ export class PriceWebSocketService extends ComponentStore<State> {
       }
 
       const newInstruments = newData[category];
-      const storedInstruments = [
-        ...resultData[category] ?? []
-      ];
+      const storedInstruments = new Map(resultData[category]);
 
       for (const newInstrument of newInstruments ?? []) {
-        const index = storedInstruments.findIndex(i => i.symbol === newInstrument.symbol);
-
-        if (index > -1) {
-          storedInstruments[index] = newInstrument;
-        }
-        else {
-          storedInstruments.push(newInstrument);
-        }
+        // const instrumentToUpdate = storedInstruments.get(newInstrument.symbol);
+        storedInstruments.set(newInstrument.symbol, newInstrument);
       }
       resultData[category] = storedInstruments;
     });
 
     return resultData;
   }
+
 }

@@ -10,14 +10,14 @@
     <mat-chip highlighted primary-color>
       <div class="content">
         <mat-icon>list</mat-icon>
-        <span>Всего: {{ totalBonds() }}</span>
+        <span>Всего: {{ itemsQuantity() }}</span>
       </div>
     </mat-chip>
 
     <mat-chip highlighted neutral-color>
       <div class="content">
         <mat-icon>show_chart</mat-icon>
-        Рост: {{ positiveChanges() }}/{{ totalBonds() }}
+        Рост: {{ positiveChanges() }}/{{ itemsQuantity() }}
       </div>
     </mat-chip>
 

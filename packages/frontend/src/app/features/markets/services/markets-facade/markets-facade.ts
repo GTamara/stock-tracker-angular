@@ -30,6 +30,7 @@ export class MarketsFacadeService extends ComponentStore<{}> {
       return this.socketService.allData$.pipe(
         map(data => {
           console.log('DATA', data);
+          const x = data[category];
           return data[category];
         }),
       );

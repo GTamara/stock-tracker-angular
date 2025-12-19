@@ -58,8 +58,8 @@
     background-color: #ff9800;
     box-shadow:
       0 0 calc(var(--size) * #{$glow-multiplier}) #ff9800,
-      0 0 calc(var(--size) * 0.625) #ff9800,
-      0 0 calc(var(--size) * 0.9375) #ff9800,
+      0 0 calc(var(--size) * 0.6) #ff9800,
+      0 0 calc(var(--size) * 0.9) #ff9800,
       inset 0 0 calc(var(--size) * 0.46875) rgba(255, 152, 0, 0.5);
   }
 
@@ -67,15 +67,15 @@
     background-color: #4caf50;
     box-shadow:
       0 0 calc(var(--size) * #{$glow-multiplier}) #4caf50,
-      0 0 calc(var(--size) * 0.625) #4caf50,
-      0 0 calc(var(--size) * 0.9375) #4caf50,
+      0 0 calc(var(--size) * 0.3) #4caf50,
+      0 0 calc(var(--size) * 0.6) #4caf50,
       inset 0 0 calc(var(--size) * 0.46875) rgba(76, 175, 80, 0.5);
   }
 
   &--disconnected {
     background-color: #f44336;
     box-shadow:
-      0 0 calc(var(--size) * 0.15625) #f44336,
+      0 0 calc(var(--size) * 0.16) #f44336,
       0 0 calc(var(--size) * #{$glow-multiplier}) #f44336,
       inset 0 0 calc(var(--size) * #{$glow-multiplier}) rgba(244, 67, 54, 0.5);
   }
@@ -84,8 +84,8 @@
     background-color: #ff4081;
     box-shadow:
       0 0 calc(var(--size) * #{$glow-multiplier}) #ff4081,
-      0 0 calc(var(--size) * 0.625) #ff4081,
-      0 0 calc(var(--size) * 0.9375) #ff4081,
+      0 0 calc(var(--size) * 0.62) #ff4081,
+      0 0 calc(var(--size) * 0.94) #ff4081,
       inset 0 0 calc(var(--size) * 0.46875) rgba(255, 64, 129, 0.5);
   }
 }
@@ -98,16 +98,16 @@
 @keyframes pulse {
   from {
     box-shadow:
-      0 0 calc(var(--size) * 0.3125) #4caf50,
-      0 0 calc(var(--size) * 0.625) #4caf50,
-      0 0 calc(var(--size) * 0.9375) #4caf50,
+      0 0 calc(var(--size) * 0.3) #4caf50,
+      0 0 calc(var(--size) * 0.6) #4caf50,
+      0 0 calc(var(--size) * 0.9) #4caf50,
       inset 0 0 calc(var(--size) * 0.46875) rgba(76, 175, 80, 0.5);
   }
   to {
     box-shadow:
-      0 0 calc(var(--size) * 0.46875) #4caf50,
-      0 0 calc(var(--size) * 0.9375) #4caf50,
-      0 0 calc(var(--size) * 1.40625) #4caf50,
-      inset 0 0 calc(var(--size) * 0.625) rgba(76, 175, 80, 0.7);
+      0 0 calc(var(--size) * 0.5) #4caf50,
+      0 0 calc(var(--size) * 0.9) #4caf50,
+      0 0 calc(var(--size) * 1.4) #4caf50,
+      inset 0 0 calc(var(--size) * 0.6) rgba(76, 175, 80, 0.7);
   }
 }

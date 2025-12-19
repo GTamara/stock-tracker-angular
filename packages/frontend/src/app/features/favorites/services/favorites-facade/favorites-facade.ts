@@ -9,6 +9,10 @@ export class FavoritesFacadeService extends ComponentStore<{}> {
 
   priceSocketService = inject(PriceWebSocketService);
 
+  readonly data$ = this.priceSocketService.allData$;
+  readonly isLoading$ = this.priceSocketService.isLoading$;
+  readonly error$ = this.priceSocketService.error$;
+
   readonly connectAndSubscribe = this.effect((trigger$: Observable<void>) => trigger$.pipe(
     tap(() => this.priceSocketService.connect()),
     switchMap(() =>

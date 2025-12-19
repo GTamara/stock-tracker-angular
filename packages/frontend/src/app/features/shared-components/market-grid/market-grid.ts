@@ -65,7 +65,7 @@ export class MarketGridComponent {
 
   selection = new SelectionModel<FinancialInstrument>(true, []);
 
-  totalBonds = computed(() => this.items().length);
+  itemsQuantity = computed(() => this.items().length);
 
   avgYield = computed(() => {
     if (!this.columns().includes('yield')) {

@@ -1,1 +1,36 @@
-<p>favorites-tab works!</p>
+@let data = data$ | async;
+@let isLoading = (isLoading$ | async) ?? false;
+@let error = error$ | async;
+
+<h2 class="page-title">
+  <!-- {{ title$ | async }} -->
+  Favorites
+</h2>
+
+@if (isLoading) {
+  <app-spinner></app-spinner>
+}
+@if (error) {
+  <pre>{{ error }}</pre>
+}
+@if (!!data && data.length > 0) {
+  @for (item of data; track $index) {
+    @let category = item[0];
+    @let instruments = item[1];
+    @if (instruments) {
+      <strong class="category-title">
+        <mat-icon class="category-icon">{{ categoryIcons.get(category) }}</mat-icon>
+        {{ titlesMap.get(category) }}
+      </strong>
+      <app-market-grid
+        [items]="instruments"
+        [columns]="GridConfig.getColumnsSetByCategory(category)"
+        [isLoading]="isLoading"
+      />
+    }
+
+  }
+}
+
+
+
