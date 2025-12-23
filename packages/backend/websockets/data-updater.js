@@ -41,8 +41,6 @@ function updateGlobalFinantialData (category, instruments) {
         } else {
             console.error(`Can't find instrument ${instrument.symbol} in category ${category}`);
         }
-        console.log('curInstrument', curInstrument);
-        console.log('instrument', instrument);
     });
 }
 

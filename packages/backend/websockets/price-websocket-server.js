@@ -2,18 +2,18 @@ import { WebSocketServer } from 'ws';
 
 import * as dataUpdater from './data-updater.js';
 import * as CLIENT_DATA from './client-data.js';
-import * as Utils from './utils/utils.js';
+import * as Utils from '../utils/utils.js';
 
 export function createPriceWebSocketServer(server) {
 
     const priceWss = new WebSocketServer({
         server,
-        path: '/prices'
+        path: '/ws/prices'
     });
 
     priceWss.on('connection', (ws, req) => {
         CLIENT_DATA.clientSubscriptions.set(ws, new Map()); // Начально пустые подписки
-
+        console.log('✅ WebSocket client connected');
         // Отправляем CONNECTED (заглавными, как в MessageType enum)
         ws.send(JSON.stringify({
             type: 'CONNECTED',

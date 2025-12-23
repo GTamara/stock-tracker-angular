@@ -7,7 +7,6 @@ import { routes } from './routing/app.routes';
 import { provideTransloco } from '@ngneat/transloco';
 import { TRANSLOCO_CONF } from './transloco/transloco-conf';
 import { TranslocoHttpLoader } from './transloco/transloco-loader';
-import { PriceWebSocketService } from './core/services/websocket/price-websocket';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -23,6 +22,5 @@ export const appConfig: ApplicationConfig = {
     }),
     { provide: LOCALE_ID, useValue: 'ru-RU' }, // или 'en-US'
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'RUB' },
-    PriceWebSocketService,
   ]
 };

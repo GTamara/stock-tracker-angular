@@ -34,7 +34,6 @@ export class SidenavMenuComponent {
       route: ERoute.MARKETS,
       title: 'Markets',
       icon: 'grid_view',
-      exact: true
     },
     {
       route: ERoute.FAVORITES,

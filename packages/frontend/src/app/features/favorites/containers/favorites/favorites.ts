@@ -46,7 +46,7 @@ export class FavoritesTabComponent implements OnInit {
   readonly GridConfig = GridConfig;
 
   ngOnInit(): void {
-    this.facadeService.connectAndSubscribe();
+    this.facadeService.connect();
   }
 
   readonly titlesMap: Map<EFinancialInstrumentCategories, string> = new Map([

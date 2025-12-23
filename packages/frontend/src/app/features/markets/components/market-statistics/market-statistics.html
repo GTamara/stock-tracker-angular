@@ -1,1 +1,33 @@
-<p>market-statistics works!</p>
+<div class="chip-set">
+  <mat-chip highlighted primary-color>
+    <div class="content">
+      <mat-icon>list</mat-icon>
+      <span>Всего: {{ itemsQuantity() }}</span>
+    </div>
+  </mat-chip>
+
+  <mat-chip highlighted neutral-color>
+    <div class="content">
+      <mat-icon>show_chart</mat-icon>
+      Рост: {{ positiveChanges() }}/{{ itemsQuantity() }}
+    </div>
+  </mat-chip>
+
+  @if (!!avgPercentChanges()) {
+    <mat-chip highlighted tertiary-color>
+      <div class="content">
+        <mat-icon>trending_up</mat-icon>
+        Рост %: {{ avgPercentChanges() | number:'1.2-2' }}
+      </div>
+    </mat-chip>
+  }
+
+  @if (!!avgYield()) {
+    <mat-chip highlighted tertiary-color>
+      <div class="content">
+        <mat-icon>trending_up</mat-icon>
+        Ср. доходность: {{ avgYield() | number:'1.2-2' }}%
+      </div>
+    </mat-chip>
+  }
+</div>

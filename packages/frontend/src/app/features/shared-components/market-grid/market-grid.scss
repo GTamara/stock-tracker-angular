@@ -83,7 +83,7 @@
 }
 
 .select-cell {
-  max-width: 60px;
+  max-width: 70px;
   padding-inline: 15px;
 }
 
@@ -196,29 +196,6 @@
     flex-grow: 1;
   }
 
-  .chip-set {
-    display: flex;
-    gap: 8px;
-  }
-
-  mat-chip {
-    height: 1.5rem;
-
-    .content {
-      display: flex;
-      align-items: center;
-      border-radius: 20px;
-      gap: 8px;
-      flex-grow: 1;
-      font-size: 0.7rem;
-    }
-
-    mat-icon {
-      font-size: 1.2rem;
-      width: 1.2rem;
-      height: 1.2rem;
-    }
-  }
 }
 
 // /* Стили для отзывчивого дизайна */
@@ -272,3 +249,35 @@
 //     }
 //   }
 // }
+
+.favorites-checkbox {
+  display: none;
+
+  & + .gold-color {
+    color: #d3b303;
+  }
+}
+
+label[for^="uid-"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+label[for]:not([for="uid-select-all"]) {
+  mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+[for="uid-select-all"] {
+
+  mat-icon {
+    font-size: 34px;
+    width: 34px;
+    height: 34px;
+  }
+}

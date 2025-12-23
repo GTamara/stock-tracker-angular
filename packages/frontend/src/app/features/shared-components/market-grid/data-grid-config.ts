@@ -7,7 +7,6 @@ const COLUMN_SETS = {
     ALL_FI_KEYS.YIELD,
     ALL_FI_KEYS.PRICE,
     ALL_FI_KEYS.CHANGE,
-    ALL_FI_KEYS.CHANGE_PERCENT,
     ALL_FI_KEYS.MATURITY
   ] as const,
 
@@ -39,8 +38,8 @@ const COLUMN_SETS = {
 
 export class GridConfig {
 
-  static getColumnsSetByCategory(category: EFinancialInstrumentCategories): FinancialInstrumentKey[] {
-    let columns: readonly string[];
+  static getColumnsSetByCategory(category: EFinancialInstrumentCategories): Set<FinancialInstrumentKey> {
+    let columns: readonly FinancialInstrumentKey[];
 
     switch (category) {
       case EFinancialInstrumentCategories.BONDS:
@@ -62,10 +61,10 @@ export class GridConfig {
     }
 
     if (columns.every(isFinancialInstrumentKeyGuard)) {
-      return [...columns];
+      return new Set(columns);
     } else {
       console.error('Некорректные колонки:', columns);
-      return [] as FinancialInstrumentKey[];
+      return new Set();
     }
   }
 }

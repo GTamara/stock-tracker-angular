@@ -5,47 +5,48 @@
     <input matInput (keyup)="applyFilter($event)">
     <mat-icon matSuffix>search</mat-icon>
   </mat-form-field>
-
-  <div class="chip-set">
-    <mat-chip highlighted primary-color>
-      <div class="content">
-        <mat-icon>list</mat-icon>
-        <span>Всего: {{ itemsQuantity() }}</span>
-      </div>
-    </mat-chip>
-
-    <mat-chip highlighted neutral-color>
-      <div class="content">
-        <mat-icon>show_chart</mat-icon>
-        Рост: {{ positiveChanges() }}/{{ itemsQuantity() }}
-      </div>
-    </mat-chip>
-
-    <mat-chip highlighted tertiary-color>
-      <div class="content">
-        <mat-icon>trending_up</mat-icon>
-        Ср. доходность: {{ avgYield() | number:'1.2-2' }}%
-      </div>
-    </mat-chip>
-  </div>
 </div>
 
 <div class="table-container container-for-queries">
   <mat-table [dataSource]="dataSource" [trackBy]="trackByFn" matSort class="mat-elevation-z0">
   <ng-container matColumnDef="select">
     <mat-header-cell mat-header-cell *matHeaderCellDef class="select-cell">
-      <mat-checkbox (change)="$event ? toggleAllRows() : null"
-                    [checked]="selection.hasValue() && isAllSelected()"
-                    [indeterminate]="selection.hasValue() && !isAllSelected()"
-                    [aria-label]="checkboxLabel()">
-      </mat-checkbox>
+
+      <label for="uid-select-all">
+        <input
+          type="checkbox"
+          id="uid-select-all"
+          class="favorites-checkbox"
+          (click)="$event.stopPropagation()"
+          (change)="toggleAllRows()"
+          [checked]="selectedRows().size === items().length"
+        />
+        <mat-icon
+          class="gold-color action-icon"
+          [matTooltip]="isAllSelected() ? 'Отменить отслеживание' : 'Добавить в отслеживаемые'"
+        >
+          {{ isAllSelected() ? 'star' : 'star_border' }}
+        </mat-icon>
+      </label>
     </mat-header-cell>
-    <mat-cell *matCellDef="let row" class="select-cell">
-      <mat-checkbox (click)="$event.stopPropagation()"
-                    (change)="$event ? selection.toggle(row) : null"
-                    [checked]="selection.isSelected(row)"
-                    [aria-label]="checkboxLabel(row)">
-      </mat-checkbox>
+
+    <mat-cell mat-cell *matCellDef="let row" class="select-cell">
+
+      <label for="{{ 'uid-' + row.symbol }}">
+        <input
+          type="checkbox"
+          [id]="'uid-' + row.symbol"
+          class="favorites-checkbox"
+          [checked]="selectedRows().has(row.symbol)"
+          (click)="toggleRowSelection($event, row)"
+        />
+        <mat-icon
+          class="gold-color"
+          [matTooltip]="isRowSelected(row) ? 'Отменить отслеживание' : 'Добавить в отслеживаемые'"
+        >
+          {{ isRowSelected(row) ? 'star' : 'star_border' }}
+        </mat-icon>
+      </label>
     </mat-cell>
   </ng-container>
     <!-- Тикер -->
@@ -203,13 +204,8 @@
             <mat-icon primary-color class="action-icon">shopping_cart</mat-icon>
           </button>
 
-          <button mat-icon-button [matTooltip]="'Добавить ' + it.symbol + ' в отслеживаемые'"
-            (click)="onAddToWatchlist(it, $event)">
-            <mat-icon class="gold-color action-icon">star_border</mat-icon>
-          </button>
-
           <button mat-icon-button [matTooltip]="'Подробнее о ' + it.symbol">
-            <mat-icon neutral-color class="action-icon">info</mat-icon>
+            <mat-icon neutral-color class="action-icon">info_outlined</mat-icon>
           </button>
         </div>
       </mat-cell>
@@ -235,9 +231,9 @@
 </div>
 
 <div class="footer-actions">
-  <span class="last-update">Обновлено: {{ now | date:'dd.MM.yyyy HH:mm' }}</span>
-  <button matButton="outlined">
+  <span class="last-update">Обновлено: {{ lastUpdatedTimestamp() | date:'dd.MM.yyyy HH:mm:ss' }}</span>
+  <!-- <button matButton="outlined">
     <mat-icon>refresh</mat-icon>
     Обновить
-  </button>
+  </button> -->
 </div>

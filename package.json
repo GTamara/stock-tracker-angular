@@ -1,5 +1,5 @@
 {
-  "name": "stock-tracker-monorepo", 
+  "name": "stock-tracker-monorepo",
   "version": "1.0.0",
   "private": true,
   "workspaces": [
@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "dev:frontend": "cd packages/frontend && npm start",
-    "dev:backend": "cd packages/backend && npm run dev", 
+    "dev:backend": "cd packages/backend && npm run dev",
     "dev:all": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "start": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
   },

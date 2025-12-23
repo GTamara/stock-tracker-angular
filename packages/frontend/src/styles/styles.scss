@@ -166,7 +166,7 @@ $colors-theme: mat.define-theme((
     ));
 
     @include mat.icon-overrides((
-      color: var(--mat-sys-neutral),
+      color: var(--mat-sys-on-surface),
     ));
   }
 

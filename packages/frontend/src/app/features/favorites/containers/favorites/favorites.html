@@ -24,6 +24,7 @@
       </strong>
       <app-market-grid
         [items]="instruments"
+        [category]="category"
         [columns]="GridConfig.getColumnsSetByCategory(category)"
         [isLoading]="isLoading"
       />

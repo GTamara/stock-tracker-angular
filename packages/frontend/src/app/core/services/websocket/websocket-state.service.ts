@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, map, merge, Observable, shareReplay, startWith } from 'rxjs';
+import { BehaviorSubject, catchError, map, merge, Observable, of, shareReplay, startWith } from 'rxjs';
 import { WSConnectionState } from './types';
 import { WebSocketSubject } from 'rxjs/webSocket';
 
@@ -47,6 +47,14 @@ export class WebSocketStateService {
         status: 'connecting' as const,
         message: 'Establishing connection...',
         timestamp: new Date()
+      }),
+      catchError((e) => {
+        return of({
+          url,
+          status: 'error' as const,
+          message: 'Connection error: ' + e.message,
+          timestamp: new Date()
+        });
       }),
       shareReplay(1)
     );

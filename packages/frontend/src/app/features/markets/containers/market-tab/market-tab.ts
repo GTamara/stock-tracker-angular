@@ -3,11 +3,19 @@ import { MatIconModule } from '@angular/material/icon';
 import { ETabTypes } from '../../types';
 import { MarketGridComponent } from '../../../shared-components/market-grid/market-grid';
 import { ActivatedRoute } from '@angular/router';
-import { catchError, combineLatest, EMPTY, map, Observable } from 'rxjs';
-import { AsyncPipe, JsonPipe } from '@angular/common';
+import { catchError, combineLatest, EMPTY, map, Observable, tap } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 import { MarketsFacadeService } from '../../services/markets-facade/markets-facade';
 import { GridConfig } from '../../../shared-components/market-grid/data-grid-config';
 import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
+import { MarketStatisticsComponent } from '../../components/market-statistics/market-statistics';
+import { EFinancialInstrumentCategories, FinancialInstrument } from '../../../../core/models/financial-instrument';
+
+// Пример discriminated union автоматически сужает тип в каждом @case, но важно убрать все ?
+type GridState =
+  | { type: 'loading' }
+  | { type: 'error'; message: string }
+  | { type: 'loaded'; data: FinancialInstrument[]; columns: Set<keyof FinancialInstrument> };
 
 @Component({
   selector: 'app-market-tab',
@@ -16,9 +24,9 @@ import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
 
     MarketGridComponent,
     SpinnerComponent,
+    MarketStatisticsComponent,
 
     AsyncPipe,
-    JsonPipe,
   ],
   templateUrl: './market-tab.html',
   styleUrl: './market-tab.scss',
@@ -28,7 +36,12 @@ export class MarketTabComponent {
   route: ActivatedRoute = inject(ActivatedRoute);
   facadeService = inject(MarketsFacadeService);
 
-  readonly data$ = this.facadeService.data$;
+  readonly data$: Observable<FinancialInstrument[] | undefined>
+    = this.facadeService.data$;
+  readonly lastUpdatedTimestamp$: Observable<number | undefined>
+    = this.facadeService.lastUpdatedTimestamp$;
+  readonly category$: Observable<EFinancialInstrumentCategories>
+    = this.facadeService.category$;
 
   readonly title$: Observable<string> = this.facadeService.currentTab$.pipe(
     map(tab => this.getPageTitle(tab)),
@@ -45,12 +58,11 @@ export class MarketTabComponent {
     }),
   );
 
-  readonly gridState$ = combineLatest([
+  readonly gridState$: Observable<GridState> = combineLatest([
     this.data$,
     this.columns$
   ]).pipe(
-    map(([data, columns]) => {
-      console.log(data, columns);
+    map(([data, columns]): GridState => {
       if (data === undefined || data === null || columns === undefined ) {
         return { type: 'loading' } as const;
       }

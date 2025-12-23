@@ -21,9 +21,9 @@ export class DashboardFacadeService extends ComponentStore<{}> {
   readonly connectAndSubscribe = this.effect((trigger$: Observable<void>) => trigger$.pipe(
     tap(() => this.priceWebSocketService.connect()),
     switchMap(() =>
-      this.priceWebSocketService.isConnectionReady$.pipe(
-        filter(ready => ready === true),
-        take(1),
+      this.priceWebSocketService.connectionReady$.pipe(
+        // filter(ready => ready === true),
+        // take(1),
         tap(() => this.priceWebSocketService.subscribeAllCategories()),
       )
     ),

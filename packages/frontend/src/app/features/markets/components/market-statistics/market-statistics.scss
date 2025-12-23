@@ -1,0 +1,23 @@
+.chip-set {
+  display: flex;
+  gap: 8px;
+}
+
+mat-chip {
+  height: 1.5rem;
+
+  .content {
+    display: flex;
+    align-items: center;
+    border-radius: 20px;
+    gap: 8px;
+    flex-grow: 1;
+    font-size: 0.8rem;
+  }
+
+  mat-icon {
+    font-size: 1.2rem;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}

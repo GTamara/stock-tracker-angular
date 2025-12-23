@@ -1,35 +1,20 @@
 import { createServer } from 'http';
-import express from 'express';
-import cors from 'cors';
-import { createPriceWebSocketServer } from './price-websocket-server.js';
+import { createPriceWebSocketServer } from './websockets/price-websocket-server.js';
+import { createRestServer } from './rest-server/rest-server.js';
 
-// 1. WebSocket сервер на порту 3001 (ТОЛЬКО подключение)
+// 1. WebSocket сервер на порту 3001 (ТОЛЬКО подключение), логика в отдельном файле
 const wsServer = createServer();
-createPriceWebSocketServer(wsServer); // Вся логика в отдельном файле
-
+createPriceWebSocketServer(wsServer);
+// ЗАПУСК WebSocket сервера
 wsServer.listen(3001, () => {
-  console.log('🔌 Price WebSocket server on port 3001');
+  console.log('🔌 Price WebSocket server on ws://localhost:3001/prices');
 });
 
-// 2. Express сервер на порту 3000 (REST API)
-const app = express();
-const server = createServer(app);
-
-app.use(cors());
-app.use(express.json());
-
-app.get('/api/health', (req, res) => {
-  res.json({
-    status: 'OK',
-    timestamp: new Date().toISOString(),
-    services: {
-      prices: 'ws://localhost:3001',
-      news: 'ws://localhost:3000/news'
-    }
-  });
-});
-
-const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+const restServer = createRestServer();
+restServer.listen(3000, () => {
+  console.log('🚀 User Data REST API on http://localhost:3000');
+  console.log('   - GET    /api/favorites');
+  console.log('   - POST   /api/favorites');
+  console.log('   - DELETE /api/favorites');
+  console.log('   - GET    /api/health');
 });

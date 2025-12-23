@@ -1,4 +1,4 @@
-import { distinctUntilChanged, filter, map, merge, Observable, shareReplay, startWith, take, tap } from 'rxjs';
+import { catchError, distinctUntilChanged, EMPTY, filter, map, merge, Observable, shareReplay, startWith, Subject, take, tap } from 'rxjs';
 import { EMessageType, WSConnectionState } from './types';
 import { WebSocketSubject } from 'rxjs/webSocket';
 import { EventType } from '@angular/router';
@@ -32,21 +32,33 @@ export function createTransportConnectionStatus(
       message: 'Establishing connection...',
       timestamp: new Date()
     }),
+    catchError(() => {
+      console.error('WebSocket connection error');
+      return EMPTY
+    }),
     shareReplay(1)
   );
 }
 
-export function createIsConnectionReady<T extends { type: EMessageType }>(
-  messages$: Observable<T>
-): Observable<boolean> {
-  return messages$.pipe(
-    filter(msg => msg.type === EMessageType.CONNECTED),
-    // take(1),
-    map(() => true),
-    // startWith(false),
-    // shareReplay(1),
-  )
-}
+// export function createIsConnectionReady<T extends { type: EMessageType }>(
+//   messages$: Observable<T>,
+//   closeObserver: Subject<CloseEvent>
+// ): Observable<boolean> {
+//   return merge(
+//     messages$.pipe(
+//       tap(msg => console.log('TAP', msg)),
+//       filter(msg => msg.type === EMessageType.CONNECTED),
+//       map(() => true),
+//       distinctUntilChanged(),
+//     ),
+//     closeObserver.pipe(
+//       map(() => false),
+//       distinctUntilChanged(),
+//     ),
+//   ).pipe(
+//     tap(x => console.log('isConnectionReady', x)),
+//   );
+// }
 
 function getStatusFromCode(code: number): WSConnectionState['status'] {
   if (code === 1000) return 'disconnected';

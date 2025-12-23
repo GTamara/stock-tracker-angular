@@ -42,62 +42,12 @@
 // websocket-connection-factory.ts
 import { Injectable } from '@angular/core';
 import { WebSocketConfig } from './types';
-import { webSocket, WebSocketSubject } from 'rxjs/webSocket';
+import { webSocket } from 'rxjs/webSocket';
 
 @Injectable()
 export class WebSocketConnectionFactory {
 
-  createConnection<T>(config: WebSocketConfig): WebSocketSubject<T> {
-
+  createConnection<T>(config: WebSocketConfig) {
     return webSocket<T>(config);
-
-    // console.log('🔌 Creating WebSocket to:', config.url);
-
-    // const ws = new WebSocket(config.url, config.protocol);
-    // const messagesSubject = new Subject<T>();
-
-    // // Фабрика должна быть единственным источником событий WebSocket
-    // // next ппозволено делать только фабрике
-    // ws.onopen = (event) => {
-    //   console.log('✅ WebSocket opened');
-    //   if (config.openObserver) {
-    //     config.openObserver.next(event);
-    //   }
-    // };
-
-    // ws.onmessage = (event) => {
-    //   // console.log('📥 Raw message:', event.data);
-    //   try {
-    //     const data = JSON.parse(event.data);
-    //     messagesSubject.next(data as T);
-    //   } catch (error) {
-    //     console.error('Error parsing message:', error);
-    //   }
-    // };
-
-    // ws.onerror = (error) => {
-    //   console.error('❌ WebSocket error:', error);
-    // };
-
-    // ws.onclose = (event) => {
-    //   console.log('🔌 WebSocket closed:', event.code, event.reason);
-    //   if (config.closeObserver) {
-    //     config.closeObserver.next(event);
-    //   }
-    //   messagesSubject.complete();
-    // };
-
-    // return {
-    //   messages$: messagesSubject.asObservable(),
-    //   send: (data: any) => {
-    //     if (ws.readyState === WebSocket.OPEN) {
-    //       ws.send(JSON.stringify(data));
-    //     }
-    //   },
-    //   disconnect: () => {
-    //     ws.close();
-    //   },
-    //   isConnected: () => ws.readyState === WebSocket.OPEN
-    // };
   }
 }
