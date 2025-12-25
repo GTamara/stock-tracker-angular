@@ -3,9 +3,7 @@
   (selectedTabChange)="onTabChange($event)"
 >
   @for (tab of tabs; track $index) {
-    <mat-tab
-      labelClass="active-tab"
-    >
+    <mat-tab>
       <ng-template mat-tab-label>
         <div class="tab">
           <mat-icon primary-color class="tab__icon">

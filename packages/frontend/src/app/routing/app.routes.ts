@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { ERoute } from './types';
-import { FavoritesTabComponent } from '../features/favorites/containers/favorites/favorites';
-import { DashboardComponent } from '../features/dashboard/containers/dashboard/dashboard';
+// import { FavoritesTabComponent } from '../features/favorites/containers/favorites/favorites';
+// import { DashboardComponent } from '../features/dashboard/containers/dashboard/dashboard';
 
 export const routes: Routes = [
 
@@ -34,6 +34,11 @@ export const routes: Routes = [
     path: `${ERoute.FAVORITES}`,
     loadComponent: () => import('../features/favorites/containers/favorites/favorites')
       .then(m => m.FavoritesTabComponent),
+  },
+  {
+    path: `${ERoute.INVESTMENT_BUILDER}`,
+    loadComponent: () => import('../features/investment-builder/containers/investment-builder/investment-builder')
+      .then(m => m.InvestmentBuilderComponent),
   },
   {
     path: '**',

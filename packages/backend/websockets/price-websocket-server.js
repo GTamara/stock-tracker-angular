@@ -30,10 +30,12 @@ export function createPriceWebSocketServer(server) {
                 switch (message.type) {
                     case 'SUBSCRIBE_CATEGORIES':
                         handleSubscribeCategories(ws, message);
+                        sendActualData(ws);
                         break;
 
                     case 'SUBSCRIBE_SYMBOLS':
                         handleSubscribeSymbols(ws, message);
+                        sendActualData(ws);
                         break;
 
                     case 'SUBSCRIBE_ALL':
@@ -64,19 +66,19 @@ export function createPriceWebSocketServer(server) {
         const interval = setInterval(() => {
             if (ws.readyState === 1) {
                 const subscriptions = CLIENT_DATA.clientSubscriptions.get(ws);
-                // console.log('SUBSCRIPTIONS:', subscriptions);
                 if (subscriptions.size > 0) {
                     // Обновляем данные
-                    const updatedData = dataUpdater.generateUpdatedData(subscriptions);
+                    sendActualData(ws);
+                    // const updatedData = dataUpdater.generateUpdatedData(subscriptions);
                     
-                    ws.send(JSON.stringify({
-                        type: 'PRICE_UPDATE',
-                        success: true,
-                        payload: {
-                            data: Utils.convertMapToObject(updatedData),
-                        },
-                        timestamp: new Date().toISOString()
-                    }));
+                    // ws.send(JSON.stringify({
+                    //     type: 'PRICE_UPDATE',
+                    //     success: true,
+                    //     payload: {
+                    //         data: Utils.convertMapToObject(updatedData),
+                    //     },
+                    //     timestamp: new Date().toISOString()
+                    // }));
 
                 } else {
                     ws.send(JSON.stringify({
@@ -105,6 +107,19 @@ export function createPriceWebSocketServer(server) {
             console.error('❌ Price WebSocket error:', error);
         });
     });
+
+    function sendActualData (ws) {
+        const subscriptions = CLIENT_DATA.clientSubscriptions.get(ws);
+        const updatedData = dataUpdater.generateUpdatedData(subscriptions);
+        ws.send(JSON.stringify({
+            type: 'PRICE_UPDATE',
+            success: true,
+            payload: {
+                data: Utils.convertMapToObject(updatedData),
+            },
+            timestamp: new Date().toISOString()
+        }));
+    }
 
      // Функции обработчики сообщений
     function handleSubscribeCategories(ws, message) {
@@ -156,7 +171,6 @@ export function createPriceWebSocketServer(server) {
         }
 
         const newSubscriptions = Utils.convertObjectToMap(message.payload?.symbols);
-
         if (!newSubscriptions || Utils.isPlainObject(newSubscriptions)) {
             ws.send(JSON.stringify({
                 type: 'ERROR',
@@ -206,8 +220,9 @@ export function createPriceWebSocketServer(server) {
     
     function handleSubscribeAll(ws) {
         const allCategories = Object.keys(dataUpdater.financialData);
-        CLIENT_DATA.clientSubscriptions.set(ws, allCategories);
-        
+        const mapWithAll = new Map(allCategories.map((category) => [category, 'all']));
+        CLIENT_DATA.clientSubscriptions.set(ws, mapWithAll);
+        // console.log(`📊 Client subscribed to all categories:`, CLIENT_DATA.clientSubscriptions.get(ws));
         ws.send(JSON.stringify({
             type: 'SUBSCRIBED_CATEGORIES',
             payload: {
@@ -219,7 +234,7 @@ export function createPriceWebSocketServer(server) {
     }
     
     function handleUnsubscribeAll(ws) {
-        CLIENT_DATA.clientSubscriptions.set(ws, []);
+        CLIENT_DATA.clientSubscriptions.set(ws, new Map());
         ws.send(JSON.stringify({
             type: 'UNSUBSCRIBED',
             message: 'Unsubscribed from all categories',

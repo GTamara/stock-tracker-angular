@@ -127,6 +127,7 @@
   flex-direction: column;
   align-items: flex-end;
   text-align: right;
+  gap: 3px;
 
   .price {
     font-weight: 600;
@@ -136,11 +137,17 @@
 
   .changes {
     display: flex;
-    gap: 4px;
+    gap: 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
   }
 
   .change-absolute,
   .change-percent {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
     &.positive {
       color: var(--stock-up);
     }
@@ -149,4 +156,10 @@
       color: var(--stock-down);
     }
   }
+}
+
+.change-price-sign-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
 }

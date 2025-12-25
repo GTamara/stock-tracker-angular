@@ -21,9 +21,9 @@
         <app-market-grid
           [items]="state?.data ?? []"
           [category]="category"
-          [columns]="state.columns"
           [isLoading]="false"
           [lastUpdatedTimestamp]="( lastUpdatedTimestamp$ | async ) ?? 0"
+          [hasFavoritesToggler]="true"
         />
       }
 

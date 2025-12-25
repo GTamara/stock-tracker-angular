@@ -1,7 +1,5 @@
-import { SelectionModel } from '@angular/cdk/collections';
 import { DatePipe } from '@angular/common';
-import { ChangeDetectorRef, Component, computed, inject, input, InputSignal, signal, Signal, ViewChild, WritableSignal } from '@angular/core';
-import { FormsModule, NgModel } from '@angular/forms';
+import { AfterViewInit, Component, computed, effect, inject, input, InputSignal, output, OutputEmitterRef, signal, Signal, ViewChild } from '@angular/core';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -17,8 +15,11 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { EFinancialInstrumentCategories, FinancialInstrument, FinancialInstrumentKey } from '../../../core/models/financial-instrument';
 import { PriceAnimateDirective } from '../../../lib/directives/price-animate/price-animate';
-import { FavoritesApiService } from '../../shared/shared-services/favorites-api/favorites-api';
 import { FavoritesStoreService } from '../../shared/shared-services/favorites-store/favorites-store';
+import { GridConfig } from './data-grid-config';
+import { InstrumentDescriptor } from '../../favorites/types/types';
+import { switchMap, tap } from 'rxjs';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 
 type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
 
@@ -43,32 +44,58 @@ type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
 
     DatePipe,
   ],
+  providers: [
+    FavoritesStoreService,
+  ],
   templateUrl: './market-grid.html',
   styleUrls: [
     './market-grid.scss',
     '../../../lib/directives/price-animate/price-animate.scss',
   ],
 })
-export class MarketGridComponent {
+export class MarketGridComponent implements AfterViewInit {
 
   favoritesStoreService = inject(FavoritesStoreService);
 
   items: InputSignal<FinancialInstrument[]> = input.required<FinancialInstrument[]>();
-  columns = input.required<Set<keyof FinancialInstrument>>();
   isLoading: InputSignal<boolean> = input<boolean>(false);
   lastUpdatedTimestamp: InputSignal<number> = input(new Date().getTime());
   category: InputSignal<EFinancialInstrumentCategories> = input.required<EFinancialInstrumentCategories>();
+  hasFavoritesToggler: InputSignal<boolean> = input<boolean>(false);
+  hasDeleteAction: InputSignal<boolean> = input<boolean>(false);
 
   @ViewChild(MatSort) sort!: MatSort;
 
   displayedColumns: Signal<DisplayedColumns[]> = computed(() => {
-    const columns = this.columns();
-    return ['select', ...columns, 'actions'];
+    const columns: DisplayedColumns[] = [];
+
+    if (this.hasFavoritesToggler()) {
+      columns.push('select');
+    }
+    return columns.concat([
+      ...GridConfig.getColumnsSetByCategory(this.category()),
+      'actions'
+    ]);
   });
 
   dataSource = new MatTableDataSource<FinancialInstrument>([]);
 
   readonly selectedRows = signal<Set<string>>(new Set());
+
+  private favoriteSymbols = toSignal<string[]>(
+    toObservable(this.category).pipe(
+      switchMap(category => this.favoritesStoreService.getFavoritesByCategory(category)),
+    ),
+  );
+
+  constructor() {
+
+    effect(() => {
+      this.selectedRows.set(
+        new Set( this.favoriteSymbols() )
+      );
+    });
+  }
 
   ngAfterViewInit() {
     this.dataSource.sort = this.sort;
@@ -78,6 +105,23 @@ export class MarketGridComponent {
     this.dataSource.data = this.items();
   }
 
+  onDeleteClick(item: FinancialInstrument, event: Event): void {
+    event.stopPropagation();
+    this.favoritesStoreService.removeSymbolFromFavorite({
+      category: this.category(),
+      symbol: item.symbol,
+    });
+  }
+
+  onRowClick(item: FinancialInstrument): void {
+    // console.log('Selected item:', item);
+  }
+
+  onBuyClick(item: FinancialInstrument, event: Event): void {
+    event.stopPropagation();
+    console.log('Buy item:', item);
+  }
+
   isAllSelected = computed(() => {
     return this.selectedRows().size === this.items().length;
   });
@@ -85,17 +129,24 @@ export class MarketGridComponent {
   toggleAllRows() {
     if (this.isAllSelected()) {
       this.selectedRows.set(new Set());
+      this.favoritesStoreService.removeCategoryFromFavorites(this.category());
     } else {
       this.selectedRows.set(new Set(this.items().map(item => item.symbol)));
+      this.favoritesStoreService.addCategoryToFavorites(this.category());
     }
+    console.log('toggleAllRows .selectedRows', this.selectedRows());
   }
 
-  toggleRowSelection(event: MouseEvent, row: FinancialInstrument) {
+  toggleRowSelection(event: Event, row: FinancialInstrument) {
     event.stopPropagation();
 
     this.selectedRows.update(current => {
       if (current.has(row.symbol)) {
         current.delete(row.symbol);
+        this.favoritesStoreService.removeSymbolFromFavorite({
+          category: this.category(),
+          symbol: row.symbol,
+        });
       } else {
         current.add(row.symbol);
         this.favoritesStoreService.addSymbolToFavorite({
@@ -159,15 +210,6 @@ export class MarketGridComponent {
 
   formatYield(yieldValue: number): string {
     return `${yieldValue.toFixed(2)}%`;
-  }
-
-  onRowClick(item: FinancialInstrument): void {
-    // console.log('Selected item:', item);
-  }
-
-  onBuyClick(item: FinancialInstrument, event: Event): void {
-    event.stopPropagation();
-    console.log('Buy item:', item);
   }
 
   applyFilter(event: Event): void {

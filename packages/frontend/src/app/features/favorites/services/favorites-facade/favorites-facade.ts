@@ -1,41 +1,33 @@
 import { inject, Injectable } from '@angular/core';
 import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
 import { ComponentStore } from '@ngrx/component-store';
-import { distinctUntilChanged, EMPTY, filter, mergeMap, Observable, pairwise, repeat, repeatWhen, skip, switchMap, take, tap } from 'rxjs';
+import { catchError, EMPTY, Observable, switchMap, tap } from 'rxjs';
 import { EFinancialInstrumentCategories } from '../../../../core/models/financial-instrument';
 import { FavoritesApiService } from '../../../shared/shared-services/favorites-api/favorites-api';
 import { convertObjectToMap } from '../../../../lib/utils/helper-functions/convert-object-to-map';
 import { All } from '../../../../core/models/types';
-import { B } from '@angular/cdk/keycodes';
+import { DeleteSymbolResponse, InstrumentDescriptor } from '../../types/types';
+import { ToastService } from '../../../../core/toast/toast.service';
 
 @Injectable()
 export class FavoritesFacadeService extends ComponentStore<{}> {
 
-  priceSocketService = inject(PriceWebSocketService);
+  private readonly priceSocketService = inject(PriceWebSocketService);
   private readonly favoritesApiService = inject(FavoritesApiService);
+  private readonly toastService = inject(ToastService);
 
   readonly data$ = this.priceSocketService.allData$;
   readonly isLoading$ = this.priceSocketService.isLoading$;
   readonly error$ = this.priceSocketService.error$;
+  readonly lastUpdatedTimestamp$ = this.priceSocketService.lastUpdatedTimestamp$;
 
   private readonly subscribeSymbolsWhenConnected = this.effect(() => {
     return this.priceSocketService.connectionReady$.pipe(
-      // filter(Boolean),
-      // // take(1),
-      // mergeMap(() => {
-      //   console.log('getFavorites');
-      //   return this.favoritesApiService.getFavoriteSymbols();
-      // }),
-      // tap((symbols) => this.priceSocketService.subscribeSymbols(this.convrtToMap(symbols))),
-// distinctUntilChanged(), // только при изменении
-    // tap(ready => console.log('Connection changed:', ready)),
-    // filter(ready => ready === true),
-    tap(() => console.log('Connection is ready, resubscribing...')),
-    switchMap(() => this.favoritesApiService.getFavoriteSymbols()),
-    tap(symbols => {
-      this.priceSocketService.subscribeSymbols(this.convrtToMap(symbols));
-    }),
-    // repeat() // ОБЯЗАТЕЛЬНО!
+      tap(() => console.log('Connection is ready, resubscribing...')),
+      switchMap(() => this.favoritesApiService.getFavoriteSymbols()),
+      tap(symbols => {
+        this.priceSocketService.subscribeSymbols(this.convrtToMap(symbols));
+      }),
     )
   })
 
@@ -56,9 +48,6 @@ export class FavoritesFacadeService extends ComponentStore<{}> {
   //         this.convrtToMap(symbols)
   //         );
   //       }),
-  //       // tap((symbols) => this.priceSocketService.subscribeSymbols(new Map([
-  //       //   [EFinancialInstrumentCategories.STOCKS, new Set(['SBER', 'GAZP', ]) ]
-  //       // ]))),
   //     )
   //   ),
   // ));

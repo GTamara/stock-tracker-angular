@@ -6,4 +6,5 @@ export enum ERoute {
   BONDS = 'bonds',
   MARKETS = 'markets',
   FAVORITES = 'favorites',
+  INVESTMENT_BUILDER = 'investment Builder',
 }

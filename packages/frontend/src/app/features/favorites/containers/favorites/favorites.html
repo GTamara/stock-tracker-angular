@@ -3,7 +3,6 @@
 @let error = error$ | async;
 
 <h2 class="page-title">
-  <!-- {{ title$ | async }} -->
   Favorites
 </h2>
 
@@ -17,7 +16,7 @@
   @for (item of data; track $index) {
     @let category = item[0];
     @let instruments = item[1];
-    @if (instruments) {
+    @if (instruments && instruments.length > 0) {
       <strong class="category-title">
         <mat-icon class="category-icon">{{ categoryIcons.get(category) }}</mat-icon>
         {{ titlesMap.get(category) }}
@@ -25,11 +24,11 @@
       <app-market-grid
         [items]="instruments"
         [category]="category"
-        [columns]="GridConfig.getColumnsSetByCategory(category)"
         [isLoading]="isLoading"
+        [hasDeleteAction]="true"
+        [lastUpdatedTimestamp]="( lastUpdatedTimestamp$ | async ) ?? 0"
       />
     }
-
   }
 }
 

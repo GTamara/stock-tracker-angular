@@ -3,13 +3,11 @@ import { FavoritesFacadeService } from '../../services/favorites-facade/favorite
 import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
 import { WebSocketConnectionFactory } from '../../../../core/services/websocket/websocket-connection-factory';
 import { MarketGridComponent } from '../../../shared-components/market-grid/market-grid';
-import { AsyncPipe, KeyValuePipe } from '@angular/common';
-import { GridConfig } from '../../../shared-components/market-grid/data-grid-config';
+import { AsyncPipe } from '@angular/common';
 import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
-import { map, Observable } from 'rxjs';
+import { map } from 'rxjs';
 import { EFinancialInstrumentCategories, FinancialInstrument } from '../../../../core/models/financial-instrument';
 import { MatIconModule } from '@angular/material/icon';
-// import { GridConfig } from
 
 @Component({
   selector: 'app-favorites',
@@ -21,10 +19,10 @@ import { MatIconModule } from '@angular/material/icon';
 
     MatIconModule,
   ],
-  providers: [
-    FavoritesFacadeService,
-    PriceWebSocketService,
-    WebSocketConnectionFactory,
+  viewProviders: [
+    WebSocketConnectionFactory, // 1. Фабрика
+    PriceWebSocketService,       // 2. Сервис который использует фабрику
+    FavoritesFacadeService,      // 3. Фасад который использует сервис
   ],
   templateUrl: './favorites.html',
   styleUrl: './favorites.scss',
@@ -43,7 +41,7 @@ export class FavoritesTabComponent implements OnInit {
   );
   readonly isLoading$ = this.facadeService.isLoading$;
   readonly error$ = this.facadeService.error$;
-  readonly GridConfig = GridConfig;
+  readonly lastUpdatedTimestamp$ = this.facadeService.lastUpdatedTimestamp$;
 
   ngOnInit(): void {
     this.facadeService.connect();

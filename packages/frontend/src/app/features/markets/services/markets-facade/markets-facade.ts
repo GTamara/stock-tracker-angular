@@ -5,6 +5,7 @@ import { catchError, debounceTime, distinctUntilChanged, EMPTY, filter, map, Obs
 import { ETabTypes, isTabTypeGuard } from '../../types';
 import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
 import { ComponentStore } from '@ngrx/component-store';
+import { CATEGORY_URL_PARAMETER } from '../../../../routing/constants';
 
 @Injectable()
 export class MarketsFacadeService extends ComponentStore<{}> {
@@ -13,13 +14,12 @@ export class MarketsFacadeService extends ComponentStore<{}> {
   private readonly router = inject(Router)
 
   private readonly socketService = inject(PriceWebSocketService);
+  private readonly favoritesApiService = inject(PriceWebSocketService);
 
   readonly lastUpdatedTimestamp$ = this.socketService.lastUpdatedTimestamp$;
 
   readonly currentTab$: Observable<ETabTypes> = (this.route.firstChild?.paramMap || this.route.paramMap).pipe(
-    map(params => params.get('type') ?? ETabTypes.STOCKS),
-    // map(tab => tab as ETabTypes),
-    // filter((tab): tab is ETabTypes => tab !== null && isTabTypeGuard(tab)),
+    map(params => params.get(CATEGORY_URL_PARAMETER)),
     filter(isTabTypeGuard),
     debounceTime(50),
     distinctUntilChanged(),
@@ -38,15 +38,11 @@ export class MarketsFacadeService extends ComponentStore<{}> {
     map(tab => this.getCategoryByTabType(tab)),
   );
 
-  constructor() {
-    super({});
-  }
-
   private readonly handleTabExit = this.effect(() => this.router.events.pipe(
     filter(event => event instanceof NavigationStart),
     switchMap(() => {
       return (this.route.firstChild?.paramMap || this.route.paramMap).pipe(
-        map(params => params.get('type')),
+        map(params => params.get(CATEGORY_URL_PARAMETER)),
         filter(tab => tab !== null),
         filter(isTabTypeGuard),
         tap(tab => this.socketService.unsubscribeAllCategories()),
@@ -62,7 +58,7 @@ export class MarketsFacadeService extends ComponentStore<{}> {
     filter(event => event instanceof NavigationEnd),
     switchMap(() => {
       return (this.route.firstChild?.paramMap || this.route.paramMap).pipe(
-        map(params => params.get('type')),
+        map(params => params.get(CATEGORY_URL_PARAMETER)),
         filter(tab => tab !== null),
         filter(isTabTypeGuard),
         tap(tab => this.socketService.subscribeCategories([this.getCategoryByTabType(tab)])),

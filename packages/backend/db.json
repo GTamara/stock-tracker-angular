@@ -3,44 +3,40 @@
     "user_1766335450873_jmz9ghbg5": {
       "favorites": {
         "stocks": [
+          "GAZP",
           "LKOH",
-          "GAZP"
+          "ROSN",
+          "YNDX",
+          "VTBR",
+          "TATN",
+          "MGNT",
+          "POLY",
+          "MOEX"
         ],
         "currencies": [
-          "EUR/RUB",
-          "CNY/RUB",
-          "GBP/RUB",
-          "USD/RUB"
+          "EUR/RUB"
         ],
-        "commodities": [
-          "GOLD",
-          "BRENT",
-          "SILVER",
-          "NATURALGAS",
-          "COPPER"
-        ],
+        "commodities": "all",
         "russianIndices": [
-          "RTSI",
-          "IMOEX",
-          "RGBITR"
+          "IMOEX"
         ],
         "worldIndices": [
-          "^IXIC",
           "^FTSE",
           "^GSPTSE",
           "^GSPC",
-          "^DJI",
-          "^GDAXI",
-          "^FCHI"
+          "^GDAXI"
         ],
-        "crypto": [],
-        "bonds": [],
+        "crypto": [
+          "XRP/RUB"
+        ],
+        "bonds": [
+          "RU000A107BM7"
+        ],
         "etfs": [
           "FXRB",
-          "FXRL",
           "SBGB",
-          "TBRU",
-          "VTBB"
+          "VTBB",
+          "FXUS"
         ]
       },
       "subscriptions": {},

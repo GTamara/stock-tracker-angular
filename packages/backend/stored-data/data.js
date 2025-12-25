@@ -1,4 +1,4 @@
-export const stocks = [
+const stocks = [
   { symbol: 'SBER', name: 'Сбербанк', price: 275.50, change: 2.34, changePercent: 0.86, volume: 4500000 },
   { symbol: 'GAZP', name: 'Газпром', price: 158.20, change: -1.50, changePercent: -0.94, volume: 3200000 },
   { symbol: 'LKOH', name: 'Лукойл', price: 6950.80, change: 45.75, changePercent: 0.66, volume: 890000 },
@@ -11,14 +11,14 @@ export const stocks = [
   { symbol: 'MOEX', name: 'Московская Биржа', price: 175.80, change: 0.90, changePercent: 0.51, volume: 950000 }
 ];
 
-export const currencies = [
+const currencies = [
     { symbol: 'USD/RUB', name: 'Доллар США', price: 89.45, change: 0.23, changePercent: 0.26 },
     { symbol: 'EUR/RUB', name: 'Евро', price: 97.82, change: -0.15, changePercent: -0.15 },
     { symbol: 'CNY/RUB', name: 'Китайский юань', price: 12.45, change: 0.31, changePercent: 0.25 },
     { symbol: 'GBP/RUB', name: 'Фунт стерлингов', price: 113.67, change: 0.08, changePercent: 0.07 }
   ];
 
-export const commodities = [
+const commodities = [
     { symbol: 'BRENT', name: 'Нефть Brent', price: 82.45, change: 1.23, changePercent: 1.52, unit: 'баррель' },
     { symbol: 'GOLD', name: 'Золото', price: 1985.60, change: -8.45, changePercent: -0.42, unit: 'тр. унция' },
     { symbol: 'SILVER', name: 'Серебро', price: 23.18, change: 0.34, changePercent: 1.49, unit: 'тр. унция' },
@@ -26,7 +26,7 @@ export const commodities = [
     { symbol: 'COPPER', name: 'Медь', price: 8450.75, change: 125.50, changePercent: 1.51, unit: 'тонна' }
   ];
 
-export const worldIndices = [
+const worldIndices = [
   // Северная Америка
   {
     symbol: '^GSPC',
@@ -180,7 +180,7 @@ export const worldIndices = [
   }
 ];
 
-export const russianIndices = [
+const russianIndices = [
   {
     symbol: 'IMOEX',
     name: 'Индекс МосБиржи',
@@ -207,7 +207,7 @@ export const russianIndices = [
   }
 ];
 
-export const crypto = [
+const crypto = [
   { symbol: 'BTC/RUB', name: 'Bitcoin', price: 4200000, change: 15000, changePercent: 0.36, volume: 450 },
   { symbol: 'ETH/RUB', name: 'Ethereum', price: 220000, change: -800, changePercent: -0.36, volume: 1200 },
   { symbol: 'USDT/RUB', name: 'Tether', price: 91.5, change: 0.1, changePercent: 0.11, volume: 50000 },
@@ -220,7 +220,7 @@ export const crypto = [
   { symbol: 'SHIB/RUB', name: 'Shiba Inu', price: 0.00085, change: 0.00001, changePercent: 1.19, volume: 500000 }
 ];
 
-export const etfs = [
+const etfs = [
   { symbol: 'FXRB', name: 'FinEx Рос. гос. облигации', price: 1450.50, change: 5.20, changePercent: 0.36 },
   { symbol: 'FXRL', name: 'FinEx Ликвидность', price: 980.75, change: -2.30, changePercent: -0.23 },
   { symbol: 'SBGB', name: 'Сбер - Гос. облигации', price: 1020.40, change: 3.10, changePercent: 0.30 },
@@ -231,7 +231,7 @@ export const etfs = [
   { symbol: 'FXUS', name: 'FinEx USA', price: 5250.60, change: 32.15, changePercent: 0.62 }
 ];
 
-export const bonds = [
+const bonds = [
   { symbol: 'SU26238', name: 'ОФЗ 26238', price: 98.50, change: 0.15, yield: 8.20, maturity: '15.09.2038' },
   { symbol: 'SU26237', name: 'ОФЗ 26237', price: 101.20, change: -0.30, yield: 7.80, maturity: '22.05.2035' },
   { symbol: 'SU26230', name: 'ОФЗ 26230', price: 99.80, change: 0.25, yield: 8.05, maturity: '18.11.2032' },
@@ -242,3 +242,14 @@ export const bonds = [
   { symbol: 'RU000A107VJ6', name: 'Роснефть 001Р', price: 99.20, change: -0.15, yield: 8.90, maturity: '05.04.2034' }
 ]
 
+// Данные для отправки
+export const FinancialData = {
+    stocks,
+    currencies,
+    commodities,
+    worldIndices,
+    russianIndices,
+    crypto,
+    bonds,
+    etfs,
+};

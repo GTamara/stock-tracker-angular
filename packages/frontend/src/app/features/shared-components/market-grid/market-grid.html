@@ -1,7 +1,7 @@
 
 <div class="header">
   <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
-    <mat-label>Поиск облигаций</mat-label>
+    <mat-label>Поиск</mat-label>
     <input matInput (keyup)="applyFilter($event)">
     <mat-icon matSuffix>search</mat-icon>
   </mat-form-field>
@@ -31,7 +31,6 @@
     </mat-header-cell>
 
     <mat-cell mat-cell *matCellDef="let row" class="select-cell">
-
       <label for="{{ 'uid-' + row.symbol }}">
         <input
           type="checkbox"
@@ -66,7 +65,7 @@
     <ng-container matColumnDef="name">
       <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
         <div class="column-header">
-          <mat-icon>description</mat-icon>
+          <mat-icon>title</mat-icon>
           Название
         </div>
       </mat-header-cell>
@@ -111,7 +110,7 @@
     <ng-container matColumnDef="change">
       <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
         <div class="column-header">
-          <mat-icon>change_circle</mat-icon>
+          <mat-icon>multiline_chart</mat-icon>
           <span>Изменение</span>
         </div>
       </mat-header-cell>
@@ -146,7 +145,7 @@
     <ng-container matColumnDef="changePercent">
       <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
         <div class="column-header">
-          <mat-icon>change_circle</mat-icon>
+          <mat-icon>percent</mat-icon>
           <span>Change&nbsp;%</span>
         </div>
       </mat-header-cell>
@@ -178,7 +177,7 @@
     <ng-container matColumnDef="region">
       <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
         <div class="column-header">
-          <mat-icon>region</mat-icon>
+          <mat-icon>place</mat-icon>
           Регион
         </div>
       </mat-header-cell>
@@ -207,6 +206,16 @@
           <button mat-icon-button [matTooltip]="'Подробнее о ' + it.symbol">
             <mat-icon neutral-color class="action-icon">info_outlined</mat-icon>
           </button>
+          @if (hasDeleteAction()) {
+          <button
+            mat-icon-button
+            [matTooltip]="'Удалить ' + it.symbol"
+            (click)="onDeleteClick(it, $event)"
+          >
+            <mat-icon error-color class="action-icon">delete_outline</mat-icon>
+          </button>
+          }
+
         </div>
       </mat-cell>
     </ng-container>

@@ -33,17 +33,24 @@
               [class.negative]="item.change < 0"
               [appPriceAnimate]="item.change"
             >
-              {{ item.change > 0 ? '+' : '' }}{{ formatPrice(item.change, item.symbol) }} {{ getUnit(item) }}
+              <mat-icon class="change-price-sign-icon">
+                {{ item.change > 0 ? 'arrow_upward' : 'arrow_downward' }}
+              </mat-icon>
+              {{ formatPrice(item.change, item.symbol) }} {{ getUnit(item) }}
             </span>
             }
             @if (item.changePercent !== undefined) {
-            <span class="change-percent"
-              [class.positive]="item.changePercent > 0"
-              [class.negative]="item.changePercent < 0"
-              [appPriceAnimate]="item.changePercent"
-            >
-              ({{ item.changePercent > 0 ? '+' : '' }}{{ item.changePercent.toFixed(2) }}%)
-            </span>
+              <span class="change-percent"
+                [class.positive]="item.changePercent > 0"
+                [class.negative]="item.changePercent < 0"
+                [appPriceAnimate]="item.changePercent"
+              >
+
+                (<mat-icon class="change-price-sign-icon">
+                  {{ item.changePercent > 0 ? 'arrow_upward' : 'arrow_downward' }}
+                </mat-icon>
+                {{ item.changePercent.toFixed(2) }}%)
+              </span>
             }
 
           </div>

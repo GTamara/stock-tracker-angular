@@ -34,11 +34,18 @@ export class SidenavMenuComponent {
       route: ERoute.MARKETS,
       title: 'Markets',
       icon: 'grid_view',
+      exact: false,
     },
     {
       route: ERoute.FAVORITES,
       title: 'Favorites',
       icon: 'star',
+      exact: true
+    },
+    {
+      route: ERoute.INVESTMENT_BUILDER,
+      title: 'Investment Builder',
+      icon: 'pie_chart',
       exact: true
     },
     {

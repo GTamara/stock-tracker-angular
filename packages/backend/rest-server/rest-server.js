@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { promises as fs } from 'fs';
+import { FinancialData } from '../stored-data/data.js';
 
 const DB_FILE = './db.json';
 
@@ -16,7 +17,6 @@ export function createRestServer() {
     app.use(express.json());
     app.use(cookieParser());
 
-    // Middleware для инициализации пользователя
     app.use(async (req, res, next) => {
         let userId = req.cookies?.user_id;
 
@@ -56,23 +56,34 @@ export function createRestServer() {
 
     // Роуты
     app.get('/api/favorites', (req, res) => {
-        res.json(req.db.users[req.userId].favorites);
+        const user = req.db.users[req.userId];
+        const categories = Object.keys(user.favorites);
+        const favorites = user.favorites;
+        const payload = {};
+        for (const category of categories) {
+            if (favorites[category] === 'all') {
+                payload[category] = FinancialData[category].map(i => i.symbol);
+            } else {
+                payload[category] = favorites[category];
+            }
+        }
+        res.json(payload);
     });
 
     app.post('/api/favorites', async (req, res) => {
         const { category, symbol } = req.body;
         const user = req.db.users[req.userId];
-        console.log('post', category, symbol, req.userId);
-        console.log('post user', user);
-        if (user.favorites[category] && !user.favorites[category].includes(symbol)) {
-            if (symbol === 'all') {
-                user.favorites[category] = 'all';
-            } else if (user.favorites[category].indexOf(symbol) === -1) {
-                user.favorites[category].push(symbol);
-            }
-            await writeDatabase(req.db);
+        if (
+            user.favorites[category] === 'all' || user.favorites[category].indexOf(symbol) > -1
+        ) {
+            res.json({ 
+                success: true,
+                message: `Symbol ${category} -> ${symbol} is already marked as favorite. Subscribed symbols: ${user.favorites[category]}`,
+            });
+            return;
         }
-
+        user.favorites[category].push(symbol);
+        await writeDatabase(req.db);
         res.json({ success: true });
     });
 
@@ -80,7 +91,12 @@ export function createRestServer() {
         const { category, symbol } = req.body;
         const user = req.db.users[req.userId];
 
-        res.setHeader('Content-Type', 'application/json');
+        if (user.favorites[category] === 'all') {
+            const categoryAllSymbols = FinancialData[category].map(i => i.symbol);
+            const resultSymbols = categoryAllSymbols.filter(s => s !== symbol);
+            user.favorites[category] = resultSymbols;
+            await writeDatabase(req.db);
+        }
 
         if (user.favorites[category]) {
             const index = user.favorites[category].indexOf(symbol);
@@ -90,7 +106,40 @@ export function createRestServer() {
             }
         }
 
+        res.setHeader('Content-Type', 'application/json');
+        res.json({ 
+            success: true,
+            deletedSymbolDescriptor: {
+                category,
+                symbol
+            }
+        });
+    });
+
+    app.post('/api/favorites/all', async (req, res) => {
+        const { category } = req.body;
+        const user = req.db.users[req.userId];
+        user.favorites[category] = 'all'
+        await writeDatabase(req.db);
         res.json({ success: true });
+    });
+
+    app.delete('/api/favorites/all', async (req, res) => {
+        const { category } = req.body;
+        const user = req.db.users[req.userId];
+        user.favorites[category] = [];
+
+        await writeDatabase(req.db);
+        
+        res.setHeader('Content-Type', 'application/json');
+
+        return res.json({ 
+            success: true,
+            deletedCategory: {
+                category,
+                symbols: FinancialData[category],
+            }
+        });
     });
 
     app.get('/api/health', (req, res) => {

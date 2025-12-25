@@ -1,22 +1,10 @@
-import * as data from './data.js';
-
-// Данные для отправки
-export const financialData = {
-    stocks: data.stocks,
-    currencies: data.currencies,
-    commodities: data.commodities,
-    worldIndices: data.worldIndices,
-    russianIndices: data.russianIndices,
-    crypto: data.crypto,
-    bonds: data.bonds,
-    etfs: data.etfs,
-};
+import { FinancialData } from '../stored-data/data.js';
 
 export function generateUpdatedData(subscriptions) {
     const result = new Map();
 
     for (const [category, symbols] of subscriptions) {
-        const categoryData = financialData[category];
+        const categoryData = FinancialData[category];
         const instrumentsToUpdate = symbols === 'all' 
             ? categoryData
             : categoryData.filter(i => symbols.has(i.symbol));
@@ -33,7 +21,7 @@ export function generateUpdatedData(subscriptions) {
 }
 
 function updateGlobalFinantialData (category, instruments) {
-    const currentInstruments = financialData[category];
+    const currentInstruments = FinancialData[category];
     instruments.forEach(instrument => {
         let curInstrument = currentInstruments.find(i => i.symbol === instrument.symbol);
         if (curInstrument) {

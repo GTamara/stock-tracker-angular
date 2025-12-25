@@ -1,5 +1,5 @@
-import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
-import { Router, RouterModule, RouterOutlet } from '@angular/router';
+import { Component, effect, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { ActivatedRoute, Router, RouterModule, RouterOutlet } from '@angular/router';
 import { ETabTypes } from '../../types';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 import { ERoute } from '../../../../routing/types';
@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
 import { WebSocketConnectionFactory } from '../../../../core/services/websocket/websocket-connection-factory';
 import { MarketsFacadeService } from '../../services/markets-facade/markets-facade';
+import { CATEGORY_URL_PARAMETER } from '../../../../routing/constants';
 
 type Tab = {
   type: ETabTypes;
@@ -23,10 +24,10 @@ type Tab = {
     MatTabsModule,
     MatIconModule,
   ],
-  providers: [
-    WebSocketConnectionFactory,
-    PriceWebSocketService,
-    MarketsFacadeService,
+  viewProviders: [
+    WebSocketConnectionFactory, // 1. Фабрика
+    PriceWebSocketService,       // 2. Сервис который использует фабрику
+    MarketsFacadeService,      // 3. Фасад который использует сервис
   ],
   templateUrl: './markets-layout.html',
   styleUrl: './markets-layout.scss',
@@ -37,6 +38,19 @@ export class MarketsLayoutComponent implements OnInit {
 
   activeTabIndex: WritableSignal<number> = signal(0);
   router = inject(Router);
+  route = inject(ActivatedRoute);
+
+  private readonly tabType = signal
+
+  constructor () {
+    effect(() => {
+      const paramMap = this.route.firstChild?.snapshot.paramMap || this.route.snapshot.paramMap;
+      const currentRouteParameter = paramMap.get(CATEGORY_URL_PARAMETER);
+
+      this.activeTabIndex.set(this.tabs.findIndex(tab => tab.type === currentRouteParameter));
+    })
+  }
+
 
   ngOnInit(): void {
     this.marketsFacade.startMarketFeed();

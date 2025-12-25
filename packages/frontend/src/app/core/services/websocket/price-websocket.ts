@@ -13,6 +13,7 @@ import { WebSocketStateService } from './websocket-state.service';
 import { convertMapToObject } from '../../../lib/utils/helper-functions/convert-map-to-object';
 import { All } from '../../models/types';
 import { convertMapToArray } from '../../../lib/utils/helper-functions/convert-map-to-array';
+import { convertObjectToMap } from '../../../lib/utils/helper-functions/convert-object-to-map';
 export interface PriceMessage {
   type: EMessageType;
   payload?: {
@@ -204,6 +205,27 @@ export class PriceWebSocketService extends ComponentStore<State> {
     );
   })
 
+  readonly unsubscribeSymbols = this.effect((
+    symbols$: Observable<Map<EFinancialInstrumentCategories, Set<string> | All>>
+  ) => {
+    return symbols$.pipe(
+      filter(() => isConnected(this.priceSocketSubject)),
+      tap(symbols => {console.log('symbols', symbols);
+        console.log('🚀 Sending subscription:', symbols);
+        this.priceSocketSubject?.next({
+          type: EMessageType.UNSUBSCRIBE_SYMBOLS,
+          payload: {
+            symbols: convertMapToObject(symbols)
+          }
+        });
+      }),
+      catchError(error => {
+        console.error('Subscription error:', error);
+        return EMPTY;
+      })
+    );
+  })
+
   readonly subscribeCategories = this.effect((
     categiries$: Observable<EFinancialInstrumentCategories[]>
   ) => {
@@ -248,7 +270,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
         console.error('Subscription error:', error);
         return EMPTY;
       }),
-    )
+    );
   })
 
   disconnect(): void {
@@ -306,7 +328,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
         this.patchState(state => {
           return {
             ...state,
-            data: this.mergePriceData(state.data, data),
+            data: this.convertResponseToPriceData(data),
             lastUpdatedTimestamp: message.timestamp,
           }
         });
@@ -351,6 +373,19 @@ export class PriceWebSocketService extends ComponentStore<State> {
   //     etfs: mergeCollectionsToSet(symbols1.etfs, symbols2?.etfs ?? []),
   //   };
   // }
+
+  convertResponseToPriceData(data: Record<EFinancialInstrumentCategories, FinancialInstrument[]>): Record<EFinancialInstrumentCategories, Map<string, FinancialInstrument>> {
+    const categoriesToUpdate = Object.keys(data) as EFinancialInstrumentCategories[];
+
+    return categoriesToUpdate.reduce((acc, category) => {
+      if (!isFinancialInstrumentCategoryGuard(category)) {
+        console.error(`Unknown category`, category);
+        return acc;
+      }
+      acc[category] = new Map(data[category].map(instrument => [instrument.symbol, instrument]));
+      return acc;
+    }, {} as Record<EFinancialInstrumentCategories, Map<string, FinancialInstrument>>);
+  }
 
   mergePriceData(
     storedData: State['data'],
