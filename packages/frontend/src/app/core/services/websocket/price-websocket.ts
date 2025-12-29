@@ -2,23 +2,21 @@ import { inject, Injectable } from '@angular/core';
 import { WebSocketConnectionFactory } from './websocket-connection-factory';
 import { ComponentStore } from '@ngrx/component-store';
 import { WSConnectionState, EProtocols, EMessageType, WebSocketConfig, WSConnectionStatuses } from './types';
-import { EFinancialInstrumentCategories, FinancialInstrument, isFinancialInstrumentCategoryGuard, isFinancialInstrumentKeyGuard } from '../../models/financial-instrument';
-import { catchError, defer, delay, EMPTY, exhaustMap, filter, finalize, Observable, of, retry, retryWhen, shareReplay, Subject, switchMap, tap } from 'rxjs';
+import { EFinancialInstrumentCategories, Instrument, isFinancialInstrumentCategoryGuard } from '../../models/financial-instrument';
+import { catchError, defer, EMPTY, exhaustMap, filter, finalize, Observable, retry, Subject, tap } from 'rxjs';
 import { ToastService } from '../../toast/toast.service';
-import { mergeCollectionsToSet } from '../../utils/helper-functions/merge-collections';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { createTransportConnectionStatus, isConnected } from './websocket-helpers';
+import { isConnected } from './websocket-helpers';
 import { WebSocketSubject } from 'rxjs/webSocket';
 import { WebSocketStateService } from './websocket-state.service';
 import { convertMapToObject } from '../../../lib/utils/helper-functions/convert-map-to-object';
 import { All } from '../../models/types';
 import { convertMapToArray } from '../../../lib/utils/helper-functions/convert-map-to-array';
-import { convertObjectToMap } from '../../../lib/utils/helper-functions/convert-object-to-map';
 export interface PriceMessage {
   type: EMessageType;
   payload?: {
     // Для PRICE_UPDATE
-    data?: Record<EFinancialInstrumentCategories, FinancialInstrument[]>;
+    data?: Record<EFinancialInstrumentCategories, Instrument[]>;
     // Для SUBSCRIBE_CATEGORIES
     subscribedCategories?: EFinancialInstrumentCategories[];
     // Для SUBSCRIBE_SYMBOLS
@@ -30,13 +28,11 @@ export interface PriceMessage {
   timestamp?: number;
 }
 
-// type Test = NonNullable<PriceMessage['payload']> extends { data: infer T } ? T : never;
-
 interface State {
   isLoading: boolean;
   error: string | null;
   // данные, которые прислал бэк
-  data: Record<EFinancialInstrumentCategories, Map<string, FinancialInstrument> | undefined>;
+  data: Record<EFinancialInstrumentCategories, Map<string, Instrument> | undefined>;
   // подписки фронта
   subscriptions?: Map<EFinancialInstrumentCategories, Set<string> | All> | undefined;
   lastUpdatedTimestamp?: number | undefined;
@@ -374,7 +370,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
   //   };
   // }
 
-  convertResponseToPriceData(data: Record<EFinancialInstrumentCategories, FinancialInstrument[]>): Record<EFinancialInstrumentCategories, Map<string, FinancialInstrument>> {
+  convertResponseToPriceData(data: Record<EFinancialInstrumentCategories, Instrument[]>): Record<EFinancialInstrumentCategories, Map<string, Instrument>> {
     const categoriesToUpdate = Object.keys(data) as EFinancialInstrumentCategories[];
 
     return categoriesToUpdate.reduce((acc, category) => {
@@ -384,12 +380,12 @@ export class PriceWebSocketService extends ComponentStore<State> {
       }
       acc[category] = new Map(data[category].map(instrument => [instrument.symbol, instrument]));
       return acc;
-    }, {} as Record<EFinancialInstrumentCategories, Map<string, FinancialInstrument>>);
+    }, {} as Record<EFinancialInstrumentCategories, Map<string, Instrument>>);
   }
 
   mergePriceData(
     storedData: State['data'],
-    newData: Record<EFinancialInstrumentCategories, FinancialInstrument[]>
+    newData: Record<EFinancialInstrumentCategories, Instrument[]>
   ): State['data'] {
 
     if (!newData) {

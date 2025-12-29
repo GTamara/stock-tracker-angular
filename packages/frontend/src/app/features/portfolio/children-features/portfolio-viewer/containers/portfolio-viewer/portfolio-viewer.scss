@@ -1,0 +1,659 @@
+@use '@angular/material' as mat;
+@use "sass:list";
+
+// Цвета для сегментов графика
+$segmentColors: var(--mat-sys-primary), var(--mat-sys-secondary),
+  var(--mat-sys-tertiary), var(--mat-sys-warning), var(--mat-sys-error);
+
+.portfolio-viewer {
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 24px;
+
+  .portfolio-header {
+    padding: 24px 24px 16px;
+
+    background: radial-gradient(
+      circle at -15% -10%,
+      var(--mat-sys-secondary-container) 8%,
+      transparent 30%,
+      var(--mat-sys-surface-variant) 50%,
+      transparent 90%,
+      var(--mat-sys-secondary-container) 100%
+    );
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .portfolio-title-group {
+      flex: 1;
+
+      .portfolio-name {
+        font-size: 28px;
+        font-weight: 500;
+        color: var(--mat-sys-on-primary-container);
+      }
+
+      .portfolio-subtitle {
+        font-size: 16px;
+        color: var(--mat-sys-on-surface-variant);
+        margin-top: 4px;
+        max-width: 600px;
+      }
+
+      .portfolio-meta {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+
+        .meta-chip {
+
+          mat-icon {
+            font-size: 18px;
+            height: 18px;
+            width: 18px;
+            margin-right: 4px;
+          }
+        }
+      }
+    }
+
+    .portfolio-icon {
+      font-size: 32px;
+      height: 32px;
+      width: 32px;
+      margin-right: 12px;
+      vertical-align: middle;
+    }
+
+    .header-actions {
+      margin-top: -8px;
+      margin-right: -8px;
+    }
+  }
+
+  .divider {
+    margin: 0;
+  }
+
+  .portfolio-content {
+    padding: 24px;
+  }
+
+  // Metrics Grid
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+
+    .metric-card {
+      border-radius: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        @include mat.elevation(4);
+      }
+
+      mat-card-content {
+        display: flex;
+        align-items: center;
+        padding: 16px;
+        gap: 16px;
+      }
+
+      .metric-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &.primary-color {
+          background: var(--mat-sys-primary-container);
+          color: var(--mat-sys-on-primary-container);
+        }
+
+        &.secondary-color {
+          background: var(--mat-sys-secondary-container);
+          color: var(--mat-sys-on-secondary-container);
+        }
+
+        &.tertiary-color {
+          background: var(--mat-sys-tertiary-container);
+          color: var(--mat-sys-on-tertiary-container);
+        }
+
+        &.positive {
+          background: var(--mat-sys-tertiary-container);
+          color: var(--mat-sys-on-tertiary-container);
+        }
+
+        &.negative {
+          background: var(--mat-sys-error-container);
+          color: var(--mat-sys-on-error-container);
+        }
+
+        mat-icon {
+          font-size: 24px;
+        }
+      }
+
+      .metric-data {
+        flex: 1;
+
+        .metric-value {
+          font-size: 24px;
+          font-weight: 500;
+          color: var(--mat-sys-on-surface);
+          line-height: 1.2;
+        }
+
+        .metric-label {
+          font-size: 14px;
+          color: var(--mat-sys-on-surface-variant);
+          margin-top: 2px;
+        }
+
+        .metric-change {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          font-size: 12px;
+          margin-top: 4px;
+
+          &.positive {
+            color: var(--mat-sys-tertiary);
+          }
+
+          &.negative {
+            color: var(--mat-sys-error);
+          }
+
+          mat-icon {
+            font-size: 16px;
+            height: 16px;
+            width: 16px;
+          }
+        }
+      }
+    }
+  }
+
+  // Allocation Section
+  .allocation-section {
+    margin-bottom: 40px;
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      color: var(--mat-sys-on-surface);
+      font-size: 20px;
+      font-weight: 500;
+
+      mat-icon {
+        font-size: 24px;
+      }
+    }
+
+    .chart-container {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+
+      @media (max-width: 768px) {
+        flex-direction: column;
+      }
+    }
+
+    .donut-chart {
+      width: 200px;
+      height: 200px;
+      position: relative;
+      border-radius: 50%;
+      background: conic-gradient(var(--segment-color) calc(var(--segment-percent) * 1% * 3.6),
+          transparent 0);
+
+      .donut-segment {
+        &:nth-child(1) { --segment-color: var(--mat-sys-primary); }
+        &:nth-child(2) { --segment-color: var(--mat-sys-secondary); }
+        &:nth-child(3) { --segment-color: var(--mat-sys-tertiary); }
+        &:nth-child(4) { --segment-color: var(--mat-sys-warning); }
+        &:nth-child(5) { --segment-color: var(--mat-sys-error); }
+
+        // Вычисления start и end можно сделать в CSS
+        &:nth-child(1) { --segment-start: 0; --segment-end: 72; }
+        &:nth-child(2) { --segment-start: 72; --segment-end: 144; }
+        &:nth-child(3) { --segment-start: 144; --segment-end: 216; }
+        &:nth-child(4) { --segment-start: 216; --segment-end: 288; }
+        &:nth-child(5) { --segment-start: 288; --segment-end: 360; }
+      }
+
+      .donut-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: var(--mat-sys-surface);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        .center-value {
+          font-size: 24px;
+          font-weight: 600;
+          color: var(--mat-sys-primary);
+        }
+
+        .center-label {
+          font-size: 12px;
+          color: var(--mat-sys-on-surface-variant);
+        }
+      }
+    }
+
+    // .donut-chart {
+
+    //   // Используем встроенные цвета Material напрямую
+    //   .donut-segment:nth-child(1) {
+    //     --segment-color: var(--mat-sys-primary);
+    //   }
+
+    //   .donut-segment:nth-child(2) {
+    //     --segment-color: var(--mat-sys-secondary);
+    //   }
+
+    //   .donut-segment:nth-child(3) {
+    //     --segment-color: var(--mat-sys-tertiary);
+    //   }
+
+    //   .donut-segment:nth-child(4) {
+    //     --segment-color: var(--mat-sys-warning);
+    //   }
+
+    //   .donut-segment:nth-child(5) {
+    //     --segment-color: var(--mat-sys-error);
+    //   }
+    // }
+
+    .chart-legend {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        transition: background 0.2s ease;
+
+        &:hover {
+          background: var(--mat-sys-surface-variant);
+        }
+
+        .legend-color {
+          width: 16px;
+          height: 16px;
+          border-radius: 4px;
+        }
+
+        .legend-symbol {
+          font-weight: 500;
+          color: var(--mat-sys-on-surface);
+          flex: 1;
+        }
+
+        .legend-percent {
+          color: var(--mat-sys-on-surface-variant);
+          font-feature-settings: 'tnum';
+        }
+      }
+    }
+  }
+
+  // Assets Section
+  .assets-section {
+    margin-bottom: 40px;
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .assets-count {
+      font-size: 14px;
+      color: var(--mat-sys-on-surface-variant);
+      padding: 4px 12px;
+      background: var(--mat-sys-surface-variant);
+      border-radius: 16px;
+    }
+
+    .assets-table-container {
+      border-radius: 12px;
+      overflow: hidden;
+      @include mat.elevation(1);
+    }
+
+    .assets-table {
+      width: 100%;
+      background: var(--mat-sys-surface);
+
+      th {
+        font-weight: 500;
+        color: var(--mat-sys-on-surface-variant);
+        font-size: 14px;
+        padding: 16px;
+
+        &.text-right {
+          text-align: right;
+        }
+      }
+
+      td {
+        padding: 16px;
+        border-bottom: 1px solid var(--mat-sys-outline-variant);
+
+        .symbol-content {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+
+          .symbol-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &.stock {
+              background: var(--mat-sys-primary-container);
+              color: var(--mat-sys-on-primary-container);
+            }
+
+            &.crypto {
+              background: var(--mat-sys-secondary-container);
+              color: var(--mat-sys-on-secondary-container);
+            }
+
+            &.commodity {
+              background: var(--mat-sys-tertiary-container);
+              color: var(--mat-sys-on-tertiary-container);
+            }
+
+            &.bond {
+              background: var(--mat-sys-surface-variant);
+              color: var(--mat-sys-on-surface-variant);
+            }
+
+            mat-icon {
+              font-size: 20px;
+            }
+          }
+
+          .symbol-info {
+            .symbol-name {
+              font-weight: 500;
+              color: var(--mat-sys-on-surface);
+            }
+
+            .asset-name {
+              font-size: 12px;
+              color: var(--mat-sys-on-surface-variant);
+              margin-top: 2px;
+            }
+          }
+        }
+
+        .allocation-content {
+          .allocation-value {
+            font-weight: 500;
+            color: var(--mat-sys-on-surface);
+            margin-bottom: 6px;
+          }
+
+          .allocation-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: var(--mat-sys-surface-variant);
+            overflow: hidden;
+
+            .bar-fill {
+              height: 100%;
+              border-radius: 4px;
+              transition: width 0.3s ease;
+            }
+          }
+        }
+
+        .quantity-cell,
+        .value-cell {
+          font-feature-settings: 'tnum';
+          color: var(--mat-sys-on-surface);
+        }
+
+        .performance-chip {
+          padding: 4px 8px;
+          height: 28px;
+
+          mat-icon {
+            font-size: 16px;
+            height: 16px;
+            width: 16px;
+            margin-right: 4px;
+          }
+        }
+      }
+
+      .row-selected {
+        background: var(--mat-sys-surface-variant);
+      }
+    }
+
+    .empty-assets {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--mat-sys-on-surface-variant);
+
+      .empty-icon {
+        font-size: 64px;
+        height: 64px;
+        width: 64px;
+        margin-bottom: 16px;
+        opacity: 0.5;
+      }
+
+      h4 {
+        margin: 0 0 8px;
+        color: var(--mat-sys-on-surface);
+        font-size: 20px;
+        font-weight: 500;
+      }
+
+      p {
+        margin: 0 0 24px;
+        font-size: 16px;
+      }
+    }
+  }
+
+  // Insights Section
+  .insights-section {
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .insight-card {
+      border-radius: 12px;
+
+      mat-card-header {
+        padding-bottom: 8px;
+
+        mat-card-title {
+          font-size: 18px;
+          font-weight: 500;
+        }
+
+        mat-card-subtitle {
+          font-size: 14px;
+        }
+      }
+
+      .score-container {
+        .score-value {
+          font-size: 32px;
+          font-weight: 600;
+          color: var(--mat-sys-primary);
+          margin-bottom: 12px;
+        }
+
+        .score-feedback {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-top: 12px;
+          font-size: 14px;
+
+          .positive {
+            color: var(--mat-sys-tertiary);
+          }
+
+          .warning {
+            color: var(--mat-sys-warning);
+          }
+
+          .negative {
+            color: var(--mat-sys-error);
+          }
+        }
+      }
+
+      .holdings-list {
+        .holding-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 12px 0;
+          border-bottom: 1px solid var(--mat-sys-outline-variant);
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          .holding-rank {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--mat-sys-primary-container);
+            color: var(--mat-sys-on-primary-container);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 500;
+          }
+
+          .holding-info {
+            flex: 1;
+
+            .holding-symbol {
+              font-weight: 500;
+              color: var(--mat-sys-on-surface);
+            }
+
+            .holding-name {
+              font-size: 12px;
+              color: var(--mat-sys-on-surface-variant);
+              margin-top: 2px;
+            }
+          }
+
+          .holding-percent {
+            font-weight: 500;
+            color: var(--mat-sys-primary);
+            font-feature-settings: 'tnum';
+          }
+        }
+      }
+
+      .risk-indicator {
+        padding: 16px 0;
+
+        .risk-level {
+          height: 8px;
+          background: linear-gradient(to right,
+              var(--mat-sys-tertiary) 0%,
+              var(--mat-sys-warning) 50%,
+              var(--mat-sys-error) 100%);
+          border-radius: 4px;
+          position: relative;
+
+          &::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: calc(var(--risk-value) * 1%);
+            width: 16px;
+            height: 16px;
+            background: var(--mat-sys-surface);
+            border: 2px solid var(--mat-sys-primary);
+            border-radius: 50%;
+            transform: translateX(-50%);
+          }
+        }
+
+        .risk-labels {
+          display: flex;
+          justify-content: space-between;
+          margin-top: 8px;
+          font-size: 12px;
+          color: var(--mat-sys-on-surface-variant);
+        }
+      }
+    }
+  }
+
+  // Actions
+  .portfolio-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-top: 1px solid var(--mat-sys-outline-variant);
+    background: var(--mat-sys-surface-variant);
+
+    .actions-left,
+    .actions-right {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .edit-button {
+      mat-icon {
+        margin-right: 4px;
+      }
+    }
+  }
+}
+

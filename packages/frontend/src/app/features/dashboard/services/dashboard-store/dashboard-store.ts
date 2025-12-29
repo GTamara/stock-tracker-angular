@@ -1,26 +1,26 @@
 import { Injectable } from '@angular/core';
 import { ComponentStore } from '@ngrx/component-store';
-import { FinancialInstrument } from '../../../../core/models/financial-instrument';
+import { Instrument } from '../../../../core/models/financial-instrument';
 
 interface State {
   stocks: {
-    data: FinancialInstrument[];
+    data: Instrument[];
     isLoading: boolean;
   };
   commodities: {
-    data: FinancialInstrument[];
+    data: Instrument[];
     isLoading: boolean;
   };
   currencies: {
-    data: FinancialInstrument[];
+    data: Instrument[];
     isLoading: boolean;
   };
   worldIndices: {
-    data: FinancialInstrument[];
+    data: Instrument[];
     isLoading: boolean;
   };
   russianIndices: {
-    data: FinancialInstrument[];
+    data: Instrument[];
     isLoading: boolean;
   };
 }

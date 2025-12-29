@@ -43,9 +43,21 @@ export class SidenavMenuComponent {
       exact: true
     },
     {
+      route: ERoute.PORTFOLIO,
+      title: 'Portfolio',
+      icon: 'donut_large',
+      exact: false,
+    },
+    {
       route: ERoute.INVESTMENT_BUILDER,
       title: 'Investment Builder',
       icon: 'pie_chart',
+      exact: true
+    },
+    {
+      route: ERoute.PORTFOLIO_VIEWER,
+      title: 'Portfolio Viewer',
+      icon: 'donut_large',
       exact: true
     },
     {

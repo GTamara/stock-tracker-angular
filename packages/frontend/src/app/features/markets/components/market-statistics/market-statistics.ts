@@ -2,7 +2,7 @@ import { DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
-import { FinancialInstrument } from '../../../../core/models/financial-instrument';
+import { Instrument } from '../../../../core/models/financial-instrument';
 
 @Component({
   selector: 'app-market-statistics',
@@ -17,8 +17,8 @@ import { FinancialInstrument } from '../../../../core/models/financial-instrumen
 })
 export class MarketStatisticsComponent {
 
-  items = input.required<FinancialInstrument[]>();
-  columns = input.required<Set<keyof FinancialInstrument>>();
+  items = input.required<Instrument[]>();
+  columns = input.required<Set<keyof Instrument>>();
   // itemsQuantity = input<number>(0)
   // positiveChanges = input<number>(0)
   // avgYield = input<number>(0)
@@ -36,7 +36,7 @@ export class MarketStatisticsComponent {
       return null;
     }
     const items = this.items();
-    const itemsWithYield = items as Array<FinancialInstrument & { yield: number }>;
+    const itemsWithYield = items as Array<Instrument & { yield: number }>;
     return itemsWithYield.reduce((sum, it) => sum + it.yield, 0) / items.length;
   });
 
@@ -45,7 +45,7 @@ export class MarketStatisticsComponent {
       return null;
     }
     const items = this.items();
-    const itemsChangePercent = items as Array<FinancialInstrument & { changePercent: number }>;
+    const itemsChangePercent = items as Array<Instrument & { changePercent: number }>;
     return itemsChangePercent.reduce((sum, it) => sum + it.changePercent, 0) / items.length;
   });
 }

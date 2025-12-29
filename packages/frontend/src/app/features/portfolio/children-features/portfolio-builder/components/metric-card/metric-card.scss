@@ -1,0 +1,135 @@
+.metric-card {
+  border-radius: 12px;
+  border-left: 2px solid var(--mat-sys-primary);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), var(--shadowed-hover-effect);
+  }
+
+  &.error {
+    border-left-color: var(--mat-sys-error);
+    background: var(--mat-sys-error-container);
+
+    .metric-value {
+      color: var(--mat-sys-error);
+    }
+  }
+}
+
+.metric-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  min-height: 120px;
+}
+
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &.primary {
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+
+  &.secondary {
+    background: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
+  }
+
+  &.tertiary {
+    background: var(--mat-sys-tertiary-container);
+    color: var(--mat-sys-on-tertiary-container);
+  }
+
+  &.warning {
+    background: var(--mat-sys-warning-container);
+    color: var(--mat-sys-on-warning-container);
+  }
+
+  &.error {
+    background: var(--mat-sys-error-container);
+    color: var(--mat-sys-on-error-container);
+  }
+
+  &.success {
+    background: var(--mat-sys-tertiary-container);
+    color: var(--mat-sys-on-tertiary-container);
+  }
+
+  &.info {
+    background: var(--mat-sys-surface-variant);
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  mat-icon {
+    font-size: 24px;
+  }
+}
+
+.metric-data {
+  flex: 1;
+  min-width: 0;
+  /* Для правильного переноса текста */
+}
+
+.metric-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--mat-sys-on-surface);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.metric-label {
+  font-size: 14px;
+  color: var(--mat-sys-on-surface-variant);
+  margin-bottom: 2px;
+}
+
+.metric-hint {
+  font-size: 12px;
+  color: var(--mat-sys-outline);
+}
+
+.metric-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  margin-top: 6px;
+
+  &.up {
+    color: var(--mat-sys-tertiary);
+  }
+
+  &.down {
+    color: var(--mat-sys-error);
+  }
+
+  &.neutral {
+    color: var(--mat-sys-outline);
+  }
+
+  mat-icon {
+    font-size: 16px;
+    height: 16px;
+    width: 16px;
+  }
+}
+
+.metric-change {
+  color: var(--mat-sys-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  margin-top: 4px;
+}

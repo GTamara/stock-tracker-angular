@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InvestmentBuilderComponent } from './investment-builder';
+import { PortfolioLayoutComponent } from './portfolio-layout';
 
-describe('InvestmentBuilderComponent', () => {
-  let component: InvestmentBuilderComponent;
-  let fixture: ComponentFixture<InvestmentBuilderComponent>;
+describe('PortfolioLayoutComponent', () => {
+  let component: PortfolioLayoutComponent;
+  let fixture: ComponentFixture<PortfolioLayoutComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InvestmentBuilderComponent]
+      imports: [PortfolioLayoutComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(InvestmentBuilderComponent);
+    fixture = TestBed.createComponent(PortfolioLayoutComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

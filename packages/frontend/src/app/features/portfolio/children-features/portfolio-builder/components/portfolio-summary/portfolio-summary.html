@@ -1,0 +1,12 @@
+<!-- @if (assets.length > 0) { -->
+<section class="form-section summary-section card-bg">
+  <h3 class="section-title">
+    <mat-icon>assessment</mat-icon>
+    Portfolio Summary / Сводная информация
+  </h3>
+  <app-metrics-grid />
+
+  <!-- Простой график распределения -->
+  <app-allocation-chart [assets]="[]" />
+</section>
+<!-- } -->

@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { SortField, SortState } from '../../types/fin-instrument-types';
 import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
-import { FinancialInstrument } from '../../../../core/models/financial-instrument';
+import { Instrument } from '../../../../core/models/financial-instrument';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { PriceAnimateDirective } from '../../../../lib/directives/price-animate/price-animate';
 import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
@@ -35,7 +35,7 @@ import { RouterLink, RouterModule } from "@angular/router";
 })
 export class FinInstrumentCard {
 
-  data: InputSignal<FinancialInstrument[]> = input<FinancialInstrument[]>([] as FinancialInstrument[]);
+  data: InputSignal<Instrument[]> = input<Instrument[]>([] as Instrument[]);
   title: InputSignal<string> = input<string>('');
   titleIcon: InputSignal<string> = input<string>('');
   filterItems: InputSignal<SortField[]> = input<SortField[]>([]);
@@ -51,7 +51,7 @@ export class FinInstrumentCard {
     direction: 'asc',
   });
 
-  sortedData$: Observable<FinancialInstrument[]> = combineLatest([
+  sortedData$: Observable<Instrument[]> = combineLatest([
     toObservable(this.data),
     this.sortStateSubj,
   ]).pipe(
@@ -63,7 +63,7 @@ export class FinInstrumentCard {
   }
 
   // Сортировка данных
-  sortData(sort: SortState): FinancialInstrument[] {
+  sortData(sort: SortState): Instrument[] {
     const data = [...this.data()];
     const code = sort.field.code;
     data.sort((a, b) => {
@@ -95,7 +95,7 @@ export class FinInstrumentCard {
   }
 
   // Получение единицы измерения
-  getUnit(instrument: FinancialInstrument): string {
+  getUnit(instrument: Instrument): string {
     if (instrument.unit) {
       return instrument.unit;
     }

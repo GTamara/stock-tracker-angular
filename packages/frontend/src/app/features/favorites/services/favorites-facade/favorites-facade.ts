@@ -1,12 +1,11 @@
 import { inject, Injectable } from '@angular/core';
 import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
 import { ComponentStore } from '@ngrx/component-store';
-import { catchError, EMPTY, Observable, switchMap, tap } from 'rxjs';
+import { Observable, switchMap, tap } from 'rxjs';
 import { EFinancialInstrumentCategories } from '../../../../core/models/financial-instrument';
 import { FavoritesApiService } from '../../../shared/shared-services/favorites-api/favorites-api';
 import { convertObjectToMap } from '../../../../lib/utils/helper-functions/convert-object-to-map';
 import { All } from '../../../../core/models/types';
-import { DeleteSymbolResponse, InstrumentDescriptor } from '../../types/types';
 import { ToastService } from '../../../../core/toast/toast.service';
 
 @Injectable()
@@ -26,7 +25,7 @@ export class FavoritesFacadeService extends ComponentStore<{}> {
       tap(() => console.log('Connection is ready, resubscribing...')),
       switchMap(() => this.favoritesApiService.getFavoriteSymbols()),
       tap(symbols => {
-        this.priceSocketService.subscribeSymbols(this.convrtToMap(symbols));
+        this.priceSocketService.subscribeSymbols(this.convertToMap(symbols));
       }),
     )
   })
@@ -64,7 +63,7 @@ export class FavoritesFacadeService extends ComponentStore<{}> {
     return this.favoritesApiService.getFavoriteSymbols();
   }
 
-  convrtToMap(
+  convertToMap(
     data: Record<EFinancialInstrumentCategories, string[]>
   ): Map<EFinancialInstrumentCategories, Set<string> | All> {
     return convertObjectToMap<EFinancialInstrumentCategories>(data);

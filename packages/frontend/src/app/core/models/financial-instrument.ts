@@ -10,9 +10,11 @@ export const ALL_FI_KEYS = {
   YIELD: 'yield',
   MATURITY: 'maturity',
   REGION: 'region',
+  CATEGORY: 'category',
+  CAPITALIZATION: 'capitalization',
 } as const;
 
-export interface FinancialInstrument {
+export interface Instrument {
   [ALL_FI_KEYS.SYMBOL]: string;
   [ALL_FI_KEYS.NAME]: string;
   [ALL_FI_KEYS.PRICE]: number;
@@ -24,9 +26,16 @@ export interface FinancialInstrument {
   [ALL_FI_KEYS.MATURITY]?: string;
   [ALL_FI_KEYS.REGION]?: string;
   [ALL_FI_KEYS.UNIT]?: string;
+  [ALL_FI_KEYS.CAPITALIZATION]?: string;
 }
 
-export type FinancialInstrumentKey = keyof FinancialInstrument;
+export type InstrumentWithCategory
+  = Instrument
+    & { category: EFinancialInstrumentCategories };
+
+export type FinancialInstrumentsMap = Map<string, Instrument>;
+
+export type FinancialInstrumentKey = keyof Instrument;
 
 export function isFinancialInstrumentKeyGuard(key: string): key is FinancialInstrumentKey {
   if (!key) {

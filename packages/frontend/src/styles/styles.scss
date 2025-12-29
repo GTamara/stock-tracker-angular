@@ -5,16 +5,6 @@
 
 @use './colors' as *;
 
-$colors-theme: mat.define-theme((
-  color: (theme-type: light,
-      primary: theme_turquoise.$primary-palette,
-      tertiary: theme_turquoise.$tertiary-palette,
-    ),
-    density: (scale: -1),
-  ));
-
-
-
 // светлая тема
 :root,
 :root.light {
@@ -36,9 +26,7 @@ $colors-theme: mat.define-theme((
   --toolbar-gradient: var(--toolbar-gradient-light);
   --stock-up: var(--stock-up-light);
   --app-title-gradient: var(--app-title-gradient-light);
-  --mat-primary-50: #{mat.get-theme-color($colors-theme, primary, 50)};
-  --mat-primary-60: #{mat.get-theme-color($colors-theme, primary, 60)};
-  --mat-primary-70: #{mat.get-theme-color($colors-theme, primary, 70)};
+  --shadowed-hover-effect: 0 4px 200px rgba(0, 0, 0, 0.1) inset;
 
   @include mat.progress-spinner-overrides(
     (active-indicator-color: var(---mat-snack-bar-button-color))
@@ -66,6 +54,7 @@ $colors-theme: mat.define-theme((
   --toolbar-gradient: var(--toolbar-gradient-dark);
   --stock-up: var(--stock-up-dark);
   --app-title-gradient: var(--app-title-gradient-light);
+  --shadowed-hover-effect: 0 4px 200px rgba(255, 255, 255, 0.1) inset;
 
   @include mat.progress-spinner-overrides((
     active-indicator-color: var(--mat-sys-tertiary)
@@ -85,15 +74,12 @@ $colors-theme: mat.define-theme((
   --stock-down: var(--mat-sys-error);
 
   @include mat.form-field-overrides((
-    // container-height: 34px,
     container-vertical-padding: 4px,
   ));
 
   @include mat.form-field-density(-5);
 
   @include mat.table-overrides((
-    // background-color: orange,
-    // header-headline-color: red,
     row-item-outline-color: var(--mat-sys-outline-variant),
   ));
 
@@ -199,4 +185,11 @@ body {
 
   background: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
+}
+
+.card-bg {
+  background: var(--card-bg-gradient);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--mat-sys-outline-variant);
 }

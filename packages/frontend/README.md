@@ -1,3 +1,7 @@
+## Терминология
+Instrument → что покупаем
+Asset → позиция в портфеле
+
 #31caa9
 #b5f7e8
 <mat-icon>insights </mat-icon>

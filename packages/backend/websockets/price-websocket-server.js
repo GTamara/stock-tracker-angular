@@ -3,6 +3,7 @@ import { WebSocketServer } from 'ws';
 import * as dataUpdater from './data-updater.js';
 import * as CLIENT_DATA from './client-data.js';
 import * as Utils from '../utils/utils.js';
+import { FinancialData } from '../stored-data/data.js';
 
 export function createPriceWebSocketServer(server) {
 
@@ -219,7 +220,7 @@ export function createPriceWebSocketServer(server) {
     }
     
     function handleSubscribeAll(ws) {
-        const allCategories = Object.keys(dataUpdater.financialData);
+        const allCategories = Object.keys(FinancialData);
         const mapWithAll = new Map(allCategories.map((category) => [category, 'all']));
         CLIENT_DATA.clientSubscriptions.set(ws, mapWithAll);
         // console.log(`📊 Client subscribed to all categories:`, CLIENT_DATA.clientSubscriptions.get(ws));

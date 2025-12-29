@@ -6,7 +6,7 @@ import { MarketGridComponent } from '../../../shared-components/market-grid/mark
 import { AsyncPipe } from '@angular/common';
 import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
 import { map } from 'rxjs';
-import { EFinancialInstrumentCategories, FinancialInstrument } from '../../../../core/models/financial-instrument';
+import { EFinancialInstrumentCategories, Instrument } from '../../../../core/models/financial-instrument';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
@@ -35,7 +35,7 @@ export class FavoritesTabComponent implements OnInit {
     map(items => Object.entries(items).map(([category, instruments]) => {
         return [
           category as EFinancialInstrumentCategories,
-          instruments] as [EFinancialInstrumentCategories, FinancialInstrument[] | undefined
+          instruments] as [EFinancialInstrumentCategories, Instrument[] | undefined
         ];
       })),
   );

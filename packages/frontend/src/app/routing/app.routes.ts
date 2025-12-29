@@ -1,7 +1,5 @@
 import { Routes } from '@angular/router';
 import { ERoute } from './types';
-// import { FavoritesTabComponent } from '../features/favorites/containers/favorites/favorites';
-// import { DashboardComponent } from '../features/dashboard/containers/dashboard/dashboard';
 
 export const routes: Routes = [
 
@@ -37,8 +35,18 @@ export const routes: Routes = [
   },
   {
     path: `${ERoute.INVESTMENT_BUILDER}`,
-    loadComponent: () => import('../features/investment-builder/containers/investment-builder/investment-builder')
-      .then(m => m.InvestmentBuilderComponent),
+    loadComponent: () => import('../features/portfolio/children-features/portfolio-builder/containers/portfoilo-builder/portfoilo-builder')
+      .then(m => m.PortfolioBuilderComponent),
+  },
+  {
+    path: ERoute.PORTFOLIO_VIEWER,
+    loadComponent: () => import('../features/portfolio/children-features/portfolio-viewer/containers/portfolio-viewer/portfolio-viewer')
+      .then(m => m.PortfolioViewerComponent),
+  },
+  {
+    path: ERoute.PORTFOLIO,
+    loadChildren: () => import('../features/portfolio/portfolio.routes')
+      .then(m => m.PORTFOLIO_ROUTES),
   },
   {
     path: '**',

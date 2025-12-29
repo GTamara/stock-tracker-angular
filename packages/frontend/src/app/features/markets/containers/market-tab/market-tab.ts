@@ -9,13 +9,13 @@ import { MarketsFacadeService } from '../../services/markets-facade/markets-faca
 import { GridConfig } from '../../../shared-components/market-grid/data-grid-config';
 import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
 import { MarketStatisticsComponent } from '../../components/market-statistics/market-statistics';
-import { EFinancialInstrumentCategories, FinancialInstrument } from '../../../../core/models/financial-instrument';
+import { EFinancialInstrumentCategories, Instrument } from '../../../../core/models/financial-instrument';
 
 // Пример discriminated union автоматически сужает тип в каждом @case, но важно убрать все ?
 type GridState =
   | { type: 'loading' }
   | { type: 'error'; message: string }
-  | { type: 'loaded'; data: FinancialInstrument[]; columns: Set<keyof FinancialInstrument> };
+  | { type: 'loaded'; data: Instrument[]; columns: Set<keyof Instrument> };
 
 @Component({
   selector: 'app-market-tab',
@@ -36,7 +36,7 @@ export class MarketTabComponent {
   route: ActivatedRoute = inject(ActivatedRoute);
   facadeService = inject(MarketsFacadeService);
 
-  readonly data$: Observable<FinancialInstrument[] | undefined>
+  readonly data$: Observable<Instrument[] | undefined>
     = this.facadeService.data$;
   readonly lastUpdatedTimestamp$: Observable<number | undefined>
     = this.facadeService.lastUpdatedTimestamp$;

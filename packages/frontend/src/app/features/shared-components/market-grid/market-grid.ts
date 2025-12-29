@@ -13,12 +13,11 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { EFinancialInstrumentCategories, FinancialInstrument, FinancialInstrumentKey } from '../../../core/models/financial-instrument';
+import { EFinancialInstrumentCategories, Instrument, FinancialInstrumentKey } from '../../../core/models/financial-instrument';
 import { PriceAnimateDirective } from '../../../lib/directives/price-animate/price-animate';
 import { FavoritesStoreService } from '../../shared/shared-services/favorites-store/favorites-store';
 import { GridConfig } from './data-grid-config';
-import { InstrumentDescriptor } from '../../favorites/types/types';
-import { switchMap, tap } from 'rxjs';
+import { switchMap } from 'rxjs';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 
 type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
@@ -57,7 +56,7 @@ export class MarketGridComponent implements AfterViewInit {
 
   favoritesStoreService = inject(FavoritesStoreService);
 
-  items: InputSignal<FinancialInstrument[]> = input.required<FinancialInstrument[]>();
+  items: InputSignal<Instrument[]> = input.required<Instrument[]>();
   isLoading: InputSignal<boolean> = input<boolean>(false);
   lastUpdatedTimestamp: InputSignal<number> = input(new Date().getTime());
   category: InputSignal<EFinancialInstrumentCategories> = input.required<EFinancialInstrumentCategories>();
@@ -78,7 +77,7 @@ export class MarketGridComponent implements AfterViewInit {
     ]);
   });
 
-  dataSource = new MatTableDataSource<FinancialInstrument>([]);
+  dataSource = new MatTableDataSource<Instrument>([]);
 
   readonly selectedRows = signal<Set<string>>(new Set());
 
@@ -105,7 +104,7 @@ export class MarketGridComponent implements AfterViewInit {
     this.dataSource.data = this.items();
   }
 
-  onDeleteClick(item: FinancialInstrument, event: Event): void {
+  onDeleteClick(item: Instrument, event: Event): void {
     event.stopPropagation();
     this.favoritesStoreService.removeSymbolFromFavorite({
       category: this.category(),
@@ -113,11 +112,11 @@ export class MarketGridComponent implements AfterViewInit {
     });
   }
 
-  onRowClick(item: FinancialInstrument): void {
+  onRowClick(item: Instrument): void {
     // console.log('Selected item:', item);
   }
 
-  onBuyClick(item: FinancialInstrument, event: Event): void {
+  onBuyClick(item: Instrument, event: Event): void {
     event.stopPropagation();
     console.log('Buy item:', item);
   }
@@ -137,7 +136,7 @@ export class MarketGridComponent implements AfterViewInit {
     console.log('toggleAllRows .selectedRows', this.selectedRows());
   }
 
-  toggleRowSelection(event: Event, row: FinancialInstrument) {
+  toggleRowSelection(event: Event, row: Instrument) {
     event.stopPropagation();
 
     this.selectedRows.update(current => {
@@ -158,7 +157,7 @@ export class MarketGridComponent implements AfterViewInit {
     })
   }
 
-  isRowSelected = (row: FinancialInstrument) => {
+  isRowSelected = (row: Instrument) => {
     return this.selectedRows().has(row.symbol);
   }
 
@@ -217,7 +216,7 @@ export class MarketGridComponent implements AfterViewInit {
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
-  trackByFn = (index: number, item: FinancialInstrument): string => {
+  trackByFn = (index: number, item: Instrument): string => {
     return item.symbol; // Уникальный идентификатор
   };
 

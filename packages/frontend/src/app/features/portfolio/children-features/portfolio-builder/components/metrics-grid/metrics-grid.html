@@ -1,0 +1,6 @@
+<div class="metrics-grid">
+  <pre>{{metrics() | json}}</pre>
+  @for (metric of metrics(); track metric.label) {
+  <app-metric-card [metric]="metric" />
+  }
+</div>

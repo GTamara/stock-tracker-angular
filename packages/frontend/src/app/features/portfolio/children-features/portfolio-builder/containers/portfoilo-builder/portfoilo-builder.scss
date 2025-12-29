@@ -1,0 +1,252 @@
+// investment-builder.scss - ИСПРАВЛЕННАЯ ВЕРСИЯ
+@use '@angular/material' as mat;
+@use "sass:list";
+
+.portfolio-builder-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+
+  .main-title {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .main-description {
+    margin-block-end: 1.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+mat-mdc-card-content {
+  padding: 30px;
+}
+
+mat-card-header {
+  padding-bottom: 16px;
+}
+
+mat-hint {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+.portfolio-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+  .title-icon {
+    color: var(--mat-sys-primary);
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 32px;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--mat-sys-outline-variant);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--mat-sys-on-surface);
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+
+    mat-icon {
+      color: var(--mat-sys-primary);
+    }
+  }
+}
+
+
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.add-button {
+  mat-icon {
+    margin-right: 4px;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.assets-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--mat-sys-on-surface-variant);
+
+  mat-icon {
+    font-size: 48px;
+    height: 48px;
+    width: 48px;
+    margin-bottom: 16px;
+    color: var(--mat-sys-outline);
+  }
+}
+
+.asset-card {
+  border-left: 1px solid var(--mat-sys-primary);
+  transition: all 0.3s ease;
+  border-radius: 12px;
+
+  &.error {
+    border-left-color: var(--mat-sys-error);
+    background: var(--mat-sys-error-container);
+  }
+
+  &:hover {
+    // transform: translateY(-2px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.1) inset;
+    @include mat.elevation(1);
+  }
+}
+
+.asset-header {
+
+  .mat-card-title {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .remove-button {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+  }
+}
+
+.asset-content {
+  padding-top: 0;
+}
+
+.asset-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+
+  mat-icon[matSuffix] {
+    color: var(--mat-sys-primary);
+    font-size: 1rem;
+    height: 1rem;
+    width: 1rem;
+  }
+}
+
+.option-content {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+
+  .symbol {
+    font-weight: 500;
+    color: var(--mat-sys-on-surface);
+  }
+
+  .name {
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 12px;
+  }
+}
+
+.asset-errors {
+  margin-top: 8px;
+}
+
+.asset-info mat-chip {
+  font-size: 12px;
+  height: 24px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+.reset-btn {
+  color: var(--mat-sys-on-surface-variant);
+
+  mat-icon {
+    margin-right: 4px;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.submit-btn {
+  padding: 0 24px;
+
+  mat-icon {
+    margin-right: 8px;
+  }
+}
+
+.global-errors {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--mat-sys-error-container);
+  border-radius: 8px;
+  border-left: 4px solid var(--mat-sys-error);
+
+  mat-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--mat-sys-on-error-container);
+  }
+}
+
+// Цвета для сегментов графика
+$portfolio-colors: var(--mat-sys-primary),
+  var(--mat-sys-secondary),
+  var(--mat-sys-tertiary),
+  var(--mat-sys-warning),
+  var(--mat-sys-error),
+  var(--mat-sys-primary-container),
+  var(--mat-sys-secondary-container),
+  var(--mat-sys-tertiary-container);
+
+@each $color in $portfolio-colors {
+    $index: list.index($portfolio-colors, $color);
+    .portfolio-color-#{$index} {
+        background: $color;
+    }
+}
