@@ -24,11 +24,11 @@ export class MetricsGridComponent {
     = this.metricsStore.metricsSelector.pipe(tap(assets => console.log(assets)));
 
   private readonly totalAllocationSignal: Signal<number> = toSignal(
-    this.metricsStore.totalAllocation,
+    this.metricsStore.totalAllocationSelector,
     { initialValue: 0 },
   );
   private readonly totalValueSignal: Signal<number> = toSignal(
-    this.metricsStore.totalValue,
+    this.metricsStore.totalValueSelector,
     { initialValue: 0 },
   );
   private readonly hasAllocationErrorSignal: Signal<boolean> = toSignal(
@@ -71,7 +71,7 @@ export class MetricsGridComponent {
     {
       label: 'Diversification',
       value: `${this.diversificationScoreSignal()}/10`,
-      icon: 'diversity',
+      icon: 'insights',
       color: this.getDiversificationColor(this.diversificationScoreSignal() ?? 0),
       hint: 'Based on allocation distribution',
       trend: this.getDiversificationTrend(this.diversificationScoreSignal() ?? 0)

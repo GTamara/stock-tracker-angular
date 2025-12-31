@@ -89,7 +89,6 @@ $segmentColors: var(--mat-sys-primary), var(--mat-sys-secondary),
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 16px;
-    margin-bottom: 32px;
 
     .metric-card {
       border-radius: 12px;

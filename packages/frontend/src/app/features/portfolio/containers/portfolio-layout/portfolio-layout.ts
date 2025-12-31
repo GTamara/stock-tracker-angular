@@ -1,10 +1,14 @@
 import { AfterViewInit, Component, inject } from '@angular/core';
 import { PortfolioStoreService } from '../../services/portfolio-store/portfolio-store';
 import { RouterModule, RouterOutlet } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-portfolio-layout',
-  imports: [RouterOutlet],
+  imports: [
+    RouterOutlet,
+    MatIconModule
+  ],
   viewProviders: [
     // PortfolioApiService,
     // PortfolioStoreService,

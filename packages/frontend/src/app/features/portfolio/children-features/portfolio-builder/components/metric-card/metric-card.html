@@ -4,25 +4,23 @@
   <mat-card-content class="metric-content">
     @if (m.icon) {
     <div [class]="metric().color" class="metric-icon">
-      <mat-icon>{{ m.icon }}</mat-icon>
+      <mat-icon neutral-color>{{ m.icon }}</mat-icon>
     </div>
     }
 
     <div class="metric-data">
-      <div class="metric-value">{{ m.value }}</div>
+      <div class="metric-value">
+        {{ m.value }}
+        @if (m.trend) {
+          <mat-icon [class]="metric().trend" class="metric-trend-icon">
+            {{ m.trend === 'up' ? 'arrow_upward' :
+            m.trend === 'down' ? 'arrow_downward' : 'trending_flat' }}
+          </mat-icon>
+        }
+      </div>
       <div class="metric-label">{{ m.label }}</div>
-
       @if (m.hint) {
       <div class="metric-hint">{{ m.hint }}</div>
-      }
-
-      @if (m.trend) {
-      <div [class]="metric().trend" class="metric-trend">
-        <mat-icon>
-          {{ m.trend === 'up' ? 'trending_up' :
-          m.trend === 'down' ? 'trending_down' : 'trending_flat' }}
-        </mat-icon>
-      </div>
       }
     </div>
   </mat-card-content>

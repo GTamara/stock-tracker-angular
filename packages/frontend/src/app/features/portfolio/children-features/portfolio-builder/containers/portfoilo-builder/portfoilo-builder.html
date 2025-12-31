@@ -19,9 +19,12 @@
         <input matInput formControlName="name" placeholder="e.g., Growth Portfolio">
         <mat-icon primary-color matSuffix>title</mat-icon>
         <mat-hint>Give your portfolio a meaningful name</mat-hint>
-        <mat-error *ngIf="portfolioForm.get('name')?.hasError('required')">
+        @if (portfolioForm.get('name')?.hasError('required')) {
+        <mat-error>
           Portfolio name is required
         </mat-error>
+        }
+
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width">
@@ -48,98 +51,97 @@
 
       <div formArrayName="assets" class="assets-container">
         <!-- Empty state -->
-        <div *ngIf="assets.length === 0" class="empty-state">
+         @if (assets.length === 0) {
+        <div class="empty-state">
           <mat-icon>add_chart</mat-icon>
           <p>No assets added yet. Click "Add Asset" to start building your portfolio.</p>
         </div>
+         }
 
         <!-- Список активов -->
         <ng-container *ngFor="let asset of assets.controls; let i = index">
           <mat-card [formGroupName]="i" class="asset-card" [class.error]="getAssetErrors(i)">
             <mat-card-header class="asset-header">
               <mat-card-title>Asset #{{ i + 1 }}</mat-card-title>
-              <button mat-icon-button error-color (click)="removeAsset(i)"
-                      class="remove-button" *ngIf="assets.length > 1">
+              @if (assets.length > 1) {
+              <button mat-icon-button error-color (click)="removeAsset(i)" class="remove-button">
                 <mat-icon>delete_outlined</mat-icon>
               </button>
+              }
             </mat-card-header>
 
             <mat-card-content class="asset-content">
               <div class="asset-fields">
                 <!-- Symbol с автодополнением -->
-                <mat-form-field appearance="outline" class="symbol-field">
-                  <mat-label>Instrument</mat-label>
-                  <input matInput formControlName="symbol"
-                          [matAutocomplete]="auto"
-                          placeholder="e.g., GAZP, SBER">
-                  <mat-icon matSuffix>search</mat-icon>
-                  <mat-autocomplete #auto="matAutocomplete">
-                    <mat-option *ngFor="let option of filteredOptions$ | async"
-                                [value]="option.symbol">
-                      <div class="option-content">
-                        <span class="symbol">{{option.symbol}}</span>
-                        <span class="name">{{option.name}}</span>
-                      </div>
-                    </mat-option>
-                  </mat-autocomplete>
-                  <mat-error *ngIf="assets.at(i).get('symbol')?.hasError('required')">
-                    Symbol is required
-                  </mat-error>
-                </mat-form-field>
+                <app-instruments-autocomplete
+                  formControlName="symbol"
+                  [hasRequiredError]="!!assets.at(i).get('symbol')?.hasError('required')"
+                />
 
                 <!-- Количество -->
-                <mat-form-field appearance="outline" class="quantity-field">
+                <mat-form-field>
                   <mat-label>Quantity</mat-label>
                   <input matInput formControlName="quantity" type="number" min="0" step="1">
                   <mat-icon matSuffix>numbers</mat-icon>
-                  <mat-error *ngIf="assets.at(i).get('quantity')?.hasError('min')">
-                    Minimum 1 unit
-                  </mat-error>
+                  @if (assets.at(i).get('quantity')?.hasError('min')) {
+                  <mat-error>Minimum 1 unit</mat-error>
+                  }
                 </mat-form-field>
 
                 <!-- Целевой процент -->
-                <mat-form-field appearance="outline">
+                <mat-form-field>
                   <mat-label>Target Allocation</mat-label>
                   <input matInput formControlName="targetPercent" type="number"
                           min="0" max="100" step="0.1">
                   <mat-icon matSuffix>percent</mat-icon>
-                  <mat-error *ngIf="assets.at(i).get('targetPercent')?.hasError('max')">
-                    Cannot exceed 100%
-                  </mat-error>
+                  @if (assets.at(i).get('targetPercent')?.hasError('max')) {
+                  <mat-error>Cannot exceed 100%</mat-error>
+                  }
+
                 </mat-form-field>
 
                 <!-- Цена покупки (опционально) -->
-                <mat-form-field appearance="outline">
+                <mat-form-field>
                   <mat-label>Purchase Price</mat-label>
                   <input matInput formControlName="purchasePrice" type="number" min="0" step="0.01">
-                  <mat-icon matSuffix>attach_money</mat-icon>
+                  <mat-icon matSuffix>currency_ruble</mat-icon>
                 </mat-form-field>
               </div>
 
               <!-- Валидационные ошибки для ассета -->
-              <div *ngIf="getAssetErrors(i)" class="asset-errors">
-                <mat-error *ngIf="assets.at(i).get('targetPercent')?.hasError('min')">
-                  Allocation must be positive
-                </mat-error>
-                <mat-error *ngIf="assets.at(i).get('symbol')?.hasError('symbolNotFound')">
-                  Instrument not found
-                </mat-error>
-              </div>
+               @if (getAssetErrors(i)) {
+                <div class="asset-errors">
+                  @if (assets.at(i).get('targetPercent')?.hasError('min')) {
+                  <mat-error>Allocation must be positive</mat-error>
+                  }
+                  @if (assets.at(i).get('symbol')?.hasError('symbolNotFound')) {
+                  <mat-error>Instrument not found</mat-error>
+                  }
+                </div>
+               }
 
               <!-- Информация об инструменте -->
-              <div *ngIf="getAssetInfo(i)" class="asset-info">
+              @if (getAssetInfo(i)) {
+              <div class="asset-info">
                 <mat-chip-set>
-                  <mat-chip *ngIf="getAssetInfo(i)?.price">
+                  @if (getAssetInfo(i)?.price) {
+                  <mat-chip>
                     Current: {{getAssetInfo(i)?.price | currency:'₽'}}
                   </mat-chip>
-                  <mat-chip *ngIf="getAssetInfo(i)?.change">
+                  }
+                  @if (getAssetInfo(i)?.change) {
+                  <mat-chip>
                     Change: {{getAssetInfo(i)?.change | percent}}
                   </mat-chip>
+                  }
+
                   <!-- <mat-chip *ngIf="getAssetInfo(i)?.marketCap">
                     Market Cap: {{getAssetInfo(i)?.marketCap}}
                   </mat-chip> -->
                 </mat-chip-set>
               </div>
+              }
+
             </mat-card-content>
           </mat-card>
         </ng-container>
@@ -171,21 +173,29 @@
     </div>
 
     <!-- Глобальные ошибки формы -->
-    <div *ngIf="portfolioForm.errors" class="global-errors">
-      <mat-error *ngIf="portfolioForm.hasError('allocationSum')">
+    @if (portfolioForm.errors) {
+    <div class="global-errors">
+      @if (portfolioForm.hasError('allocationSum')) {
+      <mat-error>
         <mat-icon>error</mat-icon>
         Total allocation must be exactly 100% (currently {{totalAllocation$ | async | number:'1.2-2'}}%)
       </mat-error>
+      }
 
-      <mat-error *ngIf="portfolioForm.hasError('overConcentration')">
+      @if (portfolioForm.hasError('overConcentration')) {
+      <mat-error>
         <mat-icon>warning</mat-icon>
         One asset exceeds 50% allocation. Consider diversifying.
       </mat-error>
+      }
 
-      <mat-error *ngIf="portfolioForm.hasError('insufficientDiversification')">
+      @if (portfolioForm.hasError('insufficientDiversification')) {
+      <mat-error>
         <mat-icon>warning</mat-icon>
         Portfolio has too few assets (minimum 3 recommended)
       </mat-error>
+      }
     </div>
+    }
   </form>
 </div>

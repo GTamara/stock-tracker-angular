@@ -1,0 +1,15 @@
+.option-content {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+
+  .symbol {
+    font-weight: 500;
+    color: var(--mat-sys-on-surface);
+  }
+
+  .name {
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 12px;
+  }
+}

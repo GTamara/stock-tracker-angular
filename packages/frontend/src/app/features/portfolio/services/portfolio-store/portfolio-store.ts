@@ -39,8 +39,7 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
         tap((portfolio) => {
           this.patchState({ portfolio });
           this.patchState({ isLoading: false })
-          console.log('Portfolio:', portfolio);
-        }),
+          }),
         catchError((e) => {
           console.error(e.message);
           this.patchState({ error: e.message });

@@ -26,16 +26,17 @@
 }
 
 .metric-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+
   &.primary {
-    background: var(--mat-sys-primary-container);
+    background: var(--mat-sys-tertiary-container);
     color: var(--mat-sys-on-primary-container);
   }
 
@@ -81,15 +82,36 @@
 }
 
 .metric-value {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
   font-size: 24px;
   font-weight: 600;
   color: var(--mat-sys-on-surface);
-  line-height: 1.2;
   margin-bottom: 4px;
 }
 
+.metric-trend-icon {
+  font-weight: 500;
+
+  &.up {
+    color: var(--stock-up);
+  }
+
+  &.down {
+    color: var(--stock-down);
+  }
+
+  &.neutral {
+    color: var(--mat-sys-outline);
+  }
+}
+
 .metric-label {
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--mat-sys-on-surface-variant);
   margin-bottom: 2px;
 }
@@ -99,37 +121,3 @@
   color: var(--mat-sys-outline);
 }
 
-.metric-trend {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  margin-top: 6px;
-
-  &.up {
-    color: var(--mat-sys-tertiary);
-  }
-
-  &.down {
-    color: var(--mat-sys-error);
-  }
-
-  &.neutral {
-    color: var(--mat-sys-outline);
-  }
-
-  mat-icon {
-    font-size: 16px;
-    height: 16px;
-    width: 16px;
-  }
-}
-
-.metric-change {
-  color: var(--mat-sys-tertiary);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  margin-top: 4px;
-}

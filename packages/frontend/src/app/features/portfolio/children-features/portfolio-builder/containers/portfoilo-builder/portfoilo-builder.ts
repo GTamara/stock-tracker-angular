@@ -15,11 +15,14 @@ import { PortfolioBuilderFormService } from '../../services/portfolio-builder-fo
 import { Instrument } from '../../../../../../core/models/financial-instrument';
 import { PortfolioAsset } from '../../../../types/types';
 import { MOCK_INSTRUMENTS } from '../../../../types/mock-data';
+import { MetricsStoreService } from '../../services/metrics-store/metrics-store';
+import { InstrumentsAutocompleteComponent } from '../../components/instruments-autocomplete/instruments-autocomplete';
 
 @Component({
   selector: 'app-portfoilo-builder',
   imports: [
     PortfolioSummaryComponent,
+    InstrumentsAutocompleteComponent,
 
     CommonModule,
     ReactiveFormsModule,
@@ -46,11 +49,11 @@ import { MOCK_INSTRUMENTS } from '../../../../types/mock-data';
 export class PortfolioBuilderComponent {
 
   private readonly formService = inject(PortfolioBuilderFormService);
+  private readonly metricsStore = inject(MetricsStoreService);
+
+  readonly assetsSelector = this.metricsStore.metricsSelector;
 
   portfolioForm: FormGroup;
-
-  // Фильтрованные опции для автодополнения
-  filteredOptions$: Observable<Instrument[]> = of([]);
 
   totalAllocation$ = new BehaviorSubject<number>(0);
   estimatedValue$ = new BehaviorSubject<number>(0);
@@ -79,18 +82,15 @@ export class PortfolioBuilderComponent {
     // Добавляем начальные моковые активы
     this.addMockAssets();
 
-    // Настройка автодополнения
-    this.setupAutocomplete();
-
     // Подписка на изменения для вычислений
     this.setupCalculations();
 
     // Логирование изменений формы
     this.portfolioForm.valueChanges
       .pipe(takeUntil(this.destroy$))
-      .subscribe(values => {
-        console.log('Form changed:', values);
-      });
+      // .subscribe(values => {
+      //   console.log('Form changed:', values);
+      // });
   }
 
   ngOnDestroy(): void {
@@ -143,25 +143,6 @@ export class PortfolioBuilderComponent {
     this.addAsset({ symbol: 'BTC', quantity: 0.1, targetPercent: 25, purchasePrice: 4200000 });
     this.addAsset({ symbol: 'GOLD', quantity: 10, targetPercent: 20, purchasePrice: 6500 });
   }
-
-  // ========== AUTОCOMPLETE ==========
-  private setupAutocomplete(): void {
-    this.filteredOptions$ = this.portfolioForm.valueChanges.pipe(
-      map(value => {
-        const search = value.assets?.[value.assets.length - 1]?.symbol || '';
-        return this.filterInstruments(search);
-      })
-    );
-  }
-
-  private filterInstruments(value: string): Instrument[] {
-    const filterValue = value.toLowerCase();
-    return MOCK_INSTRUMENTS.filter(instrument =>
-      instrument.symbol.toLowerCase().includes(filterValue) ||
-      instrument.name.toLowerCase().includes(filterValue)
-    ).slice(0, 10); // Ограничиваем 10 результатами
-  }
-
 
   // ========== CALCULATIONS ==========
   private setupCalculations(): void {

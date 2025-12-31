@@ -25,6 +25,7 @@
 
   --toolbar-gradient: var(--toolbar-gradient-light);
   --stock-up: var(--stock-up-light);
+  --stock-down: var(--stock-down-light);
   --app-title-gradient: var(--app-title-gradient-light);
   --shadowed-hover-effect: 0 4px 200px rgba(0, 0, 0, 0.1) inset;
 
@@ -46,13 +47,13 @@
       neutral: theme_lime.$neutral-palette,
       neutral-variant: theme_lime.$neutral-variant-palette,
       error: theme_lime.$error-palette,
-
     ),
     density: 0,
   ));
 
   --toolbar-gradient: var(--toolbar-gradient-dark);
   --stock-up: var(--stock-up-dark);
+  --stock-down: var(--stock-down-dark);
   --app-title-gradient: var(--app-title-gradient-light);
   --shadowed-hover-effect: 0 4px 200px rgba(255, 255, 255, 0.1) inset;
 

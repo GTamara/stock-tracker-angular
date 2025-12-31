@@ -37,22 +37,22 @@ export class MetricsStoreService extends ComponentStore<State> {
     },
   );
 
-  readonly totalAllocation: Observable<number> = this.select(
+  readonly totalAllocationSelector: Observable<number> = this.select(
     this.metricsSelector,
     assets => assets ? assets.reduce((sum, asset) => sum + asset.targetPercent, 0) : 0
   );
 
   readonly hasAllocationError = this.select(
-    this.totalAllocation,
+    this.totalAllocationSelector,
     totalAllocation => totalAllocation !== 100,
   );
 
-  readonly totalValue: Observable<number> = this.select(
+  readonly totalValueSelector: Observable<number> = this.select(
     this.metricsSelector,
     assets => assets ? assets.reduce((sum, asset) => sum + asset.purchasePrice, 0) : 0
   )
 
-  readonly totalQuantity: Observable<number> = this.select(
+  readonly totalQuantitySelector: Observable<number> = this.select(
     this.metricsSelector,
     assets => assets ? assets.reduce((sum, asset) => sum + asset.quantity, 0) : 0
   )

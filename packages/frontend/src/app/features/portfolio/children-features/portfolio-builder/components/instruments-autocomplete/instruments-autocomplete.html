@@ -1,0 +1,36 @@
+@let filteredOptions = filteredOptions$ | async;
+
+<mat-form-field>
+  <mat-label>Instrument</mat-label>
+  <input
+    matInput
+    [formControl]="internalControl"
+    [matAutocomplete]="auto"
+    placeholder="e.g., GAZP, SBER"
+
+    (input)="onInput($event)"
+  >
+  <mat-icon matSuffix>search</mat-icon>
+  <mat-autocomplete
+    #auto="matAutocomplete"
+    requireSelection
+    [displayWith]="displayFn"
+    (optionSelected)="onOptionSelected($event)"
+  >
+    @for (option of filteredOptions; track $index) {
+    <mat-option [value]="option.symbol">
+      <div class="option-content">
+        <span class="symbol">{{option.symbol}}</span>
+        <span class="name">{{option.name}}</span>
+      </div>
+    </mat-option>
+    }
+
+  </mat-autocomplete>
+  @if (hasRequiredError()) {
+    <mat-error>
+      Symbol is required
+    </mat-error>
+  }
+
+</mat-form-field>
