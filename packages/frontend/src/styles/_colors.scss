@@ -22,6 +22,9 @@ $colors-theme-dark: mat.define-theme((
   --accent-color: var(--mat-primary-60);
   --accent-light-color: var(--mat-primary-70);
 
+  --neutral-variant-color: var(--neutral-variant-50);
+  --neutral-color: var(--neutral-50);
+
   --mat-primary-50: #{mat.get-theme-color($colors-theme-light, primary, 50)};
   --mat-primary-60: #{mat.get-theme-color($colors-theme-light, primary, 60)};
   --mat-primary-70: #{mat.get-theme-color($colors-theme-light, primary, 70)};
@@ -42,6 +45,8 @@ $colors-theme-dark: mat.define-theme((
   --accent-color: #1d8a8c;
   --mat-tertiary-30: #{mat.get-theme-color($colors-theme-dark, tertiary, 30)};
   // --accent-light-color: var(--mat-primary-70);
+  --neutral-variant-color: var(--neutral-variant-95);
+  --neutral-color: var(--neutral-95);
 
   --card-bg-gradient: radial-gradient(
     circle at -15% -10%,
@@ -91,4 +96,10 @@ $colors-theme-dark: mat.define-theme((
 
   --stock-down-dark: #e53935;
   --stock-down-light: #e53935;
+
+  --neutral-variant-50: #{mat.get-theme-color($colors-theme-dark, neutral-variant, 50)};
+  --neutral-variant-95: #{mat.get-theme-color($colors-theme-dark, neutral-variant, 95)};
+
+  --neutral-50: #{mat.get-theme-color($colors-theme-dark, neutral, 50)};
+  --neutral-95: #{mat.get-theme-color($colors-theme-dark, neutral, 95)};
 }

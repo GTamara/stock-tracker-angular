@@ -1,6 +1,9 @@
-// investment-builder.scss - ИСПРАВЛЕННАЯ ВЕРСИЯ
-@use '@angular/material' as mat;
 @use "sass:list";
+
+:host {
+  display: block;
+  position: relative;
+}
 
 .portfolio-builder-container {
   max-width: 1200px;
@@ -111,68 +114,6 @@ mat-hint {
   }
 }
 
-.asset-card {
-  border-left: 1px solid var(--mat-sys-primary);
-  transition: all 0.3s ease;
-  border-radius: 12px;
-
-  &.error {
-    border-left-color: var(--mat-sys-error);
-    background: var(--mat-sys-error-container);
-  }
-
-  &:hover {
-    // transform: translateY(-2px);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1),
-    0 1px 2px rgba(0, 0, 0, 0.1) inset;
-    @include mat.elevation(1);
-  }
-}
-
-.asset-header {
-
-  .mat-card-title {
-    font-size: 16px;
-    font-weight: 500;
-  }
-
-  .remove-button {
-    position: absolute;
-    right: 8px;
-    top: 8px;
-  }
-}
-
-.asset-content {
-  padding-top: 0;
-}
-
-.asset-fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-
-  mat-icon[matSuffix] {
-    color: var(--mat-sys-primary);
-    font-size: 1rem;
-    height: 1rem;
-    width: 1rem;
-  }
-}
-
-.asset-errors {
-  margin-top: 8px;
-}
-
-.asset-info mat-chip {
-  font-size: 12px;
-  height: 24px;
-}
-
 .form-actions {
   display: flex;
   justify-content: space-between;
@@ -229,8 +170,9 @@ $portfolio-colors: var(--mat-sys-primary),
   var(--mat-sys-tertiary-container);
 
 @each $color in $portfolio-colors {
-    $index: list.index($portfolio-colors, $color);
-    .portfolio-color-#{$index} {
-        background: $color;
-    }
+  $index: list.index($portfolio-colors, $color);
+
+  .portfolio-color-#{$index} {
+    background: $color;
+  }
 }

@@ -23,7 +23,7 @@ export class PortfolioApiService {
     // return this.httpClient.get<Portfolio>('/api/portfolio');
     return of({
       id: '1',
-      title: 'My Portfolio',
+      name: 'My Portfolio',
       description: 'This is my portfolio',
       createdAt: new Date(),
       assets: MOCK_PORTFOLIO_ASSETS,

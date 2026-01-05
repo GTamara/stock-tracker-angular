@@ -1,10 +1,10 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, forwardRef, input, output } from '@angular/core';
+import { Component, forwardRef, input } from '@angular/core';
 import { ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { map, Observable, of, startWith, tap } from 'rxjs';
+import { map, Observable, startWith, tap } from 'rxjs';
 import { Instrument } from '../../../../../../core/models/financial-instrument';
 import { MOCK_INSTRUMENTS } from '../../../../types/mock-data';
 import { MatIconModule } from '@angular/material/icon';
@@ -47,8 +47,6 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
 
   private filterInstruments(value: string): Instrument[] {
     const filterValue = value.toLowerCase();
-    console.log('Filtering for:', value);
-  console.log('Available instruments:', MOCK_INSTRUMENTS);
     return MOCK_INSTRUMENTS.filter(i =>
       i.symbol.toLowerCase().includes(filterValue) ||
       i.name.toLowerCase().includes(filterValue)
@@ -58,7 +56,6 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
   onOptionSelected(evt: MatAutocompleteSelectedEvent): void {
     const symbol: string = evt.option.value;
     this.onChange(symbol);
-    console.log('evt.option', evt.option)
   }
 
   onInput(event: any): void {
@@ -82,6 +79,7 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
 
   registerOnChange(fn: any): void {
     this.onChange = fn;
+    this.internalControl.valueChanges.subscribe(fn);
   }
 
   registerOnTouched(fn: any): void {

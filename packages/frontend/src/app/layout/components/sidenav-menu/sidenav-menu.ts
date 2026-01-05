@@ -49,7 +49,7 @@ export class SidenavMenuComponent {
       exact: false,
     },
     {
-      route: ERoute.INVESTMENT_BUILDER,
+      route: `${ERoute.PORTFOLIO}/edit`,
       title: 'Investment Builder',
       icon: 'pie_chart',
       exact: true

@@ -34,20 +34,4 @@ import { MetricsGridComponent } from '../metrics-grid/metrics-grid';
 })
 export class PortfolioSummaryComponent {
 
-  readonly assetsLength = 3;
-
-  // getAssetInfo(index: number): Instrument | null {
-  //   const symbol = this.assets.at(index).get('symbol')?.value;
-  //   return MOCK_INSTRUMENTS.find(instr => instr.symbol === symbol) || null;
-  // }
-
-  // getColor(index: number): string {
-  //   return SEGMENT_COLORS[index % SEGMENT_COLORS.length];
-  // }
-
-  // getAssetTooltip(index: number): string {
-  //   const asset = this.assets.at(index).value;
-  //   const info = this.getAssetInfo(index);
-  //   return `${asset.symbol}: ${asset.targetPercent}% allocation${info ? ` (${info.name})` : ''}`;
-  // }
 }

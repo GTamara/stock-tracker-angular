@@ -1,6 +1,6 @@
-import { AsyncPipe, CommonModule, CurrencyPipe, DecimalPipe, PercentPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AsyncPipe, CommonModule, DecimalPipe } from '@angular/common';
+import { Component, inject, ChangeDetectionStrategy, OnInit } from '@angular/core';
+import { FormArray, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
@@ -8,28 +8,23 @@ import { MatError, MatFormFieldModule, MatHint, MatLabel } from '@angular/materi
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { BehaviorSubject, debounceTime, map, Observable, of, Subject, takeUntil } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
 import { PortfolioSummaryComponent } from '../../components/portfolio-summary/portfolio-summary';
-import { PortfolioBuilderFormService } from '../../services/portfolio-builder-form-service/portfolio-builder-form-service';
+import { AssetFormGroup } from '../../services/portfolio-form-factory/portfolio-form-factory';
 import { Instrument } from '../../../../../../core/models/financial-instrument';
-import { PortfolioAsset } from '../../../../types/types';
-import { MOCK_INSTRUMENTS } from '../../../../types/mock-data';
-import { MetricsStoreService } from '../../services/metrics-store/metrics-store';
-import { InstrumentsAutocompleteComponent } from '../../components/instruments-autocomplete/instruments-autocomplete';
+import { AssetItemComponent } from '../../components/asset-item/asset-item';
+import { PortfolioBuilderStoreService } from '../../services/portfolio-builder-store/portfolio-builder-store';
+import { SpinnerComponent } from '../../../../../../lib/ui/spinner/spinner';
 
 @Component({
-  selector: 'app-portfoilo-builder',
+  selector: 'app-portfolio-builder',
   imports: [
     PortfolioSummaryComponent,
-    InstrumentsAutocompleteComponent,
+    AssetItemComponent,
+    SpinnerComponent,
 
     CommonModule,
     ReactiveFormsModule,
-    DecimalPipe,
-    AsyncPipe,
-    CurrencyPipe,
-    PercentPipe,
 
     MatCardModule,
     MatIconModule,
@@ -45,153 +40,42 @@ import { InstrumentsAutocompleteComponent } from '../../components/instruments-a
   ],
   templateUrl: './portfoilo-builder.html',
   styleUrl: './portfoilo-builder.scss',
+  changeDetection: ChangeDetectionStrategy.Default,
 })
 export class PortfolioBuilderComponent {
 
-  private readonly formService = inject(PortfolioBuilderFormService);
-  private readonly metricsStore = inject(MetricsStoreService);
+  private readonly builderStore = inject(PortfolioBuilderStoreService)
 
-  readonly assetsSelector = this.metricsStore.metricsSelector;
+  protected readonly isFormLoaded = this.builderStore.isFormLoaded;
 
-  portfolioForm: FormGroup;
-
-  totalAllocation$ = new BehaviorSubject<number>(0);
-  estimatedValue$ = new BehaviorSubject<number>(0);
-  private destroy$ = new Subject<void>();
-
-  constructor(private fb: FormBuilder) {
-    // Инициализация формы
-    this.portfolioForm = this.fb.group({
-      name: this.fb.control<string>(
-        'My Investment Portfolio',
-        [Validators.required, Validators.maxLength(50)],
-      ),
-      description: this.fb.control<string>('Long-term growth portfolio with tech focus'),
-      assets: this.fb.array<PortfolioAsset>([], { validators: [this.formService.validateAssets] })
-    });
-
-    // Валидатор на всю форму
-    this.portfolioForm.setValidators([
-      this.formService.validatePortfolioAllocation.bind(this),
-      this.formService.validateOverConcentration.bind(this),
-      this.formService.validateDiversification.bind(this)
-    ]);
-  }
-
-  ngOnInit(): void {
-    // Добавляем начальные моковые активы
-    this.addMockAssets();
-
-    // Подписка на изменения для вычислений
-    this.setupCalculations();
-
-    // Логирование изменений формы
-    this.portfolioForm.valueChanges
-      .pipe(takeUntil(this.destroy$))
-      // .subscribe(values => {
-      //   console.log('Form changed:', values);
-      // });
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
+  protected readonly portfolioForm = this.builderStore.portfolioForm;
 
   // ========== GETTERS ==========
-  get assets(): FormArray {
-    return this.portfolioForm.get('assets') as FormArray;
+  get assets(): FormArray<AssetFormGroup> {
+    return this.portfolioForm().controls.assets;
   }
 
-  // ========== FORM ARRAY METHODS ==========
-  createAssetGroup(asset: PortfolioAsset): FormGroup {
-    return this.fb.group({
-      symbol: [asset.symbol || '', [
-        Validators.required,
-        this.formService.validateSymbolExists.bind(this)
-      ]],
-      quantity: [asset.quantity || 1, [
-        Validators.required,
-        Validators.min(1),
-        Validators.max(1000000)
-      ]],
-      targetPercent: [asset.targetPercent || 0, [
-        Validators.required,
-        Validators.min(0.1),
-        Validators.max(100)
-      ]],
-      purchasePrice: [asset.purchasePrice || null, [
-        Validators.min(0)
-      ]]
-    });
+  get typedAssetControls(): AssetFormGroup[] {
+    return this.assets.controls as AssetFormGroup[];
   }
 
-  addAsset(asset: PortfolioAsset = {} as PortfolioAsset): void {
-    this.assets.push(this.createAssetGroup(asset));
+  protected onAssetRemoved(index: number): void {
+    this.assets.removeAt(index);
   }
 
-  removeAsset(index: number): void {
-    if (this.assets.length > 1) {
-      this.assets.removeAt(index);
-    }
-  }
-
-  addMockAssets(): void {
-    // Добавляем несколько моковых активов для демонстрации
-    this.addAsset({ symbol: 'GAZP', quantity: 100, targetPercent: 30, purchasePrice: 175.50 });
-    this.addAsset({ symbol: 'SBER', quantity: 50, targetPercent: 25, purchasePrice: 270.00 });
-    this.addAsset({ symbol: 'BTC', quantity: 0.1, targetPercent: 25, purchasePrice: 4200000 });
-    this.addAsset({ symbol: 'GOLD', quantity: 10, targetPercent: 20, purchasePrice: 6500 });
-  }
-
-  // ========== CALCULATIONS ==========
-  private setupCalculations(): void {
-    // Вычисление общей аллокации
-    this.assets.valueChanges
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(assets => {
-        const total = assets.reduce((sum: number, asset: PortfolioAsset) =>
-          sum + (asset.targetPercent || 0), 0
-        );
-        this.totalAllocation$.next(total);
-      });
-
-    // Вычисление оценочной стоимости
-    this.assets.valueChanges
-      .pipe(
-        takeUntil(this.destroy$),
-        debounceTime(300)
-      )
-      .subscribe(assets => {
-        const totalValue = assets.reduce((sum: number, asset: PortfolioAsset) => {
-          const instrument = MOCK_INSTRUMENTS.find(i => i.symbol === asset.symbol);
-          const currentPrice = instrument?.price || 0;
-          return sum + (asset.quantity || 0) * currentPrice;
-        }, 0);
-        this.estimatedValue$.next(totalValue);
-      });
-  }
-
-  // ========== UI HELPERS ==========
-  getAssetErrors(index: number): boolean {
-    const assetGroup = this.assets.at(index);
-    return assetGroup.invalid && (assetGroup.dirty || assetGroup.touched);
-  }
-
-  getAssetInfo(index: number): Instrument | null {
-    const symbol = this.assets.at(index).get('symbol')?.value;
-    return MOCK_INSTRUMENTS.find(instr => instr.symbol === symbol) || null;
+  protected getAssetInfo(i: number): Instrument {
+    const symbol = this.assets.at(i).controls.symbol?.value;
+    return this.builderStore.getAssetInfo(symbol);
   }
 
   // ========== FORM ACTIONS ==========
-  onSubmit(): void {
-    if (this.portfolioForm.invalid) {
-      // Помечаем все поля как touched чтобы показать ошибки
-      this.markAllAsTouched();
+  protected onSubmit(): void {
+    if (this.portfolioForm().invalid) {
+      // this.markAllAsTouched();
       return;
     }
 
-    const formValue = this.portfolioForm.value;
+    const formValue = this.portfolioForm().value;
     console.log('Portfolio submitted:', formValue);
 
     // Здесь будет HTTP запрос на сохранение
@@ -201,43 +85,18 @@ export class PortfolioBuilderComponent {
     this.resetForm();
   }
 
-  saveAsDraft(): void {
-    const draft = this.portfolioForm.value;
-    localStorage.setItem('portfolio_draft', JSON.stringify(draft));
-    console.log('Draft saved:', draft);
-    alert('Draft saved to local storage!');
+  protected savePortfolio(): void {
+    const formData = this.portfolioForm().value;
+    localStorage.setItem('portfolio_draft', JSON.stringify(formData));
+
+    // this.markAllAsTouched();
   }
 
-  resetForm(): void {
-    // Очищаем массив активов
-    while (this.assets.length !== 0) {
-      this.assets.removeAt(0);
-    }
-
-    // Сбрасываем форму
-    this.portfolioForm.reset({
-      name: 'My Investment Portfolio',
-      description: ''
-    });
-
-    // Добавляем заново моковые активы
-    this.addMockAssets();
-
-    console.log('Form reset');
+  protected addAsset(): void {
+    this.builderStore.addAsset();
   }
 
-  private markAllAsTouched(): void {
-    Object.keys(this.portfolioForm.controls).forEach(key => {
-      const control = this.portfolioForm.get(key);
-      if (control instanceof FormArray) {
-        control.controls.forEach(group => {
-          Object.keys((group as FormGroup).controls).forEach(subKey => {
-            group.get(subKey)?.markAsTouched();
-          });
-        });
-      } else {
-        control?.markAsTouched();
-      }
-    });
+  protected resetForm(): void {
+    this.builderStore.resetForm();
   }
 }

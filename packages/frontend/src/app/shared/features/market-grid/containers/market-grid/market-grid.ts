@@ -13,12 +13,12 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { EFinancialInstrumentCategories, Instrument, FinancialInstrumentKey } from '../../../core/models/financial-instrument';
-import { PriceAnimateDirective } from '../../../lib/directives/price-animate/price-animate';
-import { FavoritesStoreService } from '../../shared/shared-services/favorites-store/favorites-store';
 import { GridConfig } from './data-grid-config';
 import { switchMap } from 'rxjs';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { PriceAnimateDirective } from '../../../../../lib/directives/price-animate/price-animate';
+import { EFinancialInstrumentCategories, FinancialInstrumentKey, Instrument } from '../../../../../core/models/financial-instrument';
+import { FavoritesStoreService } from '../../services/favorites-store/favorites-store';
 
 type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
 
@@ -49,7 +49,7 @@ type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
   templateUrl: './market-grid.html',
   styleUrls: [
     './market-grid.scss',
-    '../../../lib/directives/price-animate/price-animate.scss',
+    '../../../../../lib/directives/price-animate/price-animate.scss',
   ],
 })
 export class MarketGridComponent implements AfterViewInit {

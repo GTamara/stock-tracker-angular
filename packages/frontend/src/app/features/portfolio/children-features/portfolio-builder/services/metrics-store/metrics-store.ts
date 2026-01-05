@@ -3,6 +3,7 @@ import { ComponentStore } from '@ngrx/component-store';
 import { PortfolioStoreService } from '../../../../services/portfolio-store/portfolio-store';
 import { Portfolio, PortfolioAsset } from '../../../../types/types';
 import { Observable } from 'rxjs';
+import { PortfolioFormFactory } from '../portfolio-form-factory/portfolio-form-factory';
 
 type State = {};
 
@@ -12,6 +13,9 @@ const defaultState = {};
 export class MetricsStoreService extends ComponentStore<State> {
 
   private readonly portfolioStore = inject(PortfolioStoreService);
+  // private readonly builderFormService = inject(PortfolioBuilderFormService);
+
+  // private readonly portfolioForm = this.builderFormService.form;
 
   readonly portfolioSelector: Observable<Portfolio | null>
     = this.portfolioStore.portfolioSelector;
@@ -56,4 +60,32 @@ export class MetricsStoreService extends ComponentStore<State> {
     this.metricsSelector,
     assets => assets ? assets.reduce((sum, asset) => sum + asset.quantity, 0) : 0
   )
+
+  //   // ========== CALCULATIONS ==========
+  // private setupCalculations(): void {
+  //   // Вычисление общей аллокации
+  //   this.assets.valueChanges
+  //     .pipe(takeUntil(this.destroy$))
+  //     .subscribe(assets => {
+  //       const total = assets.reduce((sum: number, asset: Partial<PortfolioAsset>) =>
+  //         sum + (asset.targetPercent || 0), 0
+  //       );
+  //       this.totalAllocation$.next(total);
+  //     });
+
+  //   // Вычисление оценочной стоимости
+  //   this.assets.valueChanges
+  //     .pipe(
+  //       takeUntil(this.destroy$),
+  //       debounceTime(300)
+  //     )
+  //     .subscribe(assets => {
+  //       const totalValue = assets.reduce((sum: number, asset: Partial<PortfolioAsset>) => {
+  //         const instrument = MOCK_INSTRUMENTS.find(i => i.symbol === asset.symbol) ?? {} as Instrument;
+  //         const currentPrice = instrument?.price || 0;
+  //         return sum + (asset.quantity || 0) * currentPrice;
+  //       }, 0);
+  //       this.totalValue$.next(totalValue);
+  //     });
+  // }
 }

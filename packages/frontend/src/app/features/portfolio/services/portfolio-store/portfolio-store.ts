@@ -50,5 +50,6 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
   ));
 
   readonly portfolioSelector = this.select((state) => state.portfolio);
+  readonly hasPortfolio = this.select(state => !!state.portfolio);
 
 }

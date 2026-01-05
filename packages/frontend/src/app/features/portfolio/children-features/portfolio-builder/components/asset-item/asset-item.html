@@ -1,0 +1,87 @@
+@let i = index();
+@let asset = assetGroup();
+@let actualInfo = assetActualInfo();
+
+<mat-card
+  [formGroup]="assetGroup()"
+  class="asset-card"
+  [class.error]="hasErrors()"
+>
+  <mat-card-header class="asset-header">
+    <mat-card-title>Asset #{{ i + 1 }}</mat-card-title>
+
+    <button mat-icon-button error-color (click)="removeAsset()" class="remove-button">
+      <mat-icon>delete_forever</mat-icon>
+    </button>
+
+  </mat-card-header>
+
+  <mat-card-content class="asset-content">
+    <div class="asset-fields-grid">
+      <!-- Symbol с автодополнением -->
+      <app-instruments-autocomplete formControlName="symbol"
+        [hasRequiredError]="!!asset.get('symbol')?.hasError('required')"
+      />
+
+      <!-- Количество -->
+      <mat-form-field>
+        <mat-label>Quantity</mat-label>
+        <input matInput formControlName="quantity" type="number" min="0" step="1">
+        <mat-icon matSuffix>numbers</mat-icon>
+        @if (asset.get('quantity')?.hasError('min')) {
+        <mat-error>Minimum 1 unit</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Целевой процент -->
+      <mat-form-field>
+        <mat-label>Target Allocation</mat-label>
+        <input matInput formControlName="targetPercent" type="number" min="0" max="100" step="0.1">
+        <mat-icon matSuffix>percent</mat-icon>
+        @if (asset.get('targetPercent')?.hasError('max')) {
+        <mat-error>Cannot exceed 100%</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Цена покупки (опционально) -->
+      <mat-form-field>
+        <mat-label>Purchase Price</mat-label>
+        <input matInput formControlName="purchasePrice" type="number" min="0" step="0.01">
+        <mat-icon matSuffix>currency_ruble</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <!-- Валидационные ошибки для ассета -->
+    @if (hasErrors()) {
+    <div class="asset-errors">
+      @if (asset.get('targetPercent')?.hasError('min')) {
+      <mat-error>Allocation must be positive</mat-error>
+      }
+      @if (asset.get('symbol')?.hasError('symbolNotFound')) {
+      <mat-error>Instrument not found</mat-error>
+      }
+    </div>
+    }
+
+    <!-- Информация об инструменте -->
+    @if (actualInfo) {
+    <mat-chip-set class="asset-info">
+      @if (actualInfo.price) {
+      <mat-chip neutral-color>
+        Current: {{actualInfo.price | currency:'₽'}}
+      </mat-chip>
+      }
+      @if (actualInfo.change) {
+      <mat-chip tertiary-color>
+        Change: {{actualInfo.change | percent}}
+      </mat-chip>
+      }
+
+      <!-- <mat-chip *ngIf="getAssetInfo(i)?.marketCap">
+                  Market Cap: {{getAssetInfo(i)?.marketCap}}
+                </mat-chip> -->
+    </mat-chip-set>
+    }
+
+  </mat-card-content>
+</mat-card>
