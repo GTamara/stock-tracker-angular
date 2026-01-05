@@ -81,19 +81,4 @@ export class PortfolioFormFactory {
       ]),
     });
   }
-
-  markAllAsTouched(form: FormGroup): void {
-    Object.keys(form.controls).forEach(key => {
-      const control = form.get(key);
-      if (control instanceof FormArray) {
-        control.controls.forEach(group => {
-          Object.keys((group as FormGroup).controls).forEach(subKey => {
-            group.get(subKey)?.markAsTouched();
-          });
-        });
-      } else {
-        control?.markAsTouched();
-      }
-    });
-  }
 }

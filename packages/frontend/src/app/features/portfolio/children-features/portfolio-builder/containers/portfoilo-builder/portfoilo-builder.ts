@@ -1,6 +1,6 @@
-import { AsyncPipe, CommonModule, DecimalPipe } from '@angular/common';
-import { Component, inject, ChangeDetectionStrategy, OnInit } from '@angular/core';
-import { FormArray, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Component, inject, ChangeDetectionStrategy, Signal } from '@angular/core';
+import { FormArray, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
@@ -10,12 +10,12 @@ import { MatInputModule } from '@angular/material/input';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
 import { PortfolioSummaryComponent } from '../../components/portfolio-summary/portfolio-summary';
-import { AssetFormGroup } from '../../services/portfolio-form-factory/portfolio-form-factory';
-import { Instrument } from '../../../../../../core/models/financial-instrument';
+import { AssetFormGroup, PortfolioBuilderForm } from '../../services/portfolio-form-factory/portfolio-form-factory';
 import { AssetItemComponent } from '../../components/asset-item/asset-item';
 import { PortfolioBuilderStoreService } from '../../services/portfolio-builder-store/portfolio-builder-store';
 import { SpinnerComponent } from '../../../../../../lib/ui/spinner/spinner';
 import { TranslocoPipe } from '@ngneat/transloco';
+import { Portfolio } from '../../../../types/types';
 
 @Component({
   selector: 'app-portfolio-builder',
@@ -46,15 +46,14 @@ import { TranslocoPipe } from '@ngneat/transloco';
 })
 export class PortfolioBuilderComponent {
 
-  private readonly builderStore = inject(PortfolioBuilderStoreService)
+  private readonly builderStore = inject(PortfolioBuilderStoreService);
 
-  protected readonly isFormLoaded = this.builderStore.isFormLoaded;
-
-  protected readonly portfolioForm = this.builderStore.portfolioForm;
+  protected readonly isFormLoaded: Signal<boolean> = this.builderStore.isFormLoaded;
+  protected readonly portfolioForm: PortfolioBuilderForm = this.builderStore.portfolioForm;
 
   // ========== GETTERS ==========
   get assets(): FormArray<AssetFormGroup> {
-    return this.portfolioForm().controls.assets;
+    return this.portfolioForm.controls.assets;
   }
 
   get typedAssetControls(): AssetFormGroup[] {
@@ -65,33 +64,31 @@ export class PortfolioBuilderComponent {
     this.assets.removeAt(index);
   }
 
-  protected getAssetInfo(i: number): Instrument {
+  protected getAssetInfo(i: number): number | null {
     const symbol = this.assets.at(i).controls.symbol?.value;
     return this.builderStore.getAssetInfo(symbol);
   }
 
   // ========== FORM ACTIONS ==========
   protected onSubmit(): void {
-    if (this.portfolioForm().invalid) {
-      // this.markAllAsTouched();
-      return;
-    }
-
-    const formValue = this.portfolioForm().value;
-    console.log('Portfolio submitted:', formValue);
-
-    // Здесь будет HTTP запрос на сохранение
-    alert(`Portfolio "${formValue.name}" created successfully!`);
-
-    // Сброс формы после успешного сохранения
-    this.resetForm();
+    this.savePortfolio();
   }
 
   protected savePortfolio(): void {
-    const formData = this.portfolioForm().value;
-    localStorage.setItem('portfolio_draft', JSON.stringify(formData));
+    this.markAllAsTouched();
 
-    // this.markAllAsTouched();
+    if (this.portfolioForm.invalid) {
+      return;
+    }
+    const formData = this.portfolioForm.value;
+    this.builderStore.savePortfolio(formData as Portfolio);
+    console.log('Portfolio submitted:', formData);
+
+  }
+
+  protected savePortfolioAsDraft(): void {
+    const formData = this.portfolioForm.value;
+    localStorage.setItem('portfolio_draft', JSON.stringify(formData));
   }
 
   protected addAsset(): void {
@@ -99,6 +96,28 @@ export class PortfolioBuilderComponent {
   }
 
   protected resetForm(): void {
-    this.builderStore.resetForm();
+    this.builderStore.fillPortfolioFormWithStoredData();
+  }
+
+  markAllAsTouched(): void {
+    const form = this.portfolioForm;
+
+    Object.keys(form.controls).forEach(key => {
+      const control = form.get(key);
+
+      if (control instanceof FormArray) {
+        control.controls.forEach(group => {
+          Object.keys((group as FormGroup).controls).forEach(subKey => {
+            group.get(subKey)?.markAsTouched();
+          });
+        });
+      } else {
+        control?.markAsTouched();
+      }
+    });
+  }
+
+  trackByAsset(assetGroup: AssetFormGroup): string {
+    return assetGroup.controls.symbol.value;
   }
 }

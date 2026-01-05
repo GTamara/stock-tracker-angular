@@ -4,6 +4,12 @@ import { Portfolio } from '../../../portfolio/types/types';
 import { Observable, of } from 'rxjs';
 import { MOCK_PORTFOLIO_ASSETS } from '../../../portfolio/types/mock-data';
 
+type PortfolioResponse = {
+  portfolio: Portfolio,
+  success: boolean,
+  error?: string,
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -15,19 +21,19 @@ export class PortfolioApiService {
     this.httpClient.post('/api/portfolio', portfolio);
   }
 
-  updatePortfolio(portfolio: Partial<Portfolio>) {
-    this.httpClient.put('/api/portfolio', portfolio);
+  savePortfolio(portfolio: Portfolio): Observable<PortfolioResponse> {
+    return this.httpClient.put<PortfolioResponse>('/api/portfolio', portfolio);
   }
 
-  getPortfolio(): Observable<Portfolio> {
-    // return this.httpClient.get<Portfolio>('/api/portfolio');
-    return of({
-      id: '1',
-      name: 'My Portfolio',
-      description: 'This is my portfolio',
-      createdAt: new Date(),
-      assets: MOCK_PORTFOLIO_ASSETS,
-    });
+  getPortfolio(): Observable<PortfolioResponse> {
+    return this.httpClient.get<PortfolioResponse>('/api/portfolio');
+    // return of({
+    //   id: '1',
+    //   name: 'My Portfolio',
+    //   description: 'This is my portfolio',
+    //   createdAt: new Date(),
+    //   assets: MOCK_PORTFOLIO_ASSETS,
+    // });
   }
 }
 

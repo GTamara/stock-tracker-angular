@@ -35,14 +35,9 @@ export class AssetItemComponent {
 
   assetGroup: InputSignal<AssetFormGroup> = input.required<AssetFormGroup>();
   index: InputSignal<number> = input.required<number>();
-  assetActualInfo: InputSignal<Instrument> = input.required<Instrument>();
+  assetActualPrice: InputSignal<number | null> = input.required<number | null>();
 
   assetRemoved = output<void>();
-
-  // getAssetInfo(index: number): Instrument | null {
-  //   const symbol = this.assetsArray().at(index).get('symbol')?.value;
-  //   return MOCK_INSTRUMENTS.find(instr => instr.symbol === symbol) || null;
-  // }
 
   removeAsset(): void {
     this.assetRemoved.emit();

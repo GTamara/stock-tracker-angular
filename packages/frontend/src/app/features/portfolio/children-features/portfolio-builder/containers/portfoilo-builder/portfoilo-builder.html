@@ -1,5 +1,4 @@
-@let form = portfolioForm();
-
+@let form = portfolioForm;
 <div class="portfolio-builder-container">
   <h2 class="main-title">
     <mat-icon primary-color class="title-icon">pie_chart</mat-icon>
@@ -61,11 +60,11 @@
         </div>
          }
 
-        @for (asset of typedAssetControls; track $index; let i = $index) {
+        @for (asset of typedAssetControls; track trackByAsset(asset); let i = $index) {
           <app-asset-item
             [assetGroup]="asset"
             [index]="i"
-            [assetActualInfo]="getAssetInfo(i)"
+            [assetActualPrice]="getAssetInfo(i)"
             (assetRemoved)="onAssetRemoved(i)"
           />
         }
@@ -86,11 +85,11 @@
       </button>
 
       <div class="action-buttons">
-        <button mat-stroked-button type="button" (click)="savePortfolio()">
-          <mat-icon>save</mat-icon>
+        <button mat-stroked-button type="submit">
+          <mat-icon>schedule</mat-icon>
           Save as Draft
         </button>
-        <button mat-stroked-button type="button" (click)="savePortfolio()">
+        <button mat-stroked-button accent-color type="button" (click)="savePortfolio()">
           <mat-icon>save</mat-icon>
           Save
         </button>

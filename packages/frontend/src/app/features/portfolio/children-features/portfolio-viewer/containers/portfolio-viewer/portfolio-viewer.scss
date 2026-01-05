@@ -263,30 +263,6 @@ $segmentColors: var(--mat-sys-primary), var(--mat-sys-secondary),
       }
     }
 
-    // .donut-chart {
-
-    //   // Используем встроенные цвета Material напрямую
-    //   .donut-segment:nth-child(1) {
-    //     --segment-color: var(--mat-sys-primary);
-    //   }
-
-    //   .donut-segment:nth-child(2) {
-    //     --segment-color: var(--mat-sys-secondary);
-    //   }
-
-    //   .donut-segment:nth-child(3) {
-    //     --segment-color: var(--mat-sys-tertiary);
-    //   }
-
-    //   .donut-segment:nth-child(4) {
-    //     --segment-color: var(--mat-sys-warning);
-    //   }
-
-    //   .donut-segment:nth-child(5) {
-    //     --segment-color: var(--mat-sys-error);
-    //   }
-    // }
-
     .chart-legend {
       flex: 1;
       display: flex;

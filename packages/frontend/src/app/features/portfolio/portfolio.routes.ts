@@ -4,7 +4,6 @@ import { PortfolioViewerComponent } from './children-features/portfolio-viewer/c
 import { PortfolioBuilderComponent } from './children-features/portfolio-builder/containers/portfoilo-builder/portfoilo-builder';
 import { PortfolioStoreService } from './services/portfolio-store/portfolio-store';
 import { PortfolioApiService } from './services/portfolio-api/portfolio-api';
-import { MetricsStoreService } from './children-features/portfolio-builder/services/metrics-store/metrics-store';
 import { PortfolioFormFactory } from './children-features/portfolio-builder/services/portfolio-form-factory/portfolio-form-factory';
 import { PortfolioBuilderStoreService } from './children-features/portfolio-builder/services/portfolio-builder-store/portfolio-builder-store';
 
@@ -16,7 +15,6 @@ export const PORTFOLIO_ROUTES: Routes = [
       PortfolioApiService,
       // PortfolioBuilderFormService,
       PortfolioStoreService,
-      MetricsStoreService,
       // PortfolioBuilderStoreService,
       {
         provide: 'DEBUG',

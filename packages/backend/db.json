@@ -39,6 +39,51 @@
           "FXUS"
         ]
       },
+      "portfolio": {
+        "id": "portfolio_1767627013155",
+        "name": "My Portfolio",
+        "description": "This is my portfolio",
+        "assets": [
+          {
+            "symbol": "GAZP",
+            "quantity": 100,
+            "targetPercent": 5,
+            "purchasePrice": 175.5
+          },
+          {
+            "symbol": "SBER",
+            "quantity": 50,
+            "targetPercent": 15,
+            "purchasePrice": 270
+          },
+          {
+            "symbol": "YNDX",
+            "quantity": 10,
+            "targetPercent": 30,
+            "purchasePrice": 2850.75
+          },
+          {
+            "symbol": "BTC",
+            "quantity": 1,
+            "targetPercent": 20,
+            "purchasePrice": 42000
+          },
+          {
+            "symbol": "GOLD",
+            "quantity": 10,
+            "targetPercent": 20,
+            "purchasePrice": 6500
+          },
+          {
+            "symbol": "RTSI",
+            "quantity": 10,
+            "targetPercent": 10,
+            "purchasePrice": 10
+          }
+        ],
+        "updatedAt": "2026-01-05T19:02:37.430Z",
+        "createdAt": "2026-01-05T15:30:13.155Z"
+      },
       "subscriptions": {},
       "createdAt": "2025-12-22T08:06:09.254Z"
     }

@@ -5,6 +5,8 @@ import { Portfolio, PortfolioAsset } from '../../../../types/types';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MOCK_INSTRUMENTS } from '../../../../types/mock-data';
 import { getPortfolioData } from '../../../../types/defaulit-portfolio-data';
+import { InstrumentWithCategory } from '../../../../../../core/models/financial-instrument';
+import { distinctUntilChanged, startWith, tap } from 'rxjs';
 
 @Injectable()
 export class PortfolioBuilderStoreService {
@@ -12,21 +14,28 @@ export class PortfolioBuilderStoreService {
   private readonly formService = inject(PortfolioFormFactory);
   private readonly portfolioStore = inject(PortfolioStoreService);
 
+  readonly portfolioForm: PortfolioBuilderForm = this.formService.createPortfolioBuilderForm(
+    getPortfolioData()
+  );
+
   private readonly portfolioSource$ = this.portfolioStore.portfolioSelector;
   readonly portfolioSource = toSignal(this.portfolioSource$, { initialValue: null });
 
-  readonly portfolioForm = computed<PortfolioBuilderForm>(() => {
-    let data: Portfolio | null = this.portfolioSource();
-
-    if (!data) {
-      data = getPortfolioData();
-    }
-    return this.formService.createPortfolioBuilderForm(data);
-  })
-// : Signal<PortfolioAsset[]>
-  readonly assets = computed(() =>
-    this.portfolioForm().controls.assets.value
+  private readonly formValue$ = this.portfolioForm.valueChanges.pipe(
+    startWith(this.portfolioForm.value),
+    distinctUntilChanged((prev, curr) =>
+      JSON.stringify(prev) === JSON.stringify(curr)
+    ),
   );
+  readonly formValue = toSignal(this.formValue$, { initialValue: null });
+
+  constructor() {
+    const fillPortfolioFormWithStoredData = effect(() => {
+      this.fillPortfolioFormWithStoredData();
+    });
+  }
+
+  readonly assets = computed(() => this.formValue()?.assets ?? []);
 
   readonly isFormLoaded = computed(() => !!this.portfolioSource());
   readonly hasPortfolio = this.portfolioStore.hasPortfolio;
@@ -57,23 +66,39 @@ export class PortfolioBuilderStoreService {
     return assets.reduce((sum, asset) => sum + (asset.quantity ?? 0), 0);
   });
 
-  resetForm(): void {
-    // this.fillPortfolioForm();
+  fillPortfolioFormWithStoredData(): void {
+    const data = this.portfolioSource();
+    if (data) {
+      this.fillPortfolioForm(data);
+    }
   }
 
   addAsset(asset: PortfolioAsset = {} as PortfolioAsset): void {
-    const assetsFormArray = this.portfolioForm().controls.assets;
+    const assetsFormArray = this.portfolioForm.controls.assets;
     this.formService.addAsset(assetsFormArray, asset);
   }
 
   getAssetInfo(symbol: string) {
-    const instrument = MOCK_INSTRUMENTS.find(i => i.symbol === symbol);
+    const instrument: InstrumentWithCategory | undefined = MOCK_INSTRUMENTS.find(i => i.symbol === symbol);
     if (!instrument) {
-      throw new Error(`Can't find instrument for ${symbol}`);
-      // console.error(`Can't find instrument for ${symbol}`);
+      return null;
     } else {
-      return instrument;
+      return instrument.price;
 
     }
   }
+
+  fillPortfolioForm(data: Portfolio) {
+    this.portfolioForm.patchValue({
+      name: data?.name,
+      description: data?.description,
+    });
+    this.portfolioForm.controls.assets.clear();
+    data?.assets.forEach((asset) => this.addAsset(asset));
+  }
+
+  savePortfolio(portfoilo: Portfolio): void {
+    this.portfolioStore.savePortfolio(portfoilo);
+  }
+
 }

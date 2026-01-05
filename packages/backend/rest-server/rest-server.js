@@ -76,7 +76,7 @@ export function createRestServer() {
         if (
             user.favorites[category] === 'all' || user.favorites[category].indexOf(symbol) > -1
         ) {
-            res.json({ 
+            res.json({
                 success: true,
                 message: `Symbol ${category} -> ${symbol} is already marked as favorite. Subscribed symbols: ${user.favorites[category]}`,
             });
@@ -107,7 +107,7 @@ export function createRestServer() {
         }
 
         res.setHeader('Content-Type', 'application/json');
-        res.json({ 
+        res.json({
             success: true,
             deletedSymbolDescriptor: {
                 category,
@@ -130,10 +130,10 @@ export function createRestServer() {
         user.favorites[category] = [];
 
         await writeDatabase(req.db);
-        
+
         res.setHeader('Content-Type', 'application/json');
 
-        return res.json({ 
+        return res.json({
             success: true,
             deletedCategory: {
                 category,
@@ -144,6 +144,68 @@ export function createRestServer() {
 
     app.get('/api/health', (req, res) => {
         res.json({ status: 'OK', timestamp: new Date().toISOString() });
+    });
+
+    // PUT /api/portfolio - сохранить/обновить портфолио
+    app.put('/api/portfolio', async (req, res) => {
+        const portfolioData = req.body;
+        const user = req.db.users[req.userId];
+
+        // Валидация
+        if (!portfolioData.name || !portfolioData.assets) {
+            return res.status(400).json({
+                error: 'Missing required fields: name and assets are required'
+            });
+        }
+
+        // Проверка суммы процентов
+        const totalPercent = portfolioData.assets.reduce((sum, asset) =>
+            sum + (asset.targetPercent || 0), 0
+        );
+
+        if (Math.abs(totalPercent - 100) > 0.01) {
+            return res.status(400).json({
+                error: `Total allocation must be 100% (currently ${totalPercent.toFixed(2)}%)`
+            });
+        }
+
+        const now = new Date().toISOString();
+
+        // Сохраняем портфолио
+        user.portfolio = {
+            id: user.portfolio?.id || `portfolio_${Date.now()}`,
+            ...portfolioData,
+            updatedAt: now,
+            createdAt: user.portfolio?.createdAt || now
+        };
+
+        await writeDatabase(req.db);
+
+        res.json({
+            success: true,
+            portfolio: user.portfolio,
+            message: `Portfolio "${portfolioData.name}" saved successfully`
+        });
+    });
+
+    // GET /api/portfolio - получить портфолио
+    app.get('/api/portfolio', (req, res) => {
+        const user = req.db.users[req.userId];
+
+        // Если нет портфолио, создаем дефолтное
+        if (!user.portfolio) {
+            const response = {
+                portfolio: null,
+                message: 'No portfolio found',
+                success: true,
+            };
+            return res.json(response);
+        }
+
+        res.json({
+            success: true,
+            portfolio: user.portfolio,
+        });
     });
 
     return app;

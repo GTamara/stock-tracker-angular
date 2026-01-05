@@ -6,8 +6,8 @@
   "portfolio": {
     "potfolioAssets": "Portfolio Assets",
     "summary": {
-      "portfolioSummary": "Сводная информация",
-      "allocationDistribution": "Распределение активов"
+      "portfolioSummary": "Portfolio Summary",
+      "allocationDistribution": "Allocation Distribution"
     }
   }
 }

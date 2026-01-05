@@ -1,6 +1,6 @@
 @let i = index();
 @let asset = assetGroup();
-@let actualInfo = assetActualInfo();
+@let actualPrice = assetActualPrice();
 
 <mat-card
   [formGroup]="assetGroup()"
@@ -28,7 +28,7 @@
         <mat-label>Quantity</mat-label>
         <input matInput formControlName="quantity" type="number" min="0" step="1">
         <mat-icon matSuffix>numbers</mat-icon>
-        @if (asset.get('quantity')?.hasError('min')) {
+        @if (asset.controls.quantity.hasError('min')) {
         <mat-error>Minimum 1 unit</mat-error>
         }
       </mat-form-field>
@@ -38,7 +38,7 @@
         <mat-label>Target Allocation</mat-label>
         <input matInput formControlName="targetPercent" type="number" min="0" max="100" step="0.1">
         <mat-icon matSuffix>percent</mat-icon>
-        @if (asset.get('targetPercent')?.hasError('max')) {
+        @if (asset.controls.targetPercent.hasError('max')) {
         <mat-error>Cannot exceed 100%</mat-error>
         }
       </mat-form-field>
@@ -64,16 +64,21 @@
     }
 
     <!-- Информация об инструменте -->
-    @if (actualInfo) {
+    @if (actualPrice) {
     <mat-chip-set class="asset-info">
-      @if (actualInfo.price) {
+      @if (actualPrice) {
       <mat-chip neutral-color>
-        Current: {{actualInfo.price | currency:'₽'}}
+        Current: {{actualPrice | currency:'₽'}}
       </mat-chip>
       }
-      @if (actualInfo.change) {
-      <mat-chip tertiary-color>
-        Change: {{actualInfo.change | percent}}
+      @if (actualPrice) {
+        @let change = ((actualPrice - asset.controls.purchasePrice.value) / asset.controls.purchasePrice.value);
+      <mat-chip
+        [attr.primary-color]="change > 0 ? '' : null"
+        [attr.error-color]="change < 0 ? '' : null"
+        [attr.tertiary-color]="change === 0 ? '' : null"
+      >
+        Change: {{(actualPrice - asset.controls.purchasePrice.value) / asset.controls.purchasePrice.value | percent}}
       </mat-chip>
       }
 

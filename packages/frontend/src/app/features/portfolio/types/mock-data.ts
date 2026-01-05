@@ -70,7 +70,7 @@ export const MOCK_INSTRUMENTS: InstrumentWithCategory[] = [
   {
     symbol: 'GOLD',
     name: 'Gold',
-    [ALL_FI_KEYS.PRICE]: 6500,
+    [ALL_FI_KEYS.PRICE]: 6400,
     change: 0.008,
     [ALL_FI_KEYS.CATEGORY]: EFinancialInstrumentCategories.COMMODITIES,
   },

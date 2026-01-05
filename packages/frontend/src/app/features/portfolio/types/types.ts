@@ -7,10 +7,10 @@ export interface PortfolioAsset {
 }
 
 export type Portfolio = {
-  id: string;
+  id?: string;
   name: string;
   description: string;
-  createdAt: Date;
+  createdAt?: Date;
   assets: PortfolioAsset[];
 }
 

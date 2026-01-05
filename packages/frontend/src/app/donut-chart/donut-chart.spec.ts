@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AssetsList } from './assets-list';
+import { DonutChart } from './donut-chart';
 
-describe('AssetsList', () => {
-  let component: AssetsList;
-  let fixture: ComponentFixture<AssetsList>;
+describe('DonutChart', () => {
+  let component: DonutChart;
+  let fixture: ComponentFixture<DonutChart>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AssetsList]
+      imports: [DonutChart]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AssetsList);
+    fixture = TestBed.createComponent(DonutChart);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
