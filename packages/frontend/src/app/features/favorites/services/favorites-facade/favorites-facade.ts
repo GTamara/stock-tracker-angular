@@ -3,10 +3,10 @@ import { PriceWebSocketService } from '../../../../core/services/websocket/price
 import { ComponentStore } from '@ngrx/component-store';
 import { Observable, switchMap, tap } from 'rxjs';
 import { EFinancialInstrumentCategories } from '../../../../core/models/financial-instrument';
-import { FavoritesApiService } from '../../../shared/shared-services/favorites-api/favorites-api';
 import { convertObjectToMap } from '../../../../lib/utils/helper-functions/convert-object-to-map';
 import { All } from '../../../../core/models/types';
 import { ToastService } from '../../../../core/toast/toast.service';
+import { FavoritesApiService } from '../../../../shared/features/market-grid/services/favorites-api/favorites-api';
 
 @Injectable()
 export class FavoritesFacadeService extends ComponentStore<{}> {

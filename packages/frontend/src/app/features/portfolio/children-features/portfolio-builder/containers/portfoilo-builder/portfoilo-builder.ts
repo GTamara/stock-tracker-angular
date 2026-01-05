@@ -15,6 +15,7 @@ import { Instrument } from '../../../../../../core/models/financial-instrument';
 import { AssetItemComponent } from '../../components/asset-item/asset-item';
 import { PortfolioBuilderStoreService } from '../../services/portfolio-builder-store/portfolio-builder-store';
 import { SpinnerComponent } from '../../../../../../lib/ui/spinner/spinner';
+import { TranslocoPipe } from '@ngneat/transloco';
 
 @Component({
   selector: 'app-portfolio-builder',
@@ -25,6 +26,7 @@ import { SpinnerComponent } from '../../../../../../lib/ui/spinner/spinner';
 
     CommonModule,
     ReactiveFormsModule,
+    TranslocoPipe,
 
     MatCardModule,
     MatIconModule,

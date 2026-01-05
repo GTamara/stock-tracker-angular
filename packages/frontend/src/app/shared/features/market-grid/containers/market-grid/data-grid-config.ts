@@ -1,4 +1,4 @@
-import { ALL_FI_KEYS, EFinancialInstrumentCategories, FinancialInstrumentKey, isFinancialInstrumentKeyGuard } from '../../../core/models/financial-instrument';
+import { ALL_FI_KEYS, EFinancialInstrumentCategories, FinancialInstrumentKey, isFinancialInstrumentKeyGuard } from '../../../../../core/models/financial-instrument';
 
 const COLUMN_SETS = {
   [EFinancialInstrumentCategories.BONDS]: [

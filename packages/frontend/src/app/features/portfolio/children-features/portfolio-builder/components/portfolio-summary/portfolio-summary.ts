@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { AllocationChartComponent } from '../allocation-chart/allocation-chart';
 import { MetricsGridComponent } from '../metrics-grid/metrics-grid';
+import { TranslocoPipe } from '@ngneat/transloco';
 
 
 @Component({
@@ -20,6 +21,7 @@ import { MetricsGridComponent } from '../metrics-grid/metrics-grid';
 
     CommonModule,
     ReactiveFormsModule,
+    TranslocoPipe,
 
     MatCardModule,
     MatIconModule,

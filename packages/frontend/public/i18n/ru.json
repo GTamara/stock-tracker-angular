@@ -2,5 +2,12 @@
   "menu": {
     "settings": "Настройки",
     "board": "Tasks Board"
+  },
+  "portfolio": {
+    "potfolioAssets": "Список активов",
+    "summary": {
+      "portfolioSummary": "Сводная информация",
+      "allocationDistribution": "Allocation Distribution"
+    }
   }
 }

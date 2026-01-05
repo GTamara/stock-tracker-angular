@@ -42,7 +42,7 @@
       <div class="section-header">
         <h3 class="section-title">
           <mat-icon>list_alt</mat-icon>
-          Portfolio Assets
+          {{ 'portfolio.potfolioAssets' | transloco }}
         </h3>
         <button mat-raised-button color="primary" type="button"
                 (click)="addAsset()" class="add-button">
@@ -60,7 +60,7 @@
           <p>No assets added yet. Click "Add Asset" to start building your portfolio.</p>
         </div>
          }
-        Список активов
+
         @for (asset of typedAssetControls; track $index; let i = $index) {
           <app-asset-item
             [assetGroup]="asset"

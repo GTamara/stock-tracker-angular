@@ -1,9 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { EFinancialInstrumentCategories } from '../../../../core/models/financial-instrument';
-import { DeleteSymbolResponse, InstrumentDescriptor } from '../../../favorites/types/types';
-
+import { EFinancialInstrumentCategories } from '../../../../../core/models/financial-instrument';
+import { DeleteSymbolResponse, InstrumentDescriptor } from '../../../../../features/favorites/types/types';
 @Injectable({
   providedIn: 'root',
 })

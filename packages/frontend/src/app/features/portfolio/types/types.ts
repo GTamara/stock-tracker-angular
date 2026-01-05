@@ -19,12 +19,6 @@ export interface PortfolioForm {
   description: string;
   assets: PortfolioAsset[];
 }
-
-export interface ChartAsset {
-  symbol: string;
-  targetPercent: number;
-}
-
 export interface Metric {
   label: string;
   value: string | number;
