@@ -2,7 +2,7 @@ import { Component, inject, input, Signal } from '@angular/core';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { AsyncPipe, DecimalPipe } from '@angular/common';
 import { PortfolioAsset } from '../../../../types/types';
-import { SEGMENT_COLORS } from '../../../../types/segment-colors';
+import { SEGMENT_COLORS } from '../../../../../../shared/constants/segment-colors';
 import { PortfolioBuilderStoreService } from '../../services/portfolio-builder-store/portfolio-builder-store';
 import { TranslocoPipe } from '@ngneat/transloco';
 

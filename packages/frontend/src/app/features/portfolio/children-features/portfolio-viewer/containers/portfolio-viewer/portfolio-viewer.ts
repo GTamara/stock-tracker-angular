@@ -1,5 +1,5 @@
 import { CurrencyPipe, DatePipe, DecimalPipe, formatCurrency, PercentPipe } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, Signal, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
@@ -9,7 +9,9 @@ import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { SEGMENT_COLORS } from '../../../../types/segment-colors';
+import { SEGMENT_COLORS } from '../../../../../../shared/constants/segment-colors';
+import { DonutChartComponent } from '../../../../../../lib/ui/donut-chart/donut-chart';
+import { PortfoloViewerDataService } from '../../services/portfolio-viewer-data/portfolio-viewer-data';
 
 interface PortfolioAsset {
   symbol: string;
@@ -29,6 +31,8 @@ interface Portfolio {
 @Component({
   selector: 'app-portfolio-viewer',
   imports: [
+    DonutChartComponent,
+
     DatePipe,
     // AsyncPipe,
     DecimalPipe,
@@ -46,10 +50,25 @@ interface Portfolio {
     MatButtonModule,
     MatMenuTrigger,
   ],
+  providers: [PortfoloViewerDataService],
   templateUrl: './portfolio-viewer.html',
   styleUrl: './portfolio-viewer.scss',
 })
 export class PortfolioViewerComponent {
+
+  private readonly dataService = inject(PortfoloViewerDataService);
+
+  protected readonly hasPortfolio: Signal<boolean> = this.dataService.hasPortfolio;
+  protected readonly assets: Signal<PortfolioAsset[]> = this.dataService.assets;
+
+  protected readonly donutChartSource = computed(() => {
+    const assets = this.assets();
+
+    return assets.map((asset) => ({
+      symbol: asset.symbol,
+      percent: asset.targetPercent
+    }));
+  });
 
   // Моковые данные для отображения
   portfolio = signal<Portfolio>({
@@ -76,10 +95,6 @@ export class PortfolioViewerComponent {
       const price = prices[asset.symbol] || 0;
       return total + (asset.quantity * price);
     }, 0);
-  });
-
-  totalAllocation = computed(() => {
-    return this.portfolio().assets.reduce((sum, asset) => sum + asset.targetPercent, 0);
   });
 
   dailyChange = computed(() => {
@@ -110,7 +125,7 @@ export class PortfolioViewerComponent {
     return Math.min(100, riskyAssets * 25);
   });
 
-metrics = computed(() => {
+  metrics = computed(() => {
     const dailyPL = this.totalValue() * this.dailyChange();
 
     return [
@@ -131,7 +146,7 @@ metrics = computed(() => {
         icon: 'diversity',
         label: 'Diversification',
         value: this.diversificationScore() + '/10',
-        color: 'tertiary-color'
+        color: '--mat-sys-surface-variant'
       },
       {
         icon: 'trending_up',
@@ -143,7 +158,7 @@ metrics = computed(() => {
     ];
   });
 
-  diversificationScore () {return 0}
+  diversificationScore() { return 0 }
 
   // UI состояния
   selectedAsset = signal<string | null>(null);
@@ -207,10 +222,6 @@ metrics = computed(() => {
     return 'var(--mat-sys-primary)';
   }
 
-  getAssetTooltip(asset: PortfolioAsset): string {
-    return `${asset.symbol}: ${asset.targetPercent}% of portfolio`;
-  }
-
   // Обработчики действий
   onEdit(): void {
     console.log('Edit portfolio:', this.portfolio().id);
@@ -254,4 +265,8 @@ metrics = computed(() => {
   getPerformanceClass(): string {
     return this.dailyChange() >= 0 ? 'positive-chip' : 'negative-chip';
   }
+
+  totalAllocation = computed(() => {
+    return this.portfolio().assets.reduce((sum, asset) => sum + asset.targetPercent, 0);
+  });
 }

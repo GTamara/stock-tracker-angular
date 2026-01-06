@@ -51,8 +51,8 @@
   }
 
   &.warning {
-    background: var(--mat-sys-warning-container);
-    color: var(--mat-sys-on-warning-container);
+    background: var(--mat-sys-surface-variant);
+    color: var(--mat-sys-on-surface-variant);
   }
 
   &.error {

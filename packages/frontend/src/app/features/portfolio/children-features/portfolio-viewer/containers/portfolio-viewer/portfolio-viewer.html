@@ -1,9 +1,7 @@
-<!-- portfolio-viewer.component.html -->
 @let p = portfolio();
 
-<mat-card class="portfolio-viewer mat-elevation-z4">
-  <!-- Хедер портфеля -->
-  <mat-card-header class="portfolio-header">
+<mat-card class="portfolio-viewer">
+  <mat-card-header class="portfolio-header card-bg">
     <div class="header-content">
       <div class="portfolio-title-group">
         <mat-card-title>
@@ -25,7 +23,9 @@
           </mat-chip>
         </div>
       </div>
-
+    </div>
+  </mat-card-header>
+  <mat-card-content class="portfolio-content">
       <div class="header-actions">
         <button mat-icon-button [matMenuTriggerFor]="portfolioMenu" aria-label="Portfolio menu">
           <mat-icon>more_vert</mat-icon>
@@ -47,20 +47,17 @@
           </button>
         </mat-menu>
       </div>
-    </div>
-  </mat-card-header>
 
-  <mat-divider class="divider"></mat-divider>
+  </mat-card-content>
+</mat-card>
 
-  <!-- Основной контент -->
-  <mat-card-content class="portfolio-content">
-    <!-- Key Metrics Cards -->
+    <!-- Metrics Cards -->
     <div class="metrics-grid">
       @for (metric of metrics(); track metric.label) {
       <mat-card class="metric-card" appearance="outlined">
         <mat-card-content>
           <div class="metric-icon {{metric.color}}">
-            <mat-icon>{{metric.icon}}</mat-icon>
+            <mat-icon primary-color>{{metric.icon}}</mat-icon>
           </div>
           <div class="metric-data">
             <div class="metric-value">{{metric.value}}</div>
@@ -76,43 +73,15 @@
       </mat-card>
       }
     </div>
+     <mat-divider class="divider"></mat-divider>
 
     <!-- Allocation Chart -->
     <div class="allocation-section">
       <h3 class="section-title">
-        <mat-icon tertiary-color>donut_large</mat-icon>
+        <mat-icon primary-color>donut_large</mat-icon>
         Asset Allocation
       </h3>
-
-      <div class="chart-container">
-        <div class="donut-chart">
-          @for (asset of p?.assets || []; track asset.symbol; let i = $index) {
-          <div class="donut-segment" [style.--segment-percent]="asset.targetPercent" [style.--segment-index]="i"
-            [style.--segment-color]="SEGMENT_COLOTS[i % SEGMENT_COLOTS.length]" [matTooltip]="getAssetTooltip(asset)"
-          >
-            @if (asset.targetPercent > 8) {
-            <span class="segment-label">
-              {{asset.targetPercent | number:'1.0-0'}}%
-            </span>
-            }
-          </div>
-          }
-          <div class="donut-center">
-            <div class="center-value">{{totalAllocation() | number:'1.0-0'}}%</div>
-            <div class="center-label">Allocated</div>
-          </div>
-        </div>
-
-        <div class="chart-legend">
-          @for (asset of p?.assets || []; track asset.symbol; let i = $index) {
-          <div class="legend-item">
-            <span class="legend-color" [style.background]="SEGMENT_COLOTS[i % SEGMENT_COLOTS.length]"></span>
-            <span class="legend-symbol">{{asset.symbol}}</span>
-            <span class="legend-percent">{{asset.targetPercent | number:'1.1-1'}}%</span>
-          </div>
-          }
-        </div>
-      </div>
+      <app-donut-chart [sourceChartData]="donutChartSource()" />
     </div>
 
     <!-- Assets Table -->
@@ -302,17 +271,16 @@
       </div>
     </div>
     }
-  </mat-card-content>
 
   <!-- Footer Actions -->
   @if (p?.assets && p.assets.length > 0) {
   <mat-card-actions class="portfolio-actions">
     <div class="actions-left">
-      <button mat-stroked-button (click)="exportToCsv()">
+      <button matButton="outlined" (click)="exportToCsv()">
         <mat-icon>download</mat-icon>
         Export CSV
       </button>
-      <button mat-stroked-button (click)="sharePortfolio()">
+      <button matButton="outlined" (click)="sharePortfolio()">
         <mat-icon>share</mat-icon>
         Share
       </button>
@@ -329,4 +297,4 @@
     </div>
   </mat-card-actions>
   }
-</mat-card>
+

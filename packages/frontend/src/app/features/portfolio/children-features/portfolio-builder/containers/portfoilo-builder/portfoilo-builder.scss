@@ -1,14 +1,12 @@
 @use "sass:list";
 
 :host {
+  position: relative;
   display: block;
   position: relative;
-}
 
-.portfolio-builder-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px;
 
   .main-title {
     margin: 0;
@@ -76,18 +74,14 @@ mat-hint {
   }
 }
 
-
+.btn-icon {
+  margin-right: 4px;
+}
 
 .section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-.add-button {
-  mat-icon {
-    margin-right: 4px;
-  }
 }
 
 .full-width {
@@ -125,23 +119,11 @@ mat-hint {
 
 .reset-btn {
   color: var(--mat-sys-on-surface-variant);
-
-  mat-icon {
-    margin-right: 4px;
-  }
 }
 
 .action-buttons {
   display: flex;
   gap: 12px;
-}
-
-.submit-btn {
-  padding: 0 24px;
-
-  mat-icon {
-    margin-right: 8px;
-  }
 }
 
 .global-errors {

@@ -39,11 +39,6 @@ export const routes: Routes = [
       .then(m => m.PortfolioBuilderComponent),
   },
   {
-    path: ERoute.PORTFOLIO_VIEWER,
-    loadComponent: () => import('../features/portfolio/children-features/portfolio-viewer/containers/portfolio-viewer/portfolio-viewer')
-      .then(m => m.PortfolioViewerComponent),
-  },
-  {
     path: ERoute.PORTFOLIO,
     loadChildren: () => import('../features/portfolio/portfolio.routes')
       .then(m => m.PORTFOLIO_ROUTES),

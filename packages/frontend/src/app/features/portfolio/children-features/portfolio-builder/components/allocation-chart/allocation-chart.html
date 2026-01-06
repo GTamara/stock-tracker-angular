@@ -16,12 +16,10 @@
   }
 </div>
 
-<!-- Легенда -->
 @if (showLegend()) {
 <div class="chart-legend">
   @for (asset of assets; track asset.symbol; let i = $index) {
   <div class="legend-item">
-    <!-- {{asset.targetPercent}} -->
     <span class="legend-color" [style.background]="getSegmentColor(i)"></span>
     <span class="legend-symbol">{{ asset.symbol }}</span>
     <!-- <span class="legend-percent">

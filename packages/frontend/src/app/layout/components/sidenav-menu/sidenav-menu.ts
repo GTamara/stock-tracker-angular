@@ -55,7 +55,7 @@ export class SidenavMenuComponent {
       exact: true
     },
     {
-      route: ERoute.PORTFOLIO_VIEWER,
+      route: ERoute.PORTFOLIO,
       title: 'Portfolio Viewer',
       icon: 'donut_large',
       exact: true

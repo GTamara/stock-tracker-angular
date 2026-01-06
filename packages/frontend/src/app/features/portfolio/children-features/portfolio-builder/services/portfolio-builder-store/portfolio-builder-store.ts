@@ -19,7 +19,7 @@ export class PortfolioBuilderStoreService {
   );
 
   private readonly portfolioSource$ = this.portfolioStore.portfolioSelector;
-  readonly portfolioSource = toSignal(this.portfolioSource$, { initialValue: null });
+  private readonly portfolioSource = toSignal(this.portfolioSource$, { initialValue: null });
 
   private readonly formValue$ = this.portfolioForm.valueChanges.pipe(
     startWith(this.portfolioForm.value),

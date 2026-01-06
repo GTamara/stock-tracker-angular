@@ -1,0 +1,118 @@
+.chart-container {
+  display: flex;
+  gap: 80px;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.donut-chart {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  border-radius: 50%;
+
+  .donut-segment {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+
+    // Создаем каждый сегмент с помощью conic-gradient
+    background: conic-gradient(
+      transparent calc(var(--segment-start) * 1deg),
+      var(--segment-color) calc(var(--segment-start) * 1deg) calc(var(--segment-end) * 1deg),
+      transparent calc(var(--segment-end) * 1deg)
+    );
+
+    // Маска для создания эффекта пончика
+    mask: radial-gradient(circle, transparent 35%, black 36%);
+    -webkit-mask: radial-gradient(circle, transparent 35%, black 36%);
+
+    .segment-label {
+      position: absolute;
+      top: 50%;
+      left: 70%;
+      transform: translate(-50%, -50%) rotate(calc((var(--segment-start) + var(--segment-end)) / 2 * 1deg));
+      transform-origin: center left;
+      font-size: 12px;
+      font-weight: 500;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+      pointer-events: none;
+      z-index: 2;
+    }
+  }
+
+  .donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--mat-sys-surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+    .center-value {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--mat-sys-primary);
+    }
+
+    .center-label {
+      font-size: 12px;
+      color: var(--mat-sys-on-surface-variant);
+    }
+  }
+}
+
+.chart-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 260px;
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--mat-sys-surface-variant);
+    }
+
+    .legend-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .legend-symbol {
+      font-weight: 500;
+      color: var(--mat-sys-on-surface);
+      flex: 1;
+    }
+
+    .legend-percent {
+      color: var(--mat-sys-on-surface-variant);
+      font-feature-settings: 'tnum';
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}

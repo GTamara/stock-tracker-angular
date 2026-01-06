@@ -1,26 +1,11 @@
 @use '@angular/material' as mat;
 @use "sass:list";
 
-// Цвета для сегментов графика
-$segmentColors: var(--mat-sys-primary), var(--mat-sys-secondary),
-  var(--mat-sys-tertiary), var(--mat-sys-warning), var(--mat-sys-error);
-
 .portfolio-viewer {
   border-radius: 16px;
-  overflow: hidden;
-  margin: 24px;
 
   .portfolio-header {
     padding: 24px 24px 16px;
-
-    background: radial-gradient(
-      circle at -15% -10%,
-      var(--mat-sys-secondary-container) 8%,
-      transparent 30%,
-      var(--mat-sys-surface-variant) 50%,
-      transparent 90%,
-      var(--mat-sys-secondary-container) 100%
-    );
 
     .header-content {
       display: flex;
@@ -200,16 +185,6 @@ $segmentColors: var(--mat-sys-primary), var(--mat-sys-secondary),
 
       mat-icon {
         font-size: 24px;
-      }
-    }
-
-    .chart-container {
-      display: flex;
-      gap: 32px;
-      align-items: center;
-
-      @media (max-width: 768px) {
-        flex-direction: column;
       }
     }
 
