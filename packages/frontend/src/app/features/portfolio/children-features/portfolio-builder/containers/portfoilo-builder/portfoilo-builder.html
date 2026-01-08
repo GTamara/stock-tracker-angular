@@ -1,4 +1,5 @@
 @let form = portfolioForm;
+
 <h2 class="main-title">
   <mat-icon primary-color class="title-icon">pie_chart</mat-icon>
   Investment Portfolio Builder
@@ -8,7 +9,7 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
   <!-- Название портфеля -->
-  <section class="form-section card-bg">
+  <section class="form-section section-bg">
     <h3 class="section-title">
       <mat-icon>description</mat-icon>
       Portfolio Details
@@ -36,7 +37,7 @@
   </section>
 
   <!-- Список позиций -->
-  <section class="form-section card-bg">
+  <section class="form-section section-bg">
     <div class="section-header">
       <h3 class="section-title">
         <mat-icon>list_alt</mat-icon>
@@ -62,11 +63,11 @@
       </div>
         }
 
-      @for (asset of typedAssetControls; track trackByAsset(asset); let i = $index) {
+      @for (vm of assetViewModels(); track trackByAsset(vm.asset); let i = $index) {
         <app-asset-item
-          [assetGroup]="asset"
-          [index]="i"
-          [assetActualPrice]="getAssetInfo(i)"
+          [assetGroup]="vm.asset"
+          [index]="vm.index"
+          [instrumentCategory]="vm.category"
           (assetRemoved)="onAssetRemoved(i)"
         />
       }

@@ -53,7 +53,7 @@ export class MarketTabComponent {
 
   readonly columns$ = this.facadeService.currentTab$.pipe(
     map(tab => {
-      const category = this.facadeService.getCategoryByTabType(tab);
+      const category = this.facadeService.mapUrlParamToCategory(tab);
       return GridConfig.getColumnsSetByCategory(category);
     }),
   );

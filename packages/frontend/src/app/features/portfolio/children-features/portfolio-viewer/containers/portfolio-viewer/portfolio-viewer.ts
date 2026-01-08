@@ -10,8 +10,11 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { SEGMENT_COLORS } from '../../../../../../shared/constants/segment-colors';
-import { DonutChartComponent } from '../../../../../../lib/ui/donut-chart/donut-chart';
 import { PortfoloViewerDataService } from '../../services/portfolio-viewer-data/portfolio-viewer-data';
+import { PortfolioMenuComponent } from '../../components/portfolio-menu/portfolio-menu';
+import { SvgDonutChartComponent } from '../../../../../../lib/ui/svg-donut-chart/svg-donut-chart';
+import { MetricsGridComponent } from '../../../../components/metrics-grid/metrics-grid';
+import { TranslocoPipe } from '@ngneat/transloco';
 
 interface PortfolioAsset {
   symbol: string;
@@ -31,13 +34,15 @@ interface Portfolio {
 @Component({
   selector: 'app-portfolio-viewer',
   imports: [
-    DonutChartComponent,
+    SvgDonutChartComponent,
+    PortfolioMenuComponent,
+    MetricsGridComponent,
 
     DatePipe,
-    // AsyncPipe,
     DecimalPipe,
     PercentPipe,
     CurrencyPipe,
+    TranslocoPipe,
 
     MatIconModule,
     MatCardModule,
@@ -143,7 +148,7 @@ export class PortfolioViewerComponent {
         color: 'secondary-color'
       },
       {
-        icon: 'diversity',
+        icon: 'hub',
         label: 'Diversification',
         value: this.diversificationScore() + '/10',
         color: '--mat-sys-surface-variant'
@@ -222,21 +227,6 @@ export class PortfolioViewerComponent {
     return 'var(--mat-sys-primary)';
   }
 
-  // Обработчики действий
-  onEdit(): void {
-    console.log('Edit portfolio:', this.portfolio().id);
-    // В реальности: this.router.navigate(['/portfolio', this.portfolio().id, 'edit']);
-  }
-
-  onDuplicate(): void {
-    console.log('Duplicate portfolio');
-  }
-
-  onDelete(): void {
-    if (confirm(`Delete portfolio "${this.portfolio().name}"?`)) {
-      console.log('Delete portfolio');
-    }
-  }
 
   selectAsset(symbol: string): void {
     this.selectedAsset.set(symbol === this.selectedAsset() ? null : symbol);
@@ -269,4 +259,8 @@ export class PortfolioViewerComponent {
   totalAllocation = computed(() => {
     return this.portfolio().assets.reduce((sum, asset) => sum + asset.targetPercent, 0);
   });
+
+  onEdit(): void {
+    console.log('Edit portfolio');
+  }
 }

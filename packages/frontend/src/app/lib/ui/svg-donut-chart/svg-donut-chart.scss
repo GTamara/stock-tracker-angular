@@ -1,0 +1,101 @@
+.chart-container {
+  display: flex;
+  gap: 80px;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 40px;
+  }
+}
+
+.donut-chart {
+  width: 200px;
+  height: 200px;
+  position: relative;
+
+  svg {
+    width: 200px;
+    height: 200px;
+
+    .donut-segment {
+      // Убираем обводку
+      stroke: none;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+
+      &:hover {
+        opacity: 0.9;
+        filter: brightness(1.1);
+        cursor: pointer;
+      }
+    }
+  }
+
+  .donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 10;
+
+    .center-value {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--mat-sys-primary);
+    }
+
+    .center-label {
+      font-size: 11px;
+      color: var(--mat-sys-on-surface-variant);
+    }
+  }
+}
+
+.chart-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 260px;
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--mat-sys-surface-variant);
+    }
+
+    .legend-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .legend-symbol {
+      font-weight: 500;
+      color: var(--mat-sys-on-surface);
+      flex: 1;
+    }
+
+    .legend-percent {
+      color: var(--mat-sys-on-surface-variant);
+      font-feature-settings: 'tnum';
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}

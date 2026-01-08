@@ -26,6 +26,7 @@ export class PortfolioLayoutComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.store.getPortfolio();
+    this.store.connectPriceWebsocket();
   }
 
 }

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PortfolioMenu } from './portfolio-menu';
+import { PortfolioMenuComponent } from './portfolio-menu';
 
-describe('PortfolioMenu', () => {
-  let component: PortfolioMenu;
-  let fixture: ComponentFixture<PortfolioMenu>;
+describe('PortfolioMenuComponent', () => {
+  let component: PortfolioMenuComponent;
+  let fixture: ComponentFixture<PortfolioMenuComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PortfolioMenu]
+      imports: [PortfolioMenuComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PortfolioMenu);
+    fixture = TestBed.createComponent(PortfolioMenuComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,89 +1,57 @@
 @let p = portfolio();
 
-<mat-card class="portfolio-viewer">
-  <mat-card-header class="portfolio-header card-bg">
-    <div class="header-content">
-      <div class="portfolio-title-group">
-        <mat-card-title>
-          <mat-icon class="portfolio-icon" tertiary-color>pie_chart</mat-icon>
-          <span class="portfolio-name">{{p?.name || 'My Portfolio'}}</span>
-        </mat-card-title>
-        <mat-card-subtitle class="portfolio-subtitle">
-          {{p?.description || 'Investment portfolio'}}
-        </mat-card-subtitle>
-        <div class="portfolio-meta">
-          <mat-chip class="meta-chip" primary-color>
+<section class="portfolio-viewer">
+  <mat-card-header class="section-bg">
+    <div class="header">
+      <mat-card-title>
+        <mat-icon class="header__icon" secondary-color>donut_large</mat-icon>
+        <span class="header__title">{{p?.name || 'My Portfolio'}}</span>
+      </mat-card-title>
+      <mat-card-subtitle class="header__subtitle">
+        {{p?.description || 'Investment portfolio'}}
+      </mat-card-subtitle>
+
+      <div class="meta">
+        <mat-chip primary-color>
+          <div  class="meta__chip">
             <mat-icon>calendar_today</mat-icon>
             {{(p?.createdAt | date) || 'Just created'}}
-          </mat-chip>
-          <mat-chip class="meta-chip" [class.positive-chip]="dailyChange() >= 0"
-            [class.negative-chip]="dailyChange() < 0" variant="outlined">
+          </div>
+        </mat-chip>
+        <mat-chip
+          [class.positive-chip]="dailyChange() >= 0"
+          [class.negative-chip]="dailyChange() < 0"
+          variant="outlined"
+        >
+          <div class="meta__chip">
             <mat-icon>{{performanceIcon()}}</mat-icon>
             {{performanceText()}}
-          </mat-chip>
-        </div>
+          </div>
+        </mat-chip>
       </div>
+      <app-portfolio-menu />
     </div>
   </mat-card-header>
-  <mat-card-content class="portfolio-content">
-      <div class="header-actions">
-        <button mat-icon-button [matMenuTriggerFor]="portfolioMenu" aria-label="Portfolio menu">
-          <mat-icon>more_vert</mat-icon>
-        </button>
-
-        <mat-menu #portfolioMenu="matMenu">
-          <button mat-menu-item (click)="onEdit()">
-            <mat-icon primary-color>edit</mat-icon>
-            <span>Edit Portfolio</span>
-          </button>
-          <button mat-menu-item (click)="onDuplicate()">
-            <mat-icon secondary-color>content_copy</mat-icon>
-            <span>Duplicate</span>
-          </button>
-          <mat-divider></mat-divider>
-          <button mat-menu-item (click)="onDelete()" class="delete-action">
-            <mat-icon error-color>delete</mat-icon>
-            <span>Delete Portfolio</span>
-          </button>
-        </mat-menu>
-      </div>
-
-  </mat-card-content>
-</mat-card>
+</section>
 
     <!-- Metrics Cards -->
-    <div class="metrics-grid">
-      @for (metric of metrics(); track metric.label) {
-      <mat-card class="metric-card" appearance="outlined">
-        <mat-card-content>
-          <div class="metric-icon {{metric.color}}">
-            <mat-icon primary-color>{{metric.icon}}</mat-icon>
-          </div>
-          <div class="metric-data">
-            <div class="metric-value">{{metric.value}}</div>
-            <div class="metric-label">{{metric.label}}</div>
-            @if (metric.change !== undefined) {
-            <div class="metric-change" [class.positive]="metric.change >= 0" [class.negative]="metric.change < 0">
-              <mat-icon>{{metric.change >= 0 ? 'trending_up' : 'trending_down'}}</mat-icon>
-              {{metric.change | percent:'1.2-2'}}
-            </div>
-            }
-          </div>
-        </mat-card-content>
-      </mat-card>
-      }
-    </div>
-     <mat-divider class="divider"></mat-divider>
+<section class="section-bg">
+  <h3 class="section-title">
+    <mat-icon>assessment</mat-icon>
+    {{ 'portfolio.summary.portfolioSummary' | transloco }}
+  </h3>
+  <app-metrics-grid />
+</section>
 
     <!-- Allocation Chart -->
-    <div class="allocation-section">
+    <section class="allocation-section section-bg">
       <h3 class="section-title">
         <mat-icon primary-color>donut_large</mat-icon>
         Asset Allocation
       </h3>
-      <app-donut-chart [sourceChartData]="donutChartSource()" />
-    </div>
-
+      <app-svg-donut-chart [sourceChartData]="donutChartSource()" />
+    </section>
+<mat-divider class="divider"></mat-divider>
     <!-- Assets Table -->
     <div class="assets-section">
       <div class="section-header">

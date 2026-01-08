@@ -87,6 +87,7 @@ export function createPriceWebSocketServer(server) {
                         error: 'No subscriptions found',
                         timestamp: new Date().toISOString(),
                     }));
+                    clearInterval(interval);
                 }
             }
         }, 1500);

@@ -27,7 +27,7 @@ export class MarketsFacadeService extends ComponentStore<{}> {
 
   readonly data$ = this.currentTab$.pipe(
     switchMap(tab => {
-      const category = this.getCategoryByTabType(tab);
+      const category = this.mapUrlParamToCategory(tab);
       return this.socketService.allData$.pipe(
         map(data => data[category]),
       );
@@ -35,7 +35,7 @@ export class MarketsFacadeService extends ComponentStore<{}> {
   )
 
   readonly category$ = this.currentTab$.pipe(
-    map(tab => this.getCategoryByTabType(tab)),
+    map(tab => this.mapUrlParamToCategory(tab)),
   );
 
   private readonly handleTabExit = this.effect(() => this.router.events.pipe(
@@ -61,7 +61,7 @@ export class MarketsFacadeService extends ComponentStore<{}> {
         map(params => params.get(CATEGORY_URL_PARAMETER)),
         filter(tab => tab !== null),
         filter(isTabTypeGuard),
-        tap(tab => this.socketService.subscribeCategories([this.getCategoryByTabType(tab)])),
+        tap(tab => this.socketService.subscribeCategories([this.mapUrlParamToCategory(tab)])),
         catchError(error => {
           console.error('Navigation handling error:', error);
           return EMPTY;
@@ -74,7 +74,7 @@ export class MarketsFacadeService extends ComponentStore<{}> {
     this.socketService.connect();
   }
 
-  getCategoryByTabType(tab: ETabTypes): EFinancialInstrumentCategories {
+  mapUrlParamToCategory(tab: ETabTypes): EFinancialInstrumentCategories {
     switch (tab) {
       case ETabTypes.STOCKS:
         return EFinancialInstrumentCategories.STOCKS;
@@ -108,7 +108,7 @@ export class MarketsFacadeService extends ComponentStore<{}> {
         switchMap(() => this.currentTab$.pipe(
           filter(isTabTypeGuard),
           map(tab => {
-            const category = this.getCategoryByTabType(tab);
+            const category = this.mapUrlParamToCategory(tab);
             return [category];
           }),
         ))

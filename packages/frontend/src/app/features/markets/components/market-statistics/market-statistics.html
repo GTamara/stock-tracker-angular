@@ -17,7 +17,8 @@
     <mat-chip highlighted tertiary-color>
       <div class="content">
         <mat-icon>trending_up</mat-icon>
-        Рост %: {{ avgPercentChanges() | number:'1.2-2' }}
+        Рост: {{ avgPercentChanges() | number:'1.2-2' }}
+        <mat-icon>percent</mat-icon>
       </div>
     </mat-chip>
   }
@@ -26,7 +27,8 @@
     <mat-chip highlighted tertiary-color>
       <div class="content">
         <mat-icon>trending_up</mat-icon>
-        Ср. доходность: {{ avgYield() | number:'1.2-2' }}%
+        Ср. доходность: {{ avgYield() | number:'1.2-2' }}
+        <mat-icon>percent</mat-icon>
       </div>
     </mat-chip>
   }

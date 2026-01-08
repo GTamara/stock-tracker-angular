@@ -105,9 +105,9 @@ export const MOCK_INSTRUMENTS: InstrumentWithCategory[] = [
 ];
 
 export const MOCK_PORTFOLIO_ASSETS: PortfolioAsset[] = [
-  { symbol: 'GAZP', quantity: 100, targetPercent: 30, purchasePrice: 175.50 },
-  { symbol: 'SBER', quantity: 50, targetPercent: 25, purchasePrice: 270.00 },
-  { symbol: 'YNDX', quantity: 10, targetPercent: 5, purchasePrice: 2850.75 },
-  { symbol: 'BTC', quantity: 0.1, targetPercent: 20, purchasePrice: 4200000 },
-  { symbol: 'GOLD', quantity: 10, targetPercent: 20, purchasePrice: 6500 },
+  { symbol: 'GAZP', category: EFinancialInstrumentCategories.STOCKS, quantity: 100, targetPercent: 30, purchasePrice: 175.50 },
+  { symbol: 'SBER', category: EFinancialInstrumentCategories.STOCKS, quantity: 50, targetPercent: 25, purchasePrice: 270.00 },
+  { symbol: 'YNDX', category: EFinancialInstrumentCategories.STOCKS, quantity: 10, targetPercent: 5, purchasePrice: 2850.75 },
+  { symbol: 'BTC', category: EFinancialInstrumentCategories.CRYPTO, quantity: 0.1, targetPercent: 20, purchasePrice: 4200000 },
+  { symbol: 'GOLD', category: EFinancialInstrumentCategories.COMMODITIES, quantity: 10, targetPercent: 20, purchasePrice: 6500 },
 ];

@@ -1,0 +1,44 @@
+@let segments = computedSegments();
+@let legendData = computedLegendData();
+
+<div class="chart-container">
+  <div class="donut-chart">
+    <svg width="200" height="200" viewBox="0 0 200 200">
+      <!-- Сегменты диаграммы -->
+      @for (segment of segments; track $index) {
+        <path
+          [attr.d]="segment.path"
+          [attr.fill]="segment.color"
+          [matTooltip]="segment.tooltip"
+          class="donut-segment"
+        />
+      }
+
+      <!-- Центральный круг (отверстие) -->
+      <circle
+        cx="100"
+        cy="100"
+        r="45"
+        fill="var(--mat-sys-surface)"
+        class="donut-hole"
+      />
+    </svg>
+
+    <!-- Центральный текст поверх SVG -->
+    <div class="donut-center">
+      <div class="center-value">{{ totalAllocation() | number:'1.0-0' }}%</div>
+      <div class="center-label">Allocated</div>
+    </div>
+  </div>
+
+  <!-- Легенда -->
+  <div class="chart-legend">
+    @for (item of legendData; track $index) {
+      <div class="legend-item">
+        <span class="legend-color" [style.background]="item.color"></span>
+        <span class="legend-symbol">{{ item.symbol }}</span>
+        <span class="legend-percent">{{ item.percent | number:'1.1-1' }}%</span>
+      </div>
+    }
+  </div>
+</div>

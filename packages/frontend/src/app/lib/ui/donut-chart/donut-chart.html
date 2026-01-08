@@ -10,12 +10,13 @@
 <div class="chart-container">
   <div class="donut-chart">
     @for (it of symbols || []; track $index; let i = $index) {
+
     <div class="donut-segment"
          [style.--segment-start]="startAngles[i]"
          [style.--segment-end]="endAngles[i]"
          [style.--segment-color]="colors[i]"
          [matTooltip]="tooltips[i]">
-      @if (percents[i] > 8) {
+      @if (percents[i] > 6) {
       <span class="segment-label">
         {{percents[i] | number:'1.0-0'}}%
       </span>

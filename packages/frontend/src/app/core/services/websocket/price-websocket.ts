@@ -123,6 +123,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
   readonly isLoading$ = this.select(state => state.isLoading);
   readonly error$ = this.select(state => state.error);
   readonly lastUpdatedTimestamp$ = this.select(state => state.lastUpdatedTimestamp);
+
   readonly stocks$ = this.select(state => convertMapToArray(state.data.stocks));
   readonly currencies$ = this.select(state => convertMapToArray(state.data.currencies));
   readonly commodities$ = this.select(state => convertMapToArray(state.data.commodities));

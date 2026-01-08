@@ -56,7 +56,7 @@ export enum EFinancialInstrumentCategories {
 }
 
 export function isFinancialInstrumentCategoryGuard(
-  val: string
+  val: unknown
 ): val is EFinancialInstrumentCategories {
   if (!val) {
     return false;

@@ -1,10 +1,9 @@
 @let i = index();
 @let asset = assetGroup();
-@let actualPrice = assetActualPrice();
 
 <mat-card
   [formGroup]="assetGroup()"
-  class="asset-card"
+  class="asset-card card-with-shadow"
   [class.error]="hasErrors()"
 >
   <mat-card-header class="asset-header">
@@ -63,28 +62,11 @@
     </div>
     }
 
-    <!-- Информация об инструменте -->
-    @if (actualPrice) {
-    <mat-chip-set class="asset-info">
-      @if (actualPrice) {
-      <mat-chip neutral-color>
-        Current: {{actualPrice | currency:'₽'}}
-      </mat-chip>
-      }
-      @if (actualPrice) {
-        @let change = ((actualPrice - asset.controls.purchasePrice.value) / asset.controls.purchasePrice.value);
-      <mat-chip
-        [attr.primary-color]="change > 0 ? '' : null"
-        [attr.error-color]="change < 0 ? '' : null"
-        [attr.tertiary-color]="change === 0 ? '' : null"
-      >
-        Change: {{(actualPrice - asset.controls.purchasePrice.value) / asset.controls.purchasePrice.value | percent}}
-      </mat-chip>
-      }
+    @let category = humanReadableCategory();
 
-      <!-- <mat-chip *ngIf="getAssetInfo(i)?.marketCap">
-                  Market Cap: {{getAssetInfo(i)?.marketCap}}
-                </mat-chip> -->
+    @if (category) {
+    <mat-chip-set class="asset-info">
+      <mat-chip tertiary-color>Category: {{ category }}</mat-chip>
     </mat-chip-set>
     }
 

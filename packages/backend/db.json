@@ -46,42 +46,48 @@
         "assets": [
           {
             "symbol": "GAZP",
+            "category": "stocks",
             "quantity": 100,
             "targetPercent": 5,
             "purchasePrice": 175.5
           },
           {
             "symbol": "SBER",
+            "category": "stocks",
             "quantity": 50,
             "targetPercent": 15,
             "purchasePrice": 270
           },
           {
             "symbol": "YNDX",
+            "category": "stocks",
             "quantity": 10,
             "targetPercent": 30,
             "purchasePrice": 2850.75
           },
           {
             "symbol": "BTC",
+            "category": "crypto",
             "quantity": 1,
             "targetPercent": 20,
             "purchasePrice": 42000
           },
           {
             "symbol": "GOLD",
+            "category": "commodities",
             "quantity": 10,
             "targetPercent": 20,
             "purchasePrice": 6500
           },
           {
             "symbol": "RTSI",
+            "category": "russianIndices",
             "quantity": 10,
             "targetPercent": 10,
             "purchasePrice": 10
           }
         ],
-        "updatedAt": "2026-01-05T19:02:37.430Z",
+        "updatedAt": "2026-01-06T17:04:12.289Z",
         "createdAt": "2026-01-05T15:30:13.155Z"
       },
       "subscriptions": {},
@@ -100,6 +106,20 @@
       },
       "subscriptions": {},
       "createdAt": "2026-01-06T07:33:40.091Z"
+    },
+    "user_1767788755396_a08wjj": {
+      "favorites": {
+        "stocks": [],
+        "currencies": [],
+        "commodities": [],
+        "russianIndices": [],
+        "worldIndices": [],
+        "crypto": [],
+        "bonds": [],
+        "etfs": []
+      },
+      "subscriptions": {},
+      "createdAt": "2026-01-07T12:25:55.397Z"
     }
   }
 }

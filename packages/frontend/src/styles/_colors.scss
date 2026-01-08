@@ -31,14 +31,16 @@ $colors-theme-dark: mat.define-theme((
 
   --mat-secondary-98: #{mat.get-theme-color($colors-theme-light, secondary, 98)};
 
-  --card-bg-gradient: radial-gradient(
-    circle at -15% -10%,
-    var(--mat-sys-secondary-container) 8%,
-    var(--mat-sys-surface-variant) 35%,
-    var(--mat-secondary-98) 55%,
-    var(--mat-sys-surface-variant) 75%,
-    var(--mat-sys-secondary-container) 100%
+  --section-bg-gradient: radial-gradient(
+      circle at -15% -10%,
+      var(--mat-sys-secondary-container) 8%,
+      var(--mat-sys-surface-variant) 35%,
+      var(--mat-secondary-98) 55%,
+      var(--mat-sys-surface-variant) 75%,
+      var(--mat-sys-secondary-container) 100%
   );
+  --shadowed-hover-effect: 0 4px 200px rgba(7, 203, 199, 0.1) inset;
+  --shadow-color: rgba(0, 80, 78, 0.3);
 }
 
 :root.dark {
@@ -48,14 +50,17 @@ $colors-theme-dark: mat.define-theme((
   --neutral-variant-color: var(--neutral-variant-95);
   --neutral-color: var(--neutral-95);
 
-  --card-bg-gradient: radial-gradient(
-    circle at -15% -10%,
-    var(--mat-sys-secondary-container) 8%,
-    var(--mat-sys-surface-variant) 35%,
-    var(--mat-tertiary-30) 55%,
-    var(--mat-sys-surface-variant) 75%,
-    var(--mat-sys-secondary-container) 100%
+  --section-bg-gradient: radial-gradient(
+      circle at -15% -10%,
+      var(--mat-sys-secondary-container) 8%,
+      var(--mat-sys-surface-variant) 35%,
+      var(--mat-tertiary-30) 55%,
+      var(--mat-sys-surface-variant) 75%,
+      var(--mat-sys-secondary-container) 100%
   );
+
+  --shadowed-hover-effect: 0 4px 200px rgba(210, 254, 171, 0.1) inset;
+  --shadow-color: rgba(210, 254, 171, 0.3);
 }
 
 :root {

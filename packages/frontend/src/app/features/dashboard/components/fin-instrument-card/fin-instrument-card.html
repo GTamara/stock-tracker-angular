@@ -24,7 +24,7 @@
 
         <div class="instrument-price">
           <span class="price" [appPriceAnimate]="item.price">
-            {{ formatPrice(item.price, item.symbol) }} {{ getUnit(item) }}
+            {{ formatPrice(item.price, item.symbol) }}&nbsp;{{ getUnit(item) }}
           </span>
           <div class="changes">
             @if (item.change !== undefined) {
@@ -36,7 +36,7 @@
               <mat-icon class="change-price-sign-icon">
                 {{ item.change > 0 ? 'arrow_upward' : 'arrow_downward' }}
               </mat-icon>
-              {{ formatPrice(item.change, item.symbol) }} {{ getUnit(item) }}
+              {{ formatPrice(item.change, item.symbol) }}&nbsp;{{ getUnit(item) }}
             </span>
             }
             @if (item.changePercent !== undefined) {

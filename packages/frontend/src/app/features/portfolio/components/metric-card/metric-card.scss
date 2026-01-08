@@ -1,10 +1,11 @@
 .metric-card {
   border-radius: 12px;
-  border-left: 2px solid var(--mat-sys-primary);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-left: 1px solid var(--mat-sys-primary);
+  transition: box-shadow 0.4s ease;
+  box-shadow: 0 0px 4px var(--shadow-color);
 
   &:hover {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), var(--shadowed-hover-effect);
+    box-shadow: 0 2px 4px var(--shadow-color), var(--shadowed-hover-effect);
   }
 
   &.error {

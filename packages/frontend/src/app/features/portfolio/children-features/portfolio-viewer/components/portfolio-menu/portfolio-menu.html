@@ -1,1 +1,21 @@
-<p>portfolio-menu works!</p>
+<div class="header-actions">
+  <button mat-icon-button [matMenuTriggerFor]="portfolioMenu" aria-label="Portfolio menu">
+    <mat-icon>more_vert</mat-icon>
+  </button>
+
+  <mat-menu #portfolioMenu="matMenu">
+    <button mat-menu-item (click)="onEdit()">
+      <mat-icon primary-color>edit</mat-icon>
+      <span>Edit Portfolio</span>
+    </button>
+    <button mat-menu-item (click)="onDuplicate()">
+      <mat-icon secondary-color>content_copy</mat-icon>
+      <span>Duplicate</span>
+    </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item (click)="onDelete()">
+      <mat-icon error-color>delete</mat-icon>
+      <span>Delete Portfolio</span>
+    </button>
+  </mat-menu>
+</div>
