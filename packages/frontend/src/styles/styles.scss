@@ -117,6 +117,9 @@
       filled-label-text-color: var(--mat-sys-on-surface),
       filled-ripple-color: var(--mat-primary-70),
 
+      text-label-text-color: var(--mat-primary-70),
+      // text-ripple-color: var(--mat-primary-70),
+
       outlined-label-text-color: var(--mat-sys-tertiary),
       outlined-outline-color: var(--mat-primary-70),
     ));
@@ -229,4 +232,10 @@ mat-chip {
     color: currentColor;
     letter-spacing: 1px;
   }
+}
+
+.truncate {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }

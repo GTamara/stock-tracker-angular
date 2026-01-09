@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, input, InputSignal } from '@angular/core';
+import { Component, input, InputSignal, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -11,10 +11,16 @@ import { PriceAnimateDirective } from '../../../../lib/directives/price-animate/
 import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
 import { FilterMenuComponent } from '../../../../lib/ui/filter-menu/filter-menu';
 import { RouterLink, RouterModule } from "@angular/router";
+import { InstrumentCardItemComponent } from '../instrument-card-item/instrument-card-item';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-fin-instrument-card',
   imports: [
+    FilterMenuComponent,
+    InstrumentCardItemComponent,
+    SpinnerComponent,
+
     AsyncPipe,
     RouterLink,
     RouterModule,
@@ -22,15 +28,12 @@ import { RouterLink, RouterModule } from "@angular/router";
     MatCardModule,
     MatIconModule,
     MatMenuModule,
-
-    FilterMenuComponent,
-    PriceAnimateDirective,
-    SpinnerComponent,
+    MatButtonModule,
 ],
   templateUrl: './fin-instrument-card.html',
   styleUrls: [
     './fin-instrument-card.scss',
-    '../../../../lib/directives/price-animate/price-animate.scss',
+
   ],
 })
 export class FinInstrumentCard {
@@ -42,6 +45,8 @@ export class FinInstrumentCard {
   isLoading: InputSignal<boolean> = input<boolean>(false);
   cardIndex: InputSignal<number> = input<number>(0);
   routerLink: InputSignal<string> = input.required<string>();
+
+  protected readonly isCardExpanded = signal(false);
 
   sortStateSubj = new BehaviorSubject<SortState>({
     field: {
@@ -86,21 +91,7 @@ export class FinInstrumentCard {
     return data;
   }
 
-  // Форматирование цены
-  formatPrice(price: number, symbol?: string): string {
-    if (price < 10 && price > -10 && price !== 0) {
-      return price.toFixed(4);
-    }
-    return price.toFixed(2);
+  toggleExpanded() {
+    this.isCardExpanded.update(current => !current);
   }
-
-  // Получение единицы измерения
-  getUnit(instrument: Instrument): string {
-    if (instrument.unit) {
-      return instrument.unit;
-    }
-
-    return '₽';
-  }
-
 }

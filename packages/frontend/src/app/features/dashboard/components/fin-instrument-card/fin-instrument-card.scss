@@ -87,79 +87,44 @@
   }
 }
 
-.instrument-list {
+.always-visible {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.instrument-item {
-  display: flex;
-  gap: 30px;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--mat-card-outlined-container-color);
+/* Контейнер для скрываемых элементов */
+.expandable-section {
+  display: grid;
+  grid-template-rows: 0fr;          /* Начальная высота = 0 (скрыто) */
+  transition: grid-template-rows 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.9;                     /* Легкая прозрачность в закрытом состоянии */
+}
 
-  &:last-child {
-    border-bottom: none;
+/* Когда раскрыто */
+.expandable-section.expanded {
+  grid-template-rows: 1fr;          /* Высота по содержимому */
+  opacity: 1;                       /* Полная непрозрачность */
+}
+
+/* Внутренний контент скрываемой части */
+.expandable-content {
+  min-height: 0;                    /* КРИТИЧЕСКИ ВАЖНО! Позволяет сжиматься */
+  overflow: hidden;                 /* Скрываем выходящее за пределы */
+
+  /* Плавное появление содержимого */
+  transition: opacity 0.3s ease .1s; /* Задержка для синхронизации с высотой */
+}
+
+mat-card-actions {
+  margin-top: 16px;
+  padding: 8px 0 0 0;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+
+  .toggle {
+    display: block;
+    margin: 0 auto;
   }
 }
 
-.instrument-info {
-  display: flex;
-  flex-direction: column;
 
-  .symbol {
-    font-weight: 600;
-    color: var(--mat-sys-on-surface);
-  }
-
-  .name {
-    color: var(--mat-sys-on-surface-variant);
-    margin-top: 2px;
-    font-size: 1.1rem;
-  }
-}
-
-.instrument-price {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  gap: 3px;
-
-  .price {
-    font-weight: 600;
-    color: var(--mat-sys-on-surface);
-    margin-bottom: 2px;
-  }
-
-  .changes {
-    display: flex;
-    gap: 10px;
-    font-size: 0.8rem;
-    font-weight: 500;
-  }
-
-  .change-absolute,
-  .change-percent {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-
-    &.positive {
-      color: var(--stock-up);
-    }
-
-    &.negative {
-      color: var(--stock-down);
-    }
-  }
-}
-
-.change-price-sign-icon {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
-}

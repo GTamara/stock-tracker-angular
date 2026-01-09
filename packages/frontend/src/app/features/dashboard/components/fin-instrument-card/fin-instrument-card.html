@@ -1,4 +1,7 @@
-<mat-card class="widget-card">
+@let data = (sortedData$ | async) ?? [];
+@let isExpanded = isCardExpanded();
+
+<mat-card class="widget-card card-with-shadow">
   <mat-card-header>
     <mat-card-title>
       <div [routerLink]="routerLink()" class="card-title">
@@ -13,55 +16,29 @@
   </mat-card-header>
 
   <mat-card-content>
-    <div class="instrument-list">
-      @for (item of sortedData$ | async; track $index) {
-
-      <div class="instrument-item">
-        <div class="instrument-info">
-          <span class="symbol">{{ item.symbol }}</span>
-          <span class="name">{{ item.name }}</span>
-        </div>
-
-        <div class="instrument-price">
-          <span class="price" [appPriceAnimate]="item.price">
-            {{ formatPrice(item.price, item.symbol) }}&nbsp;{{ getUnit(item) }}
-          </span>
-          <div class="changes">
-            @if (item.change !== undefined) {
-            <span class="change-absolute"
-              [class.positive]="item.change > 0"
-              [class.negative]="item.change < 0"
-              [appPriceAnimate]="item.change"
-            >
-              <mat-icon class="change-price-sign-icon">
-                {{ item.change > 0 ? 'arrow_upward' : 'arrow_downward' }}
-              </mat-icon>
-              {{ formatPrice(item.change, item.symbol) }}&nbsp;{{ getUnit(item) }}
-            </span>
-            }
-            @if (item.changePercent !== undefined) {
-              <span class="change-percent"
-                [class.positive]="item.changePercent > 0"
-                [class.negative]="item.changePercent < 0"
-                [appPriceAnimate]="item.changePercent"
-              >
-
-                (<mat-icon class="change-price-sign-icon">
-                  {{ item.changePercent > 0 ? 'arrow_upward' : 'arrow_downward' }}
-                </mat-icon>
-                {{ item.changePercent.toFixed(2) }}%)
-              </span>
-            }
-
-          </div>
-        </div>
-      </div>
+      @if (isLoading()) {
+        <app-spinner />
       }
-
+    <div class="always-visible">
+      @for (item of data.slice(0, 4); track $index) {
+        <app-instrument-card-item [item]="item" />
+      }
     </div>
-    @if (isLoading()) {
-      <app-spinner />
-    }
+
+    <div class="expandable-section" [class.expanded]="isExpanded">
+      <div class="expandable-content">
+        @for (item of data.slice(4); track $index) {
+          <app-instrument-card-item [item]="item" />
+        }
+      </div>
+    </div>
+
+    <mat-card-actions>
+      <button accent-color class="toggle" mat-button (click)="toggleExpanded()">
+        <span>{{ isExpanded ? 'Свернуть' : 'Развернуть' }}</span>
+        <mat-icon>{{ isExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+      </button>
+    </mat-card-actions>
   </mat-card-content>
 </mat-card>
 

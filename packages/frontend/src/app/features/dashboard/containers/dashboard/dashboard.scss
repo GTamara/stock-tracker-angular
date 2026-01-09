@@ -34,13 +34,13 @@
   container-name: host-container;
 }
 
-@container host-container (width <= 1500px) {
+@container host-container (width <= 1600px) {
   .widgets-grid {
     column-count: 3;
   }
 }
 
-@container host-container (width <= 1230px) {
+@container host-container (width <= 1300px) {
   .widgets-grid {
     column-count: 2;
   }
