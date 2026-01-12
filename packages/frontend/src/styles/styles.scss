@@ -1,10 +1,19 @@
 @use '@angular/material' as mat;
+@use './mixins' as *;
 @use './themes/theme-lime' as theme_lime;
 @use './themes/theme-turquoise' as theme_turquoise;
+
+
 @use './blocks/nice-link-styles.scss' as *;
 @use './blocks/section-styles.scss' as *;
 
 @use './colors' as *;
+
+@mixin flex-column-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
 
 // светлая тема
 :root,
@@ -239,3 +248,4 @@ mat-chip {
   white-space: nowrap;
   overflow: hidden;
 }
+

@@ -6,10 +6,10 @@
 </h2>
 <div class="main-description">Create and manage your investment portfolio allocation</div>
 
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex-layout">
 
   <!-- Название портфеля -->
-  <section class="form-section section-bg">
+  <section class="section-content section-bg">
     <h3 class="section-title">
       <mat-icon>description</mat-icon>
       Portfolio Details
@@ -37,7 +37,7 @@
   </section>
 
   <!-- Список позиций -->
-  <section class="form-section section-bg">
+  <section class="section-content section-bg">
     <div class="section-header">
       <h3 class="section-title">
         <mat-icon>list_alt</mat-icon>
@@ -80,14 +80,16 @@
 
   <app-portfolio-summary />
 
+  <mat-divider class="divider"></mat-divider>
+
   <!-- Кнопки действий -->
-  <div class="form-actions">
-    <button matButton="outlined" type="button" (click)="resetForm()" class="reset-btn">
+  <section class="actions">
+    <button matButton="outlined" type="button" (click)="resetForm()">
       <mat-icon class="btn-icon">refresh</mat-icon>
       Reset
     </button>
 
-    <div class="action-buttons">
+    <div class="actions__end">
       <button matButton="outlined" type="submit">
         <mat-icon class="btn-icon">schedule</mat-icon>
         Save as Draft
@@ -97,7 +99,7 @@
         Save
       </button>
     </div>
-  </div>
+  </section>
 
   <!-- Глобальные ошибки формы -->
   @if (form.errors) {

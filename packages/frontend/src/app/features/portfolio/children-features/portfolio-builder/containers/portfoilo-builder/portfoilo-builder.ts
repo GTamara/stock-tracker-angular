@@ -17,6 +17,9 @@ import { SpinnerComponent } from '../../../../../../lib/ui/spinner/spinner';
 import { TranslocoPipe } from '@ngneat/transloco';
 import { Portfolio, PortfolioAsset } from '../../../../types/types';
 import { EFinancialInstrumentCategories } from '../../../../../../core/models/financial-instrument';
+import { MatDividerModule } from '@angular/material/divider';
+import { AllInstrumentsApiService } from '../../services/all-instruments-api/all-instruments-api';
+import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
 
 @Component({
   selector: 'app-portfolio-builder',
@@ -40,6 +43,11 @@ import { EFinancialInstrumentCategories } from '../../../../../../core/models/fi
     MatAutocompleteModule,
     MatInputModule,
     MatButtonModule,
+    MatDividerModule,
+  ],
+  providers: [
+    AllInstrumentsApiService,
+    AllInstrumentsDataService,
   ],
   templateUrl: './portfoilo-builder.html',
   styleUrl: './portfoilo-builder.scss',

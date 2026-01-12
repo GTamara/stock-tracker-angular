@@ -45,7 +45,7 @@ const defaultState: State = {
     [EFinancialInstrumentCategories.STOCKS]: undefined,
     [EFinancialInstrumentCategories.CURRENCIES]: undefined,
     [EFinancialInstrumentCategories.COMMODITIES]: undefined,
-    [EFinancialInstrumentCategories.RUSSIAN_INDICES]: undefined,
+    [EFinancialInstrumentCategories.RUSSIAN_INDEXES]: undefined,
     [EFinancialInstrumentCategories.WORLD_INDICES]: undefined,
     [EFinancialInstrumentCategories.CRYPTO]: undefined,
     [EFinancialInstrumentCategories.BONDS]: undefined,
@@ -127,7 +127,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
   readonly stocks$ = this.select(state => convertMapToArray(state.data.stocks));
   readonly currencies$ = this.select(state => convertMapToArray(state.data.currencies));
   readonly commodities$ = this.select(state => convertMapToArray(state.data.commodities));
-  readonly russianIndices$ = this.select(state => convertMapToArray(state.data.russianIndices));
+  readonly russianIndexes$ = this.select(state => convertMapToArray(state.data.russianIndexes));
   readonly worldIndices$ = this.select(state => convertMapToArray(state.data.worldIndices));
   readonly crypto$ = this.select(state => convertMapToArray(state.data.crypto));
   readonly bonds$ = this.select(state => convertMapToArray(state.data.bonds));
@@ -137,7 +137,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
       [EFinancialInstrumentCategories.STOCKS]: convertMapToArray(state.data.stocks),
       [EFinancialInstrumentCategories.CURRENCIES]: convertMapToArray(state.data.currencies),
       [EFinancialInstrumentCategories.COMMODITIES]: convertMapToArray(state.data.commodities),
-      [EFinancialInstrumentCategories.RUSSIAN_INDICES]: convertMapToArray(state.data.russianIndices),
+      [EFinancialInstrumentCategories.RUSSIAN_INDEXES]: convertMapToArray(state.data.russianIndexes),
       [EFinancialInstrumentCategories.WORLD_INDICES]: convertMapToArray(state.data.worldIndices),
       [EFinancialInstrumentCategories.CRYPTO]: convertMapToArray(state.data.crypto),
       [EFinancialInstrumentCategories.BONDS]: convertMapToArray(state.data.bonds),
@@ -354,22 +354,6 @@ export class PriceWebSocketService extends ComponentStore<State> {
     this.toastService.showError('WebSocket connection error');
     return EMPTY;
   }
-
-  // mergeAllSubscribedSymbols(
-  //   symbols1: State['subscribedSymbols'],
-  //   symbols2: PriceMessage['subscribedSymbols']
-  // ): State['subscribedSymbols'] {
-  //   return {
-  //     stocks: mergeCollectionsToSet(symbols1.stocks, symbols2?.stocks ?? []),
-  //     currencies: mergeCollectionsToSet(symbols1.currencies, symbols2?.currencies ?? []),
-  //     commodities: mergeCollectionsToSet(symbols1.commodities, symbols2?.commodities ?? []),
-  //     russianIndices: mergeCollectionsToSet(symbols1.russianIndices, symbols2?.russianIndices ?? []),
-  //     worldIndices: mergeCollectionsToSet(symbols1.worldIndices, symbols2?.worldIndices ?? []),
-  //     crypto: mergeCollectionsToSet(symbols1.crypto, symbols2?.crypto ?? []),
-  //     bonds: mergeCollectionsToSet(symbols1.bonds, symbols2?.bonds ?? []),
-  //     etfs: mergeCollectionsToSet(symbols1.etfs, symbols2?.etfs ?? []),
-  //   };
-  // }
 
   convertResponseToPriceData(data: Record<EFinancialInstrumentCategories, Instrument[]>): Record<EFinancialInstrumentCategories, Map<string, Instrument>> {
     const categoriesToUpdate = Object.keys(data) as EFinancialInstrumentCategories[];

@@ -81,7 +81,7 @@ export class MarketsLayoutComponent implements OnInit {
     },
     {
       type: ETabTypes.RUSSIAN_INDICES,
-      label: getCategoryDisplayName(EFinancialInstrumentCategories.RUSSIAN_INDICES), // 'Russian Indices',
+      label: getCategoryDisplayName(EFinancialInstrumentCategories.RUSSIAN_INDEXES), // 'Russian Indices',
       icon: 'emoji_flags',
     },
     {

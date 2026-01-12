@@ -37,7 +37,7 @@ export function createRestServer() {
                     stocks: [],
                     currencies: [],
                     commodities: [],
-                    russianIndices: [],
+                    russianIndexes: [],
                     worldIndices: [],
                     crypto: [],
                     bonds: [],
@@ -206,6 +206,21 @@ export function createRestServer() {
             success: true,
             portfolio: user.portfolio,
         });
+    });
+
+        // GET /api/portfolio - получить портфолио
+    app.get('/api/all-instruments-by-categories', (req, res) => {
+        const result = {};
+        Object.entries(FinancialData).forEach(([category, data]) => {
+            result[category] = data.map(i => {
+                return {
+                    symbol: i.symbol,
+                    name: i.name,
+                }
+            });
+        })
+
+        res.json(result);
     });
 
     return app;

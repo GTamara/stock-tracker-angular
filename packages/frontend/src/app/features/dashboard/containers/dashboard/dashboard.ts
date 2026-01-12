@@ -45,7 +45,7 @@ export class DashboardComponent implements OnInit {
   readonly stocks$ = this.dashboardFacadeService.stocks$;
   readonly currencies$ = this.dashboardFacadeService.currencies$;
   readonly commodities$ = this.dashboardFacadeService.commodities$;
-  readonly russianIndices$ = this.dashboardFacadeService.russianIndices$;
+  readonly russianIndexes$ = this.dashboardFacadeService.russianIndexes$;
   readonly worldIndices$ = this.dashboardFacadeService.worldIndices$;
   readonly crypto$ = this.dashboardFacadeService.crypto$;
   readonly bonds$ = this.dashboardFacadeService.bonds$;

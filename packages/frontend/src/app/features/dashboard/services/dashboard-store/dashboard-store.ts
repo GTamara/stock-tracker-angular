@@ -19,7 +19,7 @@ interface State {
     data: Instrument[];
     isLoading: boolean;
   };
-  russianIndices: {
+  russianIndexes: {
     data: Instrument[];
     isLoading: boolean;
   };
@@ -42,7 +42,7 @@ const defaultState: State = {
     data: [],
     isLoading: false,
   },
-  russianIndices: {
+  russianIndexes: {
     data: [],
     isLoading: false,
   },

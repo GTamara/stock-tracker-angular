@@ -37,7 +37,7 @@
   ></app-fin-instrument-card>
 
   <app-fin-instrument-card
-    [data]="(russianIndices$ | async) ?? []"
+    [data]="(russianIndexes$ | async) ?? []"
     class="widget-card"
     [filterItems]="filterItems"
     title="Индексы РФ"

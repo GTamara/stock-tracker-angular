@@ -1,13 +1,14 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, forwardRef, input } from '@angular/core';
+import { Component, forwardRef, inject, input, Signal } from '@angular/core';
 import { ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { map, Observable, startWith, tap } from 'rxjs';
-import { Instrument } from '../../../../../../core/models/financial-instrument';
+import { map, startWith } from 'rxjs';
 import { MOCK_INSTRUMENTS } from '../../../../types/mock-data';
 import { MatIconModule } from '@angular/material/icon';
+import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
+import { InstrumentAutocompleteItem, InstrumentsByCategories } from '../../services/all-instruments-api/types';
 
 @Component({
   selector: 'app-instruments-autocomplete',
@@ -27,17 +28,20 @@ import { MatIconModule } from '@angular/material/icon';
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => InstrumentsAutocompleteComponent),
       multi: true
-    }
+    },
   ],
 })
 export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
 
   hasRequiredError = input<boolean>(false);
 
+  private readonly dataService = inject(AllInstrumentsDataService);
+
   readonly internalControl = new FormControl<string>('');
 
-  filteredOptions$: Observable<Instrument[]> = this.internalControl.valueChanges.pipe(
-    tap(search => console.log('🔍 valueChanges emitted:', search)),
+  readonly allInstrumentsData: Signal<InstrumentsByCategories> = this.dataService.allInstrumentsData;
+
+  filteredOptions$ = this.internalControl.valueChanges.pipe(
     startWith(''),
     map((search) => {
       if (!search) return [];
@@ -45,12 +49,30 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
     })
   );
 
-  private filterInstruments(value: string): Instrument[] {
-    const filterValue = value.toLowerCase();
-    return MOCK_INSTRUMENTS.filter(i =>
-      i.symbol.toLowerCase().includes(filterValue) ||
-      i.name.toLowerCase().includes(filterValue)
-    ).slice(0, 10); // Ограничиваем 10 результатами
+  private filterInstruments(value: string): Array<[string, InstrumentAutocompleteItem[]]> {
+    const filterValue = value.toLowerCase().trim();
+    const data: InstrumentsByCategories = this.allInstrumentsData() as InstrumentsByCategories;
+    const entries: Array<[string, InstrumentAutocompleteItem[]]> = Object.entries(data);
+    const filteredEntries: Array<[string, InstrumentAutocompleteItem[]]> = entries
+      .map(([category, instruments]) => {
+        if (category.toLowerCase().startsWith(filterValue)) {
+          return [category, instruments];
+        }
+
+        const filteredInstruments = instruments.filter(i =>
+
+          i.symbol.toLowerCase().startsWith(filterValue) ||
+          i.name.toLowerCase().startsWith(filterValue)
+        );
+
+        if (filteredInstruments.length > 0) {
+          return [category, filteredInstruments];
+        } else return undefined;;
+
+      })
+      .filter((item): item is [string, InstrumentAutocompleteItem[]] => !!item);
+
+    return filteredEntries;
   }
 
   onOptionSelected(evt: MatAutocompleteSelectedEvent): void {

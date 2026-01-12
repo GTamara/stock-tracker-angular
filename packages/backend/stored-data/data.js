@@ -356,7 +356,7 @@ const worldIndices = [
     }
 ];
 
-const russianIndices = [
+const russianIndexes = [
     {
         symbol: 'IMOEX',
         name: 'Индекс МосБиржи',
@@ -480,7 +480,7 @@ export const FinancialData = {
     currencies,
     commodities,
     worldIndices,
-    russianIndices,
+    russianIndexes,
     crypto,
     bonds,
     etfs,

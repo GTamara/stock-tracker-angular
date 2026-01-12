@@ -54,7 +54,7 @@ function getVolatility(category) {
                 changeProbability: 0.15,
                 maxChangePercent: 0.1
             };
-        case 'russianIndices':
+        case 'russianIndexes':
             return {
                 changeProbability: 0.18,
                 maxChangePercent: 0.12

@@ -58,13 +58,32 @@ export class PortfolioBuilderDataService {
 
   readonly assetsCount = computed<number>(() => this.formAssets().length);
 
-  readonly diversificationScore = computed<number>(() => {
-    const assets = this.formAssets();
-    if (!assets.length) return 0;
-    if (assets && assets.length < 3) return 3;
-    const maxAllocation = Math.max(...assets.map(a => a.targetPercent ?? -1));
-    return Math.max(1, Math.min(10, Math.round((100 - maxAllocation) / 5)));
-  });
+readonly diversificationScore = computed<number>(() => {
+  const assets = this.formAssets();
+
+  // 1. Баллы за количество активов (0-5)
+  const countScore = Math.min(5, assets.length);
+
+  // 2. Баллы за равномерность (0-5)
+  let uniformityScore = 0;
+  if (assets.length >= 2) {
+    const maxShare = Math.max(...assets.map(a => a.targetPercent ?? 0));
+    const minShare = Math.min(...assets.map(a => a.targetPercent ?? 0));
+
+    // Коэффициент равномерности: от 0 (всё в одном активе) до 1 (всё поровну)
+    const uniformityRatio = 1 - (maxShare - minShare) / 100;
+    uniformityScore = Math.max(0, Math.round(uniformityRatio * 5));
+  }
+
+  // 3. Штраф за доминирующий актив
+  let penalty = 0;
+  const dominantAsset = assets.find(a => a.targetPercent ?? 0 > 50);
+  if (dominantAsset) {
+    penalty = -Math.floor((dominantAsset.targetPercent ?? 0 - 50) / 10);
+  }
+
+  return Math.max(0, Math.min(10, countScore + uniformityScore + penalty));
+});
 
   readonly totalAllocation = computed<number>(() => {
     const assets = this.formAssets();
@@ -74,9 +93,18 @@ export class PortfolioBuilderDataService {
   readonly hasAllocationError = computed<boolean>(() => this.totalAllocation() !== 100);
 
   readonly totalValue = computed<number>(() => {
-    const assets = this.formAssets();
+    const assets = this.formAssetsWithCategory();
+    const wsData = this.wsData();
+
     return assets.reduce((sum, asset) => {
+      const category = asset.category;
       const quantity = asset.quantity ?? 0;
+
+      if (isFinancialInstrumentCategoryGuard(category)) {
+        const wsAsset = wsData?.[category]?.find(a => a.symbol === asset.symbol);
+        if (wsAsset) return sum + wsAsset.price * (asset.quantity ?? 0);
+      }
+
       const price = asset.purchasePrice ?? 0;
       return sum + quantity * price;
     }, 0);
@@ -124,7 +152,7 @@ export class PortfolioBuilderDataService {
   private getWsAsset(asset: Partial<PortfolioAsset>): Instrument | undefined {
     const wsData = this.wsData();
     const category = asset.category;
-    console.log('asset', asset);
+
     if (isFinancialInstrumentCategoryGuard(category)) {
       return wsData?.[category]?.find(a => a.symbol === asset.symbol);
     }

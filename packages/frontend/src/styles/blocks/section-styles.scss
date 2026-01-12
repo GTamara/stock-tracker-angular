@@ -1,8 +1,11 @@
-.section {
+.section-content {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  margin-bottom: 32px;
+}
+
+.section-bottom-gap {
+  margin-block-end: 2rem;
 }
 
 .section__title,
@@ -32,7 +35,8 @@ section .section-bg {
   background-blend-mode: lighten;
 }
 
-mat-card.card-with-shadow {
+mat-card.card-with-shadow,
+.card-with-shadow {
   border-left: 1px solid var(--mat-sys-primary);
   border-radius: 12px;
   transition: box-shadow 0.4s ease;

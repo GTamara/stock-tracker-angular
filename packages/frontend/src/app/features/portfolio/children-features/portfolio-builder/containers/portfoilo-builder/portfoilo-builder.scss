@@ -1,11 +1,11 @@
-@use "sass:list";
+@use 'mixins' as mixins;
 
 :host {
   position: relative;
   display: block;
   position: relative;
 
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
 
   .main-title {
@@ -16,9 +16,13 @@
   }
 
   .main-description {
-    margin-block-end: 1.5rem;
-    font-size: 0.9rem;
+    margin-block: 0.5rem 1.5rem;
+    font-size: 1rem;
   }
+}
+
+.flex-layout {
+  @include mixins.flex-column-layout;
 }
 
 mat-mdc-card-content {
@@ -43,34 +47,6 @@ mat-hint {
     color: var(--mat-sys-primary);
     margin-right: 8px;
     vertical-align: middle;
-  }
-}
-
-.form-section {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  margin-bottom: 32px;
-  padding: 24px;
-  border-radius: 12px;
-  border: 1px solid var(--mat-sys-outline-variant);
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-
-  .section-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--mat-sys-on-surface);
-    margin: 0;
-    font-size: 20px;
-    font-weight: 500;
-
-    mat-icon {
-      color: var(--mat-sys-primary);
-    }
   }
 }
 
@@ -108,27 +84,20 @@ mat-hint {
   }
 }
 
-.form-actions {
+.actions {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 32px;
-  padding-top: 20px;
-  border-top: 1px solid var(--mat-sys-outline-variant);
-}
 
-.reset-btn {
-  color: var(--mat-sys-on-surface-variant);
-}
-
-.action-buttons {
-  display: flex;
-  gap: 12px;
+  &__end {
+    display: flex;
+    gap: 1rem;
+  }
 }
 
 .global-errors {
   margin-top: 20px;
-  padding: 16px;
+  padding: 1rem;
   background: var(--mat-sys-error-container);
   border-radius: 8px;
   border-left: 4px solid var(--mat-sys-error);
@@ -138,23 +107,5 @@ mat-hint {
     align-items: center;
     gap: 8px;
     color: var(--mat-sys-on-error-container);
-  }
-}
-
-// Цвета для сегментов графика
-$portfolio-colors: var(--mat-sys-primary),
-  var(--mat-sys-secondary),
-  var(--mat-sys-tertiary),
-  var(--mat-sys-warning),
-  var(--mat-sys-error),
-  var(--mat-sys-primary-container),
-  var(--mat-sys-secondary-container),
-  var(--mat-sys-tertiary-container);
-
-@each $color in $portfolio-colors {
-  $index: list.index($portfolio-colors, $color);
-
-  .portfolio-color-#{$index} {
-    background: $color;
   }
 }

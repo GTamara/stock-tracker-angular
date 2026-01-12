@@ -83,7 +83,7 @@ export class MarketsFacadeService extends ComponentStore<{}> {
       case ETabTypes.COMMODITIES:
         return EFinancialInstrumentCategories.COMMODITIES;
       case ETabTypes.RUSSIAN_INDICES:
-        return EFinancialInstrumentCategories.RUSSIAN_INDICES;
+        return EFinancialInstrumentCategories.RUSSIAN_INDEXES;
       case ETabTypes.WORLD_INDICES:
         return EFinancialInstrumentCategories.WORLD_INDICES;
       case ETabTypes.CRYPTO:

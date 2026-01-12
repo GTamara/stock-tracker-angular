@@ -15,33 +15,18 @@ import { PortfolioMenuComponent } from '../../components/portfolio-menu/portfoli
 import { SvgDonutChartComponent } from '../../../../../../lib/ui/svg-donut-chart/svg-donut-chart';
 import { MetricsGridComponent } from '../../../../components/metrics-grid/metrics-grid';
 import { TranslocoPipe } from '@ngneat/transloco';
-
-interface PortfolioAsset {
-  symbol: string;
-  quantity: number;
-  targetPercent: number;
-  purchasePrice?: number;
-}
-
-interface Portfolio {
-  id: string;
-  name: string;
-  description: string;
-  createdAt: Date;
-  assets: PortfolioAsset[];
-}
-
+import { AssetsTableComponent } from '../../components/assets-table/assets-table';
+import { EFinancialInstrumentCategories } from '../../../../../../core/models/financial-instrument';
+import { Portfolio, PortfolioAsset } from '../../../../types/types';
 @Component({
   selector: 'app-portfolio-viewer',
   imports: [
     SvgDonutChartComponent,
     PortfolioMenuComponent,
     MetricsGridComponent,
+    AssetsTableComponent,
 
     DatePipe,
-    DecimalPipe,
-    PercentPipe,
-    CurrencyPipe,
     TranslocoPipe,
 
     MatIconModule,
@@ -53,7 +38,6 @@ interface Portfolio {
     MatTooltipModule,
     MatProgressBarModule,
     MatButtonModule,
-    MatMenuTrigger,
   ],
   providers: [PortfoloViewerDataService],
   templateUrl: './portfolio-viewer.html',
@@ -63,6 +47,8 @@ export class PortfolioViewerComponent {
 
   private readonly dataService = inject(PortfoloViewerDataService);
 
+  protected readonly portfolioSource: Signal<Portfolio | null>
+    = this.dataService.portfolioSource;
   protected readonly hasPortfolio: Signal<boolean> = this.dataService.hasPortfolio;
   protected readonly assets: Signal<PortfolioAsset[]> = this.dataService.assets;
 
@@ -82,11 +68,11 @@ export class PortfolioViewerComponent {
     description: 'Long-term investment strategy focused on technology and innovation',
     createdAt: new Date('2024-01-15'),
     assets: [
-      { symbol: 'GAZP', quantity: 150, targetPercent: 25, purchasePrice: 175.5 },
-      { symbol: 'SBER', quantity: 80, targetPercent: 20, purchasePrice: 270.0 },
-      { symbol: 'BTC', quantity: 0.2, targetPercent: 30, purchasePrice: 4200000 },
-      { symbol: 'GOLD', quantity: 15, targetPercent: 15, purchasePrice: 6300 },
-      { symbol: 'SU26238', quantity: 100, targetPercent: 10 }
+      { symbol: 'GAZP', category: EFinancialInstrumentCategories.STOCKS, quantity: 150, targetPercent: 25, purchasePrice: 175.5 },
+      { symbol: 'SBER', category: EFinancialInstrumentCategories.STOCKS,  quantity: 80, targetPercent: 20, purchasePrice: 270.0 },
+      { symbol: 'BTC', category: EFinancialInstrumentCategories.CRYPTO, quantity: 0.2, targetPercent: 30, purchasePrice: 4200000 },
+      { symbol: 'GOLD', category: EFinancialInstrumentCategories.COMMODITIES, quantity: 15, targetPercent: 15, purchasePrice: 6300 },
+      // { symbol: 'SU26238', category: EFinancialInstrumentCategories.BONDS, quantity: 100, targetPercent: 10 }
     ]
   });
 
@@ -166,7 +152,7 @@ export class PortfolioViewerComponent {
   diversificationScore() { return 0 }
 
   // UI состояния
-  selectedAsset = signal<string | null>(null);
+
   performanceClass = computed(() => this.dailyChange() >= 0 ? 'positive-chip' : 'negative-chip');
   performanceIcon = computed(() => this.dailyChange() >= 0 ? 'trending_up' : 'trending_down');
   performanceText = computed(() => this.dailyChange() >= 0 ? 'Up today' : 'Down today');
@@ -189,21 +175,6 @@ export class PortfolioViewerComponent {
     return names[symbol] || symbol;
   }
 
-  getAssetCategory(symbol: string): string {
-    const categories: Record<string, string> = {
-      'GAZP': 'stock', 'SBER': 'stock', 'BTC': 'crypto',
-      'GOLD': 'commodity', 'SU26238': 'bond'
-    };
-    return categories[symbol] || 'other';
-  }
-
-  calculateAssetValue(asset: PortfolioAsset): number {
-    const prices: Record<string, number> = {
-      'GAZP': 180.5, 'SBER': 275.3, 'BTC': 4500000,
-      'GOLD': 6500, 'SU26238': 1005.2
-    };
-    return (prices[asset.symbol] || 0) * asset.quantity;
-  }
 
   getPerformanceValue(asset: PortfolioAsset): number {
     const changes: Record<string, number> = {
@@ -211,33 +182,6 @@ export class PortfolioViewerComponent {
       'GOLD': 0.008, 'SU26238': 0.001
     };
     return changes[asset.symbol] || 0.01;
-  }
-
-  getPerformanceIcon(asset: PortfolioAsset): string {
-    return this.getPerformanceValue(asset) >= 0 ? 'trending_up' : 'trending_down';
-  }
-
-  getPerformanceColor(asset: PortfolioAsset): 'primary' | 'warn' {
-    return this.getPerformanceValue(asset) >= 0 ? 'primary' : 'warn';
-  }
-
-  getAllocationColor(percent: number): string {
-    if (percent > 30) return 'var(--mat-sys-error)';
-    if (percent > 20) return 'var(--mat-sys-warning)';
-    return 'var(--mat-sys-primary)';
-  }
-
-
-  selectAsset(symbol: string): void {
-    this.selectedAsset.set(symbol === this.selectedAsset() ? null : symbol);
-  }
-
-  viewAssetDetails(symbol: string): void {
-    console.log('View asset details:', symbol);
-  }
-
-  removeAsset(asset: PortfolioAsset): void {
-    console.log('Remove asset:', asset.symbol);
   }
 
   exportToCsv(): void {

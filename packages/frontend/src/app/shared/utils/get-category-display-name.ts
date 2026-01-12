@@ -8,7 +8,7 @@ export const getCategoryDisplayName = (category: EFinancialInstrumentCategories)
       return 'Currencies';
     case EFinancialInstrumentCategories.COMMODITIES:
       return 'Commodities';
-    case EFinancialInstrumentCategories.RUSSIAN_INDICES:
+    case EFinancialInstrumentCategories.RUSSIAN_INDEXES:
       return 'Russian Indices';
     case EFinancialInstrumentCategories.WORLD_INDICES:
       return 'World Indices';

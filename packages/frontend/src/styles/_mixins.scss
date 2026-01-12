@@ -1,0 +1,5 @@
+@mixin flex-column-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}

@@ -6,8 +6,6 @@
     matInput
     [formControl]="internalControl"
     [matAutocomplete]="auto"
-    placeholder="e.g., GAZP, SBER"
-
     (input)="onInput($event)"
   >
   <mat-icon matSuffix>search</mat-icon>
@@ -17,13 +15,21 @@
     [displayWith]="displayFn"
     (optionSelected)="onOptionSelected($event)"
   >
-    @for (option of filteredOptions; track $index) {
-    <mat-option [value]="option.symbol">
-      <div class="option-content">
-        <span class="symbol">{{option.symbol}}</span>
-        <span class="name">{{option.name}}</span>
-      </div>
-    </mat-option>
+    @for (item of filteredOptions; track $index) {
+    @let category = item[0];
+    @let categoryOptions = item[1];
+
+    <mat-optgroup [label]="category">
+      @for(it of categoryOptions; track $index) {
+        <mat-option [value]="it.symbol">
+        <div class="option-content">
+          <span class="symbol">{{it.symbol}}</span> |
+          <span class="name">{{it.name}}</span>
+        </div>
+      </mat-option>
+      }
+
+    </mat-optgroup>
     }
 
   </mat-autocomplete>
@@ -34,3 +40,4 @@
   }
 
 </mat-form-field>
+

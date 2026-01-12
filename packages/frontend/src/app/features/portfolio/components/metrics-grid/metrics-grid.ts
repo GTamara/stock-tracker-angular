@@ -50,7 +50,6 @@ export class MetricsGridComponent {
           : 'No data',
         icon: 'trending_up',
         color: 'success' as const,
-        change: bestPerformer?.changePercent,
         trend: bestPerformer?.changePercent && (bestPerformer.changePercent > 0) ? 'up' : 'down',
         hint: bestPerformer
           ? `${bestPerformer.name || bestPerformer.symbol || ''}: ${(bestPerformer.change ?? 0) >= 0 ? '+' : ''}${formatCurrency((bestPerformer.change ?? 0) * (bestPerformer.quantity || 0), 'ru-RU', 'RUB', 'symbol', '1.0-0')} today`
@@ -108,7 +107,6 @@ export class MetricsGridComponent {
   }
 
   private getTrend(score: number): Metric['trend'] {
-    console.log('score', score > 0);
     if (score > 0) return 'up';
     if (score === 0) return 'neutral';
     return 'down';

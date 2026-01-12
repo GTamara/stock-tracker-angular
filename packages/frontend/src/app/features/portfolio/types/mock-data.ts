@@ -93,14 +93,14 @@ export const MOCK_INSTRUMENTS: InstrumentWithCategory[] = [
     name: 'MOEX Index',
     [ALL_FI_KEYS.PRICE]: 3200.45,
     change: 0.018,
-    [ALL_FI_KEYS.CATEGORY]: EFinancialInstrumentCategories.RUSSIAN_INDICES,
+    [ALL_FI_KEYS.CATEGORY]: EFinancialInstrumentCategories.RUSSIAN_INDEXES,
   },
   {
     symbol: 'RTSI',
     name: 'RTS Index',
     [ALL_FI_KEYS.PRICE]: 1100.75,
     change: 0.021,
-    [ALL_FI_KEYS.CATEGORY]: EFinancialInstrumentCategories.RUSSIAN_INDICES,
+    [ALL_FI_KEYS.CATEGORY]: EFinancialInstrumentCategories.RUSSIAN_INDEXES,
   }
 ];
 

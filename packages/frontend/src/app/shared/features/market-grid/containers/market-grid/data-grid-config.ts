@@ -46,7 +46,7 @@ export class GridConfig {
         columns = COLUMN_SETS[EFinancialInstrumentCategories.BONDS];
         break;
       case EFinancialInstrumentCategories.WORLD_INDICES:
-      case EFinancialInstrumentCategories.RUSSIAN_INDICES:
+      case EFinancialInstrumentCategories.RUSSIAN_INDEXES:
         columns = COLUMN_SETS.INDIXES;
         break;
       case EFinancialInstrumentCategories.ETFs:

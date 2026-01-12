@@ -11,7 +11,7 @@ export class DashboardFacadeService extends ComponentStore<{}> {
   readonly stocks$ = this.priceWebSocketService.stocks$;
   readonly currencies$ = this.priceWebSocketService.currencies$;
   readonly commodities$ = this.priceWebSocketService.commodities$;
-  readonly russianIndices$ = this.priceWebSocketService.russianIndices$;
+  readonly russianIndexes$ = this.priceWebSocketService.russianIndexes$;
   readonly worldIndices$ = this.priceWebSocketService.worldIndices$;
   readonly crypto$ = this.priceWebSocketService.crypto$;
   readonly bonds$ = this.priceWebSocketService.bonds$;

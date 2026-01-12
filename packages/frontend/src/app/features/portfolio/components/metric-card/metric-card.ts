@@ -1,7 +1,7 @@
-import { AfterViewInit, Component, effect, input } from '@angular/core';
+import { Component, effect, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { JsonPipe, PercentPipe } from '@angular/common';
+import { PercentPipe } from '@angular/common';
 import { Metric } from '../../types/types';
 
 @Component({
@@ -18,12 +18,4 @@ import { Metric } from '../../types/types';
 export class MetricCardComponent {
 
   readonly metric = input.required<Metric>();
-
-
-  constructor() {
-    effect(() => {
-      console.log('MetricCardComponent', this.metric());
-    })
-   }
-
 }

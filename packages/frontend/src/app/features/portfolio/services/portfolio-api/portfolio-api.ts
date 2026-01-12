@@ -27,13 +27,6 @@ export class PortfolioApiService {
 
   getPortfolio(): Observable<PortfolioResponse> {
     return this.httpClient.get<PortfolioResponse>('/api/portfolio');
-    // return of({
-    //   id: '1',
-    //   name: 'My Portfolio',
-    //   description: 'This is my portfolio',
-    //   createdAt: new Date(),
-    //   assets: MOCK_PORTFOLIO_ASSETS,
-    // });
   }
 }
 

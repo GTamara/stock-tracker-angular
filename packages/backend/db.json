@@ -17,7 +17,7 @@
           "EUR/RUB"
         ],
         "commodities": "all",
-        "russianIndices": [
+        "russianIndexes": [
           "IMOEX"
         ],
         "worldIndices": [
@@ -41,8 +41,8 @@
       },
       "portfolio": {
         "id": "portfolio_1767627013155",
-        "name": "My Portfolio",
-        "description": "This is my portfolio",
+        "name": "Growth Portfolio",
+        "description": "Long-term investment strategy focused on technology and innovation",
         "assets": [
           {
             "symbol": "GAZP",
@@ -81,7 +81,7 @@
           },
           {
             "symbol": "RTSI",
-            "category": "russianIndices",
+            "category": "russianIndexes",
             "quantity": 10,
             "targetPercent": 10,
             "purchasePrice": 10
@@ -98,7 +98,7 @@
         "stocks": [],
         "currencies": [],
         "commodities": [],
-        "russianIndices": [],
+        "russianIndexes": [],
         "worldIndices": [],
         "crypto": [],
         "bonds": [],
@@ -112,7 +112,7 @@
         "stocks": [],
         "currencies": [],
         "commodities": [],
-        "russianIndices": [],
+        "russianIndexes": [],
         "worldIndices": [],
         "crypto": [],
         "bonds": [],
@@ -120,6 +120,20 @@
       },
       "subscriptions": {},
       "createdAt": "2026-01-07T12:25:55.397Z"
+    },
+    "user_1768211619499_rxkwak": {
+      "favorites": {
+        "stocks": [],
+        "currencies": [],
+        "commodities": [],
+        "russianIndexes": [],
+        "worldIndices": [],
+        "crypto": [],
+        "bonds": [],
+        "etfs": []
+      },
+      "subscriptions": {},
+      "createdAt": "2026-01-12T09:53:39.507Z"
     }
   }
 }

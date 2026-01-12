@@ -47,7 +47,7 @@ export function isFinancialInstrumentKeyGuard(key: string): key is FinancialInst
 export enum EFinancialInstrumentCategories {
   CURRENCIES = 'currencies',
   COMMODITIES = 'commodities',
-  RUSSIAN_INDICES = 'russianIndices',
+  RUSSIAN_INDEXES = 'russianIndexes',
   WORLD_INDICES = 'worldIndices',
   STOCKS = 'stocks',
   CRYPTO = 'crypto',
