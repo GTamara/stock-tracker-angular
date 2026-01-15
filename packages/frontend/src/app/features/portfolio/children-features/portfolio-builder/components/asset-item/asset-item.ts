@@ -8,15 +8,14 @@ import { InstrumentsAutocompleteComponent } from '../instruments-autocomplete/in
 import { AssetFormGroup } from '../../services/portfolio-form-factory/portfolio-form-factory';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-import { EFinancialInstrumentCategories } from '../../../../../../core/models/financial-instrument';
+import { MatTooltip } from "@angular/material/tooltip";
+import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
 
 @Component({
   selector: 'app-asset-item',
   imports: [
     InstrumentsAutocompleteComponent,
-
     ReactiveFormsModule,
-
     MatChipsModule,
     MatCardModule,
     MatIconModule,
@@ -24,7 +23,8 @@ import { EFinancialInstrumentCategories } from '../../../../../../core/models/fi
     MatInputModule,
     MatButtonModule,
     MatError,
-  ],
+    MatTooltip
+],
   templateUrl: './asset-item.html',
   styleUrl: './asset-item.scss',
 })

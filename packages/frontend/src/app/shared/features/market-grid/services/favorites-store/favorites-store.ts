@@ -2,10 +2,10 @@ import { inject, Injectable } from '@angular/core';
 import { ComponentStore } from '@ngrx/component-store';
 import { FavoritesApiService } from '../favorites-api/favorites-api';
 import { catchError, EMPTY, map, Observable, switchMap, tap } from 'rxjs';
-import { PriceWebSocketService } from '../../../../../core/services/websocket/price-websocket';
-import { EFinancialInstrumentCategories } from '../../../../../core/models/financial-instrument';
-import { ToastService } from '../../../../../core/toast/toast.service';
-import { DeleteSymbolResponse, InstrumentDescriptor } from '../../../../../features/favorites/types/types';
+import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
+import { ToastService } from '@core/toast/toast.service';
+import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { DeleteSymbolResponse, InstrumentDescriptor } from '@features/favorites/types/types';
 
 @Injectable()
 export class FavoritesStoreService extends ComponentStore<{}> {

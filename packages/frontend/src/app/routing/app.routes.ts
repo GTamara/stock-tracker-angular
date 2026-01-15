@@ -15,7 +15,7 @@ export const routes: Routes = [
   },
   {
     path: ERoute.SETTINGS,
-    loadComponent: () => import('../pages/settings-page/settings-page')
+    loadComponent: () => import('../features/settings/containers/settings-page/settings-page')
       .then(m => m.SettingsPageComponent),
   },
   {

@@ -4,7 +4,6 @@
       "favorites": {
         "stocks": [
           "GAZP",
-          "LKOH",
           "ROSN",
           "YNDX",
           "VTBR",
@@ -16,7 +15,26 @@
         "currencies": [
           "EUR/RUB"
         ],
-        "commodities": "all",
+        "commodities": [
+          "BRENT",
+          "GOLD",
+          "SILVER",
+          "NATURALGAS",
+          "COPPER",
+          "WTI",
+          "PLATINUM",
+          "PALLADIUM",
+          "ALUMINUM",
+          "NICKEL",
+          "ZINC",
+          "WHEAT",
+          "CORN",
+          "SOYBEANS",
+          "SUGAR",
+          "COCOA",
+          "RUBBER",
+          "COTTON"
+        ],
         "russianIndexes": [
           "IMOEX"
         ],
@@ -45,95 +63,77 @@
         "description": "Long-term investment strategy focused on technology and innovation",
         "assets": [
           {
-            "symbol": "GAZP",
-            "category": "stocks",
+            "instrument": {
+              "name": "Газпром",
+              "symbol": "GAZP",
+              "category": "stocks"
+            },
             "quantity": 100,
             "targetPercent": 5,
             "purchasePrice": 175.5
           },
           {
-            "symbol": "SBER",
-            "category": "stocks",
+            "instrument": {
+              "name": "Сбербанк",
+              "symbol": "SBER",
+              "category": "stocks"
+            },
             "quantity": 50,
             "targetPercent": 15,
             "purchasePrice": 270
           },
           {
-            "symbol": "YNDX",
-            "category": "stocks",
+            "instrument": {
+              "name": "Yandex",
+              "symbol": "YNDX",
+              "category": "stocks"
+            },
             "quantity": 10,
             "targetPercent": 30,
             "purchasePrice": 2850.75
           },
           {
-            "symbol": "BTC",
-            "category": "crypto",
+            "instrument": {
+              "name": "Bitcoin",
+              "symbol": "BTC/RUB",
+              "category": "crypto"
+            },
             "quantity": 1,
             "targetPercent": 20,
             "purchasePrice": 42000
           },
           {
-            "symbol": "GOLD",
-            "category": "commodities",
+            "instrument": {
+              "name": "Gold",
+              "symbol": "GOLD",
+              "category": "commodities"
+            },
             "quantity": 10,
             "targetPercent": 20,
             "purchasePrice": 6500
           },
           {
-            "symbol": "RTSI",
-            "category": "russianIndexes",
+            "instrument": {
+              "name": "RTSI",
+              "symbol": "RTSI",
+              "category": "russianIndexes"
+            },
             "quantity": 10,
-            "targetPercent": 10,
+            "targetPercent": 9,
             "purchasePrice": 10
+          },
+          {
+            "instrument": "GBP/RUB",
+            "quantity": 1,
+            "targetPercent": 1,
+            "purchasePrice": 1
           }
         ],
-        "updatedAt": "2026-01-06T17:04:12.289Z",
+        "updatedAt": "2026-01-14T18:41:24.765Z",
         "createdAt": "2026-01-05T15:30:13.155Z"
       },
       "subscriptions": {},
       "createdAt": "2025-12-22T08:06:09.254Z"
-    },
-    "user_1767684820085_l76eco": {
-      "favorites": {
-        "stocks": [],
-        "currencies": [],
-        "commodities": [],
-        "russianIndexes": [],
-        "worldIndices": [],
-        "crypto": [],
-        "bonds": [],
-        "etfs": []
-      },
-      "subscriptions": {},
-      "createdAt": "2026-01-06T07:33:40.091Z"
-    },
-    "user_1767788755396_a08wjj": {
-      "favorites": {
-        "stocks": [],
-        "currencies": [],
-        "commodities": [],
-        "russianIndexes": [],
-        "worldIndices": [],
-        "crypto": [],
-        "bonds": [],
-        "etfs": []
-      },
-      "subscriptions": {},
-      "createdAt": "2026-01-07T12:25:55.397Z"
-    },
-    "user_1768211619499_rxkwak": {
-      "favorites": {
-        "stocks": [],
-        "currencies": [],
-        "commodities": [],
-        "russianIndexes": [],
-        "worldIndices": [],
-        "crypto": [],
-        "bonds": [],
-        "etfs": []
-      },
-      "subscriptions": {},
-      "createdAt": "2026-01-12T09:53:39.507Z"
     }
   }
 }

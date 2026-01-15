@@ -2,14 +2,14 @@ import { Component, effect, inject, OnInit, signal, WritableSignal } from '@angu
 import { ActivatedRoute, Router, RouterModule, RouterOutlet } from '@angular/router';
 import { ETabTypes } from '../../types';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
-import { ERoute } from '../../../../routing/types';
 import { MatIconModule } from '@angular/material/icon';
-import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
-import { WebSocketConnectionFactory } from '../../../../core/services/websocket/websocket-connection-factory';
 import { MarketsFacadeService } from '../../services/markets-facade/markets-facade';
-import { CATEGORY_URL_PARAMETER } from '../../../../routing/constants';
-import { getCategoryDisplayName } from '../../../../shared/utils/get-category-display-name';
-import { EFinancialInstrumentCategories } from '../../../../core/models/financial-instrument';
+import { WebSocketConnectionFactory } from '@core/services/websocket/websocket-connection-factory';
+import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
+import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { getCategoryDisplayName } from '@shared/utils/get-category-display-name';
+import { CATEGORY_URL_PARAMETER } from '@routing/constants';
+import { ERoute } from '@routing/types';
 
 type Tab = {
   type: ETabTypes;

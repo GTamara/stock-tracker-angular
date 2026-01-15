@@ -1,6 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
-import { MainLayoutComponent } from './layout/containers/main-layout/main-layout';
-import { ThemeService } from './core/services/theme/theme';
+import { Component, inject } from '@angular/core';
+import { ThemeService } from '@core/services/theme/theme';
+import { MainLayoutComponent } from '@layout/containers/main-layout/main-layout';
 @Component({
   selector: 'app-root',
   imports: [

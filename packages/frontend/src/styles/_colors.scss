@@ -32,13 +32,14 @@ $colors-theme-dark: mat.define-theme((
   --mat-secondary-98: #{mat.get-theme-color($colors-theme-light, secondary, 98)};
 
   --section-bg-gradient: radial-gradient(
-      circle at -15% -10%,
-      var(--mat-sys-secondary-container) 8%,
-      var(--mat-sys-surface-variant) 35%,
-      var(--mat-secondary-98) 55%,
-      var(--mat-sys-surface-variant) 75%,
-      var(--mat-sys-secondary-container) 100%
+    circle at -15% -10%,
+    var(--mat-sys-secondary-container) 8%,
+    var(--mat-sys-surface-variant) 35%,
+    var(--mat-secondary-98) 55%,
+    var(--mat-sys-surface-variant) 75%,
+    var(--mat-sys-secondary-container) 100%
   );
+
   --shadowed-hover-effect: 0 4px 200px rgba(7, 203, 199, 0.1) inset;
   --shadow-color: rgba(0, 80, 78, 0.3);
 }
@@ -49,14 +50,21 @@ $colors-theme-dark: mat.define-theme((
   // --accent-light-color: var(--mat-primary-70);
   --neutral-variant-color: var(--neutral-variant-95);
   --neutral-color: var(--neutral-95);
+  --section-bg-gradient: radial-gradient(
+    circle at -15% -10%,
+    var(--mat-sys-secondary-container) 8%,
+    var(--mat-sys-surface-variant) 35%,
+    var(--mat-secondary-98) 55%,
+    var(--mat-sys-surface-variant) 75%,
+    var(--mat-sys-secondary-container) 100%
+  );
 
   --section-bg-gradient: radial-gradient(
-      circle at -15% -10%,
-      var(--mat-sys-secondary-container) 8%,
-      var(--mat-sys-surface-variant) 35%,
-      var(--mat-tertiary-30) 55%,
-      var(--mat-sys-surface-variant) 75%,
-      var(--mat-sys-secondary-container) 100%
+    circle at -15% -10%,
+    #122746 8%,
+    #0d1e32 25%,
+    #024445 60%,
+    #0a1525 100%
   );
 
   --shadowed-hover-effect: 0 4px 200px rgba(210, 254, 171, 0.1) inset;
@@ -65,19 +73,30 @@ $colors-theme-dark: mat.define-theme((
 
 :root {
   --toolbar-gradient-light: linear-gradient(30deg,
-      #abd5bd 0%,
-      #a0c6d2 25%,
-      #b4e0c8 50%,
-      /* Яркий зелёный в центре */
-      #a0c6d2 85%,
-      #abd5bd 100%);
+    #abd5bd 0%,
+    #a0c6d2 25%,
+    #b4e0c8 50%,
+    /* Яркий зелёный в центре */
+    #a0c6d2 85%,
+    #abd5bd 100%
+  );
+
+  --toolbar-gradient-light: linear-gradient(
+    30deg,
+    #abd5bd 0%,
+    #b7e1ee 25%,
+    #caffed 50%,
+    #d1f4ff 85%,
+    #abd5bd 100%
+  );
 
   --toolbar-gradient-dark: linear-gradient(30deg,
-      #1e3a5f 0%,
-      #1a5276 25%,
-      #1d8a8c 50%,
-      #1a5276 75%,
-      #1e3a5f 100%);
+    #1e3a5f 0%,
+    #1a5276 25%,
+    #1d8a8c 50%,
+    #1a5276 75%,
+    #1e3a5f 100%
+  );
 
   --app-title-gradient-light: linear-gradient(
     155deg,
@@ -98,6 +117,9 @@ $colors-theme-dark: mat.define-theme((
 
   --stock-up-dark: #00e676;
   --stock-up-light: #269561;
+
+  --stock-worn-dark: #fdd835;
+  --stock-worn-light: #fdd835;
 
   --stock-down-dark: #e53935;
   --stock-down-light: #e53935;

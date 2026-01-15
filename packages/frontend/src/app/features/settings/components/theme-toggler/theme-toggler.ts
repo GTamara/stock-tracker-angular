@@ -1,8 +1,7 @@
-import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatSlideToggleChange, MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { ThemeService } from '../../../../core/services/theme/theme';
-import { Theme } from '../../../../core/services/theme/theme-types';
+import { ThemeService } from '@core/services/theme/theme';
 
 @Component({
   selector: 'app-theme-toggler',

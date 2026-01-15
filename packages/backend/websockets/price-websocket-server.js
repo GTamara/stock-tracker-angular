@@ -90,7 +90,7 @@ export function createPriceWebSocketServer(server) {
                     clearInterval(interval);
                 }
             }
-        }, 1500);
+        }, 3000);
 
         ws.on('close', (code, reason) => {
             console.log('📈 Price WebSocket disconnected', code, reason);

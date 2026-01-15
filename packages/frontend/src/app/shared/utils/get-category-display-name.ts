@@ -1,4 +1,4 @@
-import { EFinancialInstrumentCategories } from '../../core/models/financial-instrument';
+import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
 
 export const getCategoryDisplayName = (category: EFinancialInstrumentCategories): string => {
   switch (category) {

@@ -18,8 +18,7 @@
             {{(p?.createdAt | date) || 'Just created'}}
           </div>
         </mat-chip>
-        <mat-chip [class.positive-chip]="dailyChange() >= 0" [class.negative-chip]="dailyChange() < 0"
-          variant="outlined">
+        <mat-chip [class.positive-chip]="performanceClass()">
           <div class="meta__chip">
             <mat-icon>{{performanceIcon()}}</mat-icon>
             {{performanceText()}}
@@ -37,7 +36,7 @@
     <mat-icon>assessment</mat-icon>
     {{ 'portfolio.summary.portfolioSummary' | transloco }}
   </h3>
-  <app-metrics-grid />
+  <app-viewer-metrics-grid />
 </section>
 
 <!-- Allocation Chart -->
@@ -62,84 +61,19 @@
       {{(p?.assets?.length || 0)}} assets
     </mat-chip>
   </div>
-  <app-assets-table [assets]="p?.assets" />
+  <app-assets-table [assets]="wsAssetsData()" />
 </div>
 
 <!-- Insights Section -->
 @if (p?.assets && (p?.assets || []).length > 0) {
-<div class="insights-section">
+<section class="section-content section-bg">
   <h3 class="section-title">
     <mat-icon secondary-color>insights</mat-icon>
     Portfolio Insights
   </h3>
 
-  <div class="insights-grid">
-    <mat-card class="insight-card" appearance="outlined">
-      <mat-card-header>
-        <mat-card-title>Diversification Score</mat-card-title>
-        <mat-card-subtitle>Based on allocation distribution</mat-card-subtitle>
-      </mat-card-header>
-      <mat-card-content>
-        <div class="score-container">
-          <div class="score-value">{{diversificationScore()}}/10</div>
-          <mat-progress-bar [value]="diversificationScore() * 10" mode="determinate" [color]="diversificationScore() > 7 ? 'primary' :
-                                           diversificationScore() > 4 ? 'accent' : 'warn'">
-          </mat-progress-bar>
-          <div class="score-feedback">
-            @if (diversificationScore() > 7) {
-            <mat-icon class="positive">check_circle</mat-icon>
-            <span>Well diversified</span>
-            } @else if (diversificationScore() > 4) {
-            <mat-icon class="warning">info</mat-icon>
-            <span>Moderate diversification</span>
-            } @else {
-            <mat-icon class="negative">warning</mat-icon>
-            <span>Consider adding more assets</span>
-            }
-          </div>
-        </div>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card class="insight-card" appearance="outlined">
-      <mat-card-header>
-        <mat-card-title>Top Holdings</mat-card-title>
-        <mat-card-subtitle>Largest positions</mat-card-subtitle>
-      </mat-card-header>
-      <mat-card-content>
-        <div class="holdings-list">
-          @for (holding of topHoldings(); track holding.symbol; let i = $index) {
-          <div class="holding-item">
-            <div class="holding-rank">{{i + 1}}</div>
-            <div class="holding-info">
-              <div class="holding-symbol">{{holding.symbol}}</div>
-              <div class="holding-name">{{getAssetName(holding.symbol)}}</div>
-            </div>
-            <div class="holding-percent">{{holding.targetPercent}}%</div>
-          </div>
-          }
-        </div>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card class="insight-card" appearance="outlined">
-      <mat-card-header>
-        <mat-card-title>Risk Level</mat-card-title>
-        <mat-card-subtitle>Based on asset composition</mat-card-subtitle>
-      </mat-card-header>
-      <mat-card-content>
-        <div class="risk-indicator">
-          <div class="risk-level" [style.--risk-value]="riskLevel()"></div>
-          <div class="risk-labels">
-            <span>Conservative</span>
-            <span>Moderate</span>
-            <span>Aggressive</span>
-          </div>
-        </div>
-      </mat-card-content>
-    </mat-card>
-  </div>
-</div>
+  <app-insights-grid />
+</section>
 }
 <mat-divider class="divider"></mat-divider>
 

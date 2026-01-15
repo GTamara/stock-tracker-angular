@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
+import { Instrument } from '@core/models/financial-instrument';
 import { ComponentStore } from '@ngrx/component-store';
-import { Instrument } from '../../../../core/models/financial-instrument';
 
 interface State {
   stocks: {

@@ -6,6 +6,7 @@ const DEFAULT_PORTFOLIO: Portfolio = {
   description: 'Long-term growth portfolio with tech focus',
   assets: [],
   createdAt: new Date(),
+  riskLevel: 50,
 };
 
 export const getPortfolioData = (): Portfolio => {

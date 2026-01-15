@@ -1,8 +1,8 @@
 import { Component, computed, input } from '@angular/core';
-import { Instrument } from '../../../../core/models/financial-instrument';
-import { PriceAnimateDirective } from '../../../../lib/directives/price-animate/price-animate';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { Instrument } from '@core/models/financial-instrument';
+import { PriceAnimateDirective } from '@lib/directives/price-animate/price-animate';
 
 @Component({
   selector: 'app-instrument-card-item',
@@ -15,7 +15,6 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   templateUrl: './instrument-card-item.html',
   styleUrls: [
     './instrument-card-item.scss',
-    '../../../../lib/directives/price-animate/price-animate.scss',
   ]
 })
 export class InstrumentCardItemComponent {

@@ -1,11 +1,11 @@
 import { inject, Injectable } from '@angular/core';
-import { EFinancialInstrumentCategories } from '../../../../core/models/financial-instrument';
 import { ActivatedRoute, NavigationStart, NavigationEnd, Router } from '@angular/router';
 import { catchError, debounceTime, distinctUntilChanged, EMPTY, filter, map, Observable, switchMap, tap } from 'rxjs';
 import { ETabTypes, isTabTypeGuard } from '../../types';
 import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
 import { ComponentStore } from '@ngrx/component-store';
-import { CATEGORY_URL_PARAMETER } from '../../../../routing/constants';
+import { CATEGORY_URL_PARAMETER } from '@routing/constants';
+import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
 
 @Injectable()
 export class MarketsFacadeService extends ComponentStore<{}> {

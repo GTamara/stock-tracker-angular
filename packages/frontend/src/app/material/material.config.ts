@@ -1,5 +1,5 @@
 import { MAT_CARD_CONFIG } from '@angular/material/card';
-import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatFormFieldDefaultOptions } from '@angular/material/form-field';
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 
 const appearanceConfig = {
   appearance: 'outline',

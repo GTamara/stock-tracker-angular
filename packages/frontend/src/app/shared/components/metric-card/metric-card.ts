@@ -1,8 +1,8 @@
-import { Component, effect, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { PercentPipe } from '@angular/common';
-import { Metric } from '../../types/types';
+import { Metric } from '@core/models/metrics';
 
 @Component({
   selector: 'app-metric-card',

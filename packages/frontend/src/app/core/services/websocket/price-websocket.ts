@@ -1,17 +1,17 @@
 import { inject, Injectable } from '@angular/core';
 import { WebSocketConnectionFactory } from './websocket-connection-factory';
 import { ComponentStore } from '@ngrx/component-store';
-import { WSConnectionState, EProtocols, EMessageType, WebSocketConfig, WSConnectionStatuses } from './types';
-import { EFinancialInstrumentCategories, Instrument, isFinancialInstrumentCategoryGuard } from '../../models/financial-instrument';
+import { WSConnectionState, EProtocols, EMessageType, WebSocketConfig, WSConnectionStatuses, SourceInstrumentsDataByCategory } from './types';
 import { catchError, defer, EMPTY, exhaustMap, filter, finalize, Observable, retry, Subject, tap } from 'rxjs';
-import { ToastService } from '../../toast/toast.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isConnected } from './websocket-helpers';
 import { WebSocketSubject } from 'rxjs/webSocket';
 import { WebSocketStateService } from './websocket-state.service';
-import { convertMapToObject } from '../../../lib/utils/helper-functions/convert-map-to-object';
-import { All } from '../../models/types';
-import { convertMapToArray } from '../../../lib/utils/helper-functions/convert-map-to-array';
+import { EFinancialInstrumentCategories, Instrument, isFinancialInstrumentCategoryGuard } from '@core/models/financial-instrument';
+import { convertMapToArray } from '@lib/utils/helper-functions/convert-map-to-array';
+import { convertMapToObject } from '@lib/utils/helper-functions/convert-object-to-map';
+import { All } from '@core/models/types';
+import { ToastService } from '@core/toast/toast.service';
 export interface PriceMessage {
   type: EMessageType;
   payload?: {
@@ -132,7 +132,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
   readonly crypto$ = this.select(state => convertMapToArray(state.data.crypto));
   readonly bonds$ = this.select(state => convertMapToArray(state.data.bonds));
   readonly etfs$ = this.select(state => convertMapToArray(state.data.etfs));
-  readonly allData$ = this.select(state => {
+  readonly allData$: Observable<SourceInstrumentsDataByCategory> = this.select(state => {
     return {
       [EFinancialInstrumentCategories.STOCKS]: convertMapToArray(state.data.stocks),
       [EFinancialInstrumentCategories.CURRENCIES]: convertMapToArray(state.data.currencies),

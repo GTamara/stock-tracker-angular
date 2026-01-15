@@ -4,12 +4,12 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { FinInstrumentCard } from '../../components/fin-instrument-card/fin-instrument-card';
 import { DashboardFacadeService } from '../../services/dashboard-facade/dashboard-facade';
-import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
-import { WebSocketConnectionFactory } from '../../../../core/services/websocket/websocket-connection-factory';
 import { SortField } from '../../types/fin-instrument-types';
-import { LocaleService } from '../../../../core/services/locale/locale';
-import { ERoute } from '../../../../routing/types';
 import { ETabTypes } from '../../../markets/types';
+import { LocaleService } from '@core/services/locale/locale';
+import { WebSocketConnectionFactory } from '@core/services/websocket/websocket-connection-factory';
+import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
+import { ERoute } from '@routing/types';
 
 interface FinancialInstrument {
   symbol: string;

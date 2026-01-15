@@ -2,7 +2,7 @@ import { DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
-import { Instrument } from '../../../../core/models/financial-instrument';
+import { Instrument } from '@core/models/financial-instrument';
 
 @Component({
   selector: 'app-market-statistics',

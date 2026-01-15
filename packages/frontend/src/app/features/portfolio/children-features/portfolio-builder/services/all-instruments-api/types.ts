@@ -1,4 +1,4 @@
-import { EFinancialInstrumentCategories } from '../../../../../../core/models/financial-instrument';
+import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
 
 export type InstrumentAutocompleteItem = {
   name: string;

@@ -5,7 +5,6 @@ import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/ma
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { map, startWith } from 'rxjs';
-import { MOCK_INSTRUMENTS } from '../../../../types/mock-data';
 import { MatIconModule } from '@angular/material/icon';
 import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
 import { InstrumentAutocompleteItem, InstrumentsByCategories } from '../../services/all-instruments-api/types';
@@ -37,7 +36,7 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
 
   private readonly dataService = inject(AllInstrumentsDataService);
 
-  readonly internalControl = new FormControl<string>('');
+  readonly internalControl = new FormControl<InstrumentAutocompleteItem | null>(null);
 
   readonly allInstrumentsData: Signal<InstrumentsByCategories> = this.dataService.allInstrumentsData;
 
@@ -45,7 +44,10 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
     startWith(''),
     map((search) => {
       if (!search) return [];
-      return this.filterInstruments(search);
+      if (typeof search === 'string') {
+        return this.filterInstruments(search);
+      }
+      return [];
     })
   );
 
@@ -76,8 +78,9 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
   }
 
   onOptionSelected(evt: MatAutocompleteSelectedEvent): void {
-    const symbol: string = evt.option.value;
-    this.onChange(symbol);
+    const instrument: InstrumentAutocompleteItem = evt.option.value;
+    this.internalControl.setValue(instrument);
+    this.onChange(instrument); // Отправляем объект родителю
   }
 
   onInput(event: any): void {
@@ -85,23 +88,21 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
     this.onChange(event.target.value);
   }
 
-  displayFn(symbol: string): string {
-    if (!symbol) return '';
-    const instrument = MOCK_INSTRUMENTS.find(i => i.symbol === symbol);
-    return instrument ? `${instrument.symbol} - ${instrument.name}` : symbol;
+  displayFn(instrument: InstrumentAutocompleteItem): string {
+    if (!instrument) return '';
+    return instrument ? `${instrument.symbol} - ${instrument.name}` : '';
   }
 
   // Для связи с родительской формой
-  private onChange = (value: string) => { };
-  private onTouched = () => { };
+  private onChange = (value: InstrumentAutocompleteItem) => { };
+  onTouched = () => { };
 
-  writeValue(value: string): void {
+  writeValue(value: InstrumentAutocompleteItem): void {
     this.internalControl.setValue(value, { emitEvent: false });
   }
 
   registerOnChange(fn: any): void {
     this.onChange = fn;
-    this.internalControl.valueChanges.subscribe(fn);
   }
 
   registerOnTouched(fn: any): void {

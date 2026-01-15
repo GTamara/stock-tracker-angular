@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
-import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
-import { filter, first, Observable, switchMap, take, tap, timeout } from 'rxjs';
+import { Observable, switchMap, tap } from 'rxjs';
 import { ComponentStore } from '@ngrx/component-store';
+import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
 
 @Injectable()
 export class DashboardFacadeService extends ComponentStore<{}> {

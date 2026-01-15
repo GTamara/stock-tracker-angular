@@ -1,11 +1,27 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Portfolio } from '../../../portfolio/types/types';
-import { Observable, of } from 'rxjs';
-import { MOCK_PORTFOLIO_ASSETS } from '../../../portfolio/types/mock-data';
+import { Observable } from 'rxjs';
+import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+
+export type PortfolioAssetsResponse = {
+  category: EFinancialInstrumentCategories;
+  name: string;
+  purchasePrice: number;
+  quantity: number;
+  symbol: string;
+  targetPercent: number;
+}
 
 type PortfolioResponse = {
-  portfolio: Portfolio,
+  portfolio: {
+    id?: string | undefined;
+    name: string;
+    description: string;
+    createdAt?: Date | undefined;
+    riskLevel: number;
+    assets: PortfolioAssetsResponse[];
+},
   success: boolean,
   error?: string,
 }

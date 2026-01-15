@@ -1,7 +1,6 @@
-import { Component, computed, input, signal, WritableSignal } from '@angular/core';
-import { WSConnectionStatus, WSConnectionStatuses } from '../../../core/services/websocket/types';
+import { Component, computed, input } from '@angular/core';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { IndicatorSize } from './types';
+import { WSConnectionStatus } from '@core/services/websocket/types';
 
 @Component({
   selector: 'app-indicator',

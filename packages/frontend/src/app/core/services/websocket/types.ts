@@ -61,5 +61,5 @@ export enum EMessageType {
   ERROR = 'ERROR'
 }
 
-export type PriceData = Record<EFinancialInstrumentCategories, Instrument[]>;
+export type SourceInstrumentsDataByCategory = Record<EFinancialInstrumentCategories, Instrument[] | undefined>;
 

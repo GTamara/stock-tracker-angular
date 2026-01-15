@@ -9,7 +9,13 @@
   <mat-card-header class="asset-header">
     <mat-card-title>Asset #{{ i + 1 }}</mat-card-title>
 
-    <button mat-icon-button error-color (click)="removeAsset()" class="remove-button">
+    <button
+      mat-icon-button
+      error-color
+      matTooltip="Удалить инструмент"
+      (click)="removeAsset()"
+      class="remove-button"
+      >
       <mat-icon>delete_forever</mat-icon>
     </button>
 
@@ -18,8 +24,9 @@
   <mat-card-content class="asset-content">
     <div class="asset-fields-grid">
       <!-- Symbol с автодополнением -->
-      <app-instruments-autocomplete formControlName="symbol"
-        [hasRequiredError]="!!asset.get('symbol')?.hasError('required')"
+      <app-instruments-autocomplete
+        formControlName="instrument"
+        [hasRequiredError]="!!asset.controls.instrument.hasError('required')"
       />
 
       <!-- Количество -->

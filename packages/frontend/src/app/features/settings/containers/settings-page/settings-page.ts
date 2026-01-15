@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { ThemeTogglerComponent } from '../../features/settings/components/theme-toggler/theme-toggler';
-import { LanguageControlComponent } from '../../features/settings/components/language-control/language-control';
+import { ThemeTogglerComponent } from '../../components/theme-toggler/theme-toggler';
+import { LanguageControlComponent } from '../../components/language-control/language-control';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';

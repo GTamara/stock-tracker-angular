@@ -5,14 +5,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { SortField, SortState } from '../../types/fin-instrument-types';
 import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
-import { Instrument } from '../../../../core/models/financial-instrument';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { PriceAnimateDirective } from '../../../../lib/directives/price-animate/price-animate';
-import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
-import { FilterMenuComponent } from '../../../../lib/ui/filter-menu/filter-menu';
 import { RouterLink, RouterModule } from "@angular/router";
 import { InstrumentCardItemComponent } from '../instrument-card-item/instrument-card-item';
 import { MatButtonModule } from '@angular/material/button';
+import { FilterMenuComponent } from '@lib/ui/filter-menu/filter-menu';
+import { SpinnerComponent } from '@lib/ui/spinner/spinner';
+import { Instrument } from '@core/models/financial-instrument';
 
 @Component({
   selector: 'app-fin-instrument-card',

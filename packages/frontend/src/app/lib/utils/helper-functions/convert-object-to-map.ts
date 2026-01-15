@@ -1,4 +1,4 @@
-import { All } from '../../../core/models/types';
+import { All } from '@core/models/types';
 
 export function convertMapToObject(symbols: Map<string, Set<string> | All>) {
   const obj: Record<string, string[]> = {};

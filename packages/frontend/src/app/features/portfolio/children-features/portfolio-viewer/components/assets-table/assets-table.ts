@@ -1,7 +1,7 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { PortfolioAsset } from '../../../../types/types';
-import { CurrencyPipe, DecimalPipe, PercentPipe } from '@angular/common';
+import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTableModule } from '@angular/material/table';
@@ -11,7 +11,6 @@ import { MatButtonModule } from '@angular/material/button';
   selector: 'app-assets-table',
   imports: [
     CurrencyPipe,
-    PercentPipe,
     DecimalPipe,
 
     MatIconModule,
@@ -30,59 +29,44 @@ export class AssetsTableComponent {
   selectedAsset = signal<string | null>(null);
   displayedColumns = ['symbol', 'allocation', 'quantity', 'value', 'performance', 'actions']
 
-  getAssetCategory(symbol: string): string {
-    const categories: Record<string, string> = {
-      'GAZP': 'stock', 'SBER': 'stock', 'BTC': 'crypto',
-      'GOLD': 'commodity', 'SU26238': 'bond'
-    };
-    return categories[symbol] || 'other';
-  }
+  protected readonly computedDataSource = computed(() => {
+    const source: PortfolioAsset[] = this.assets() || [];
 
-  // Методы для шаблона
-  getAssetName(symbol: string): string {
-    const names: Record<string, string> = {
-      'GAZP': 'Gazprom', 'SBER': 'Sberbank', 'BTC': 'Bitcoin',
-      'GOLD': 'Gold', 'SU26238': 'OFZ 26238'
-    };
-    return names[symbol] || symbol;
-  }
+    return source.map(asset => ({
+        ...asset,
+        allocationColor: this.getAllocationColor(asset.targetPercent),
+        currentValue: this.calculateAssetValue(asset),
+        performanceIcon: this.getPerformanceIcon(asset),
+      })
+    );
+  });
 
   getAllocationColor(percent: number): string {
-    if (percent > 30) return 'var(--mat-sys-error)';
+    if (percent >= 30) return 'var(--mat-sys-error)';
     if (percent > 20) return 'var(--mat-sys-warning)';
     return 'var(--mat-sys-primary)';
   }
 
   calculateAssetValue(asset: PortfolioAsset): number {
-    const prices: Record<string, number> = {
-      'GAZP': 180.5, 'SBER': 275.3, 'BTC': 4500000,
-      'GOLD': 6500, 'SU26238': 1005.2
-    };
-    return (prices[asset.symbol] || 0) * asset.quantity;
-  }
-
-  getPerformanceColor(asset: PortfolioAsset): 'primary' | 'warn' {
-    return this.getPerformanceValue(asset) >= 0 ? 'primary' : 'warn';
-  }
-
-  getPerformanceValue(asset: PortfolioAsset): number {
-    const changes: Record<string, number> = {
-      'GAZP': 0.023, 'SBER': 0.015, 'BTC': 0.045,
-      'GOLD': 0.008, 'SU26238': 0.001
-    };
-    return changes[asset.symbol] || 0.01;
+    return asset.instrument?.price * asset.quantity;
   }
 
   getPerformanceIcon(asset: PortfolioAsset): string {
-    return this.getPerformanceValue(asset) >= 0 ? 'trending_up' : 'trending_down';
+    return asset.instrument?.change >= 0 || (asset.instrument?.changePercent ?? 0) >= 0
+      ? 'trending_up'
+      : 'trending_down';
   }
+
+  trackByFn = (index: number, item: PortfolioAsset): string => {
+    return item.instrument?.symbol;
+  };
 
   viewAssetDetails(symbol: string): void {
     console.log('View asset details:', symbol);
   }
 
   removeAsset(asset: PortfolioAsset): void {
-    console.log('Remove asset:', asset.symbol);
+    console.log('Remove asset:', asset.instrument);
   }
 
   selectAsset(symbol: string): void {

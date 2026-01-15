@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { EFinancialInstrumentCategories, isFinancialInstrumentCategoryGuard } from '../../../../core/models/financial-instrument';
 import { RequestedDataSubscriptionState } from '../../types';
-import { mergeCollectionsToSet } from '../../../../core/utils/helper-functions/merge-collections';
+import { EFinancialInstrumentCategories, isFinancialInstrumentCategoryGuard } from '@core/models/financial-instrument';
+import { mergeCollectionsToSet } from '@core/utils/helper-functions/merge-collections';
 
 @Injectable({
   providedIn: 'root',

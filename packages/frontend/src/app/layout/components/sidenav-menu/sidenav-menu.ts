@@ -3,7 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatNavList } from '@angular/material/list';
 import { RouterLink, RouterModule } from '@angular/router';
-import { ERoute } from '../../../routing/types';
+import { ERoute } from '@routing/types';
 
 @Component({
   selector: 'app-sidenav-menu',

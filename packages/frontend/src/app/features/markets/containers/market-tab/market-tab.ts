@@ -5,11 +5,11 @@ import { ActivatedRoute } from '@angular/router';
 import { catchError, combineLatest, EMPTY, map, Observable, tap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { MarketsFacadeService } from '../../services/markets-facade/markets-facade';
-import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
 import { MarketStatisticsComponent } from '../../components/market-statistics/market-statistics';
-import { EFinancialInstrumentCategories, Instrument } from '../../../../core/models/financial-instrument';
-import { MarketGridComponent } from '../../../../shared/features/market-grid/containers/market-grid/market-grid';
-import { GridConfig } from '../../../../shared/features/market-grid/containers/market-grid/data-grid-config';
+import { EFinancialInstrumentCategories, Instrument } from '@core/models/financial-instrument';
+import { MarketGridComponent } from '@shared/features/market-grid/containers/market-grid/market-grid';
+import { SpinnerComponent } from '@lib/ui/spinner/spinner';
+import { GridConfig } from '@shared/features/market-grid/containers/market-grid/data-grid-config';
 
 // Пример discriminated union автоматически сужает тип в каждом @case, но важно убрать все ?
 type GridState =

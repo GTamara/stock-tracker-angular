@@ -1,30 +1,31 @@
-import { CurrencyPipe, DatePipe, DecimalPipe, formatCurrency, PercentPipe } from '@angular/common';
-import { Component, computed, inject, Signal, signal } from '@angular/core';
+import { Component, computed, inject, Signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { SEGMENT_COLORS } from '../../../../../../shared/constants/segment-colors';
 import { PortfoloViewerDataService } from '../../services/portfolio-viewer-data/portfolio-viewer-data';
 import { PortfolioMenuComponent } from '../../components/portfolio-menu/portfolio-menu';
-import { SvgDonutChartComponent } from '../../../../../../lib/ui/svg-donut-chart/svg-donut-chart';
-import { MetricsGridComponent } from '../../../../components/metrics-grid/metrics-grid';
 import { TranslocoPipe } from '@ngneat/transloco';
 import { AssetsTableComponent } from '../../components/assets-table/assets-table';
-import { EFinancialInstrumentCategories } from '../../../../../../core/models/financial-instrument';
 import { Portfolio, PortfolioAsset } from '../../../../types/types';
+import { ViewerMetricsGridComponent } from '../../components/viewer-metrics-grid/viewer-metrics-grid';
+import { InsightsGridComponent } from '../../components/insights-grid/insights-grid';
+import { SvgDonutChartComponent } from '@lib/ui/svg-donut-chart/svg-donut-chart';
+import { DatePipe } from '@angular/common';
+import { ALL_FI_KEYS } from '@core/models/financial-instrument';
 @Component({
   selector: 'app-portfolio-viewer',
   imports: [
     SvgDonutChartComponent,
     PortfolioMenuComponent,
-    MetricsGridComponent,
+    ViewerMetricsGridComponent,
     AssetsTableComponent,
+    InsightsGridComponent,
 
     DatePipe,
     TranslocoPipe,
@@ -50,139 +51,25 @@ export class PortfolioViewerComponent {
   protected readonly portfolioSource: Signal<Portfolio | null>
     = this.dataService.portfolioSource;
   protected readonly hasPortfolio: Signal<boolean> = this.dataService.hasPortfolio;
-  protected readonly assets: Signal<PortfolioAsset[]> = this.dataService.assets;
+  protected readonly assets: Signal<PortfolioAsset[]> = this.dataService.storedAssets;
+  protected readonly totalValue: Signal<number> = this.dataService.totalValue;
+  protected readonly dailyChange: Signal<{ rubles: number; percent: number }>
+    = this.dataService.dailyChange;
+  protected readonly wsAssetsData: Signal<PortfolioAsset[]> = this.dataService.wsAssetsData;
 
   protected readonly donutChartSource = computed(() => {
     const assets = this.assets();
 
     return assets.map((asset) => ({
-      symbol: asset.symbol,
+      symbol: asset.instrument?.[ALL_FI_KEYS.SYMBOL],
       percent: asset.targetPercent
     }));
   });
 
-  // Моковые данные для отображения
-  portfolio = signal<Portfolio>({
-    id: '1',
-    name: 'Growth Portfolio',
-    description: 'Long-term investment strategy focused on technology and innovation',
-    createdAt: new Date('2024-01-15'),
-    assets: [
-      { symbol: 'GAZP', category: EFinancialInstrumentCategories.STOCKS, quantity: 150, targetPercent: 25, purchasePrice: 175.5 },
-      { symbol: 'SBER', category: EFinancialInstrumentCategories.STOCKS,  quantity: 80, targetPercent: 20, purchasePrice: 270.0 },
-      { symbol: 'BTC', category: EFinancialInstrumentCategories.CRYPTO, quantity: 0.2, targetPercent: 30, purchasePrice: 4200000 },
-      { symbol: 'GOLD', category: EFinancialInstrumentCategories.COMMODITIES, quantity: 15, targetPercent: 15, purchasePrice: 6300 },
-      // { symbol: 'SU26238', category: EFinancialInstrumentCategories.BONDS, quantity: 100, targetPercent: 10 }
-    ]
-  });
-
-  // Вычисляемые значения
-  totalValue = computed(() => {
-    const prices: Record<string, number> = {
-      'GAZP': 180.5, 'SBER': 275.3, 'BTC': 4500000, 'GOLD': 6500, 'SU26238': 1005.2
-    };
-
-    return this.portfolio().assets.reduce((total, asset) => {
-      const price = prices[asset.symbol] || 0;
-      return total + (asset.quantity * price);
-    }, 0);
-  });
-
-  dailyChange = computed(() => {
-    // Моковые изменения
-    const changes: Record<string, number> = {
-      'GAZP': 0.023, 'SBER': 0.015, 'BTC': 0.045, 'GOLD': 0.008, 'SU26238': 0.001
-    };
-
-    const total = this.portfolio().assets.reduce((sum, asset) => {
-      return sum + (asset.targetPercent / 100 * (changes[asset.symbol] || 0.01));
-    }, 0);
-
-    return total / 100; // Преобразуем в проценты
-  });
-
-  topHoldings = computed(() => {
-    return [...this.portfolio().assets]
-      .sort((a, b) => b.targetPercent - a.targetPercent)
-      .slice(0, 3);
-  });
-
-  riskLevel = computed(() => {
-    // Простая логика: чем больше крипты и акций, тем выше риск
-    const riskyAssets = this.portfolio().assets.filter(a =>
-      ['BTC', 'ETH'].includes(a.symbol) || a.targetPercent > 30
-    ).length;
-
-    return Math.min(100, riskyAssets * 25);
-  });
-
-  metrics = computed(() => {
-    const dailyPL = this.totalValue() * this.dailyChange();
-
-    return [
-      {
-        icon: 'account_balance',
-        label: 'Total Value',
-        value: formatCurrency(this.totalValue(), 'ru-RU', 'RUB', 'symbol', '1.0-0'),
-        color: 'primary-color',
-        change: this.dailyChange()
-      },
-      {
-        icon: 'pie_chart',
-        label: 'Allocation',
-        value: this.totalAllocation() + '%',
-        color: 'secondary-color'
-      },
-      {
-        icon: 'hub',
-        label: 'Diversification',
-        value: this.diversificationScore() + '/10',
-        color: '--mat-sys-surface-variant'
-      },
-      {
-        icon: 'trending_up',
-        label: 'Daily P&L',
-        value: formatCurrency(dailyPL, 'ru-RU', 'RUB', 'symbol', '1.0-0'),
-        color: this.dailyChange() >= 0 ? 'positive' : 'negative',
-        change: this.dailyChange()
-      }
-    ];
-  });
-
-  diversificationScore() { return 0 }
-
   // UI состояния
-
-  performanceClass = computed(() => this.dailyChange() >= 0 ? 'positive-chip' : 'negative-chip');
-  performanceIcon = computed(() => this.dailyChange() >= 0 ? 'trending_up' : 'trending_down');
-  performanceText = computed(() => this.dailyChange() >= 0 ? 'Up today' : 'Down today');
-
-  // Для таблицы
-  displayedColumns = ['symbol', 'allocation', 'quantity', 'value', 'performance', 'actions'];
-  SEGMENT_COLOTS = SEGMENT_COLORS;
-
-  // Заглушки для методов
-  ngOnInit(): void {
-    console.log('Portfolio Viewer initialized');
-  }
-
-  // Методы для шаблона
-  getAssetName(symbol: string): string {
-    const names: Record<string, string> = {
-      'GAZP': 'Gazprom', 'SBER': 'Sberbank', 'BTC': 'Bitcoin',
-      'GOLD': 'Gold', 'SU26238': 'OFZ 26238'
-    };
-    return names[symbol] || symbol;
-  }
-
-
-  getPerformanceValue(asset: PortfolioAsset): number {
-    const changes: Record<string, number> = {
-      'GAZP': 0.023, 'SBER': 0.015, 'BTC': 0.045,
-      'GOLD': 0.008, 'SU26238': 0.001
-    };
-    return changes[asset.symbol] || 0.01;
-  }
+  performanceClass = computed(() => this.dailyChange().rubles >= 0 ? 'positive-chip' : 'negative-chip');
+  performanceIcon = computed(() => this.dailyChange().rubles >= 0 ? 'trending_up' : 'trending_down');
+  performanceText = computed(() => this.dailyChange().rubles >= 0 ? 'Up today' : 'Down today');
 
   exportToCsv(): void {
     console.log('Export to CSV');
@@ -195,14 +82,6 @@ export class PortfolioViewerComponent {
   rebalancePortfolio(): void {
     console.log('Rebalance portfolio');
   }
-
-  getPerformanceClass(): string {
-    return this.dailyChange() >= 0 ? 'positive-chip' : 'negative-chip';
-  }
-
-  totalAllocation = computed(() => {
-    return this.portfolio().assets.reduce((sum, asset) => sum + asset.targetPercent, 0);
-  });
 
   onEdit(): void {
     console.log('Edit portfolio');

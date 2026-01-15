@@ -1,0 +1,24 @@
+:host {
+  container-type: inline-size;
+  container-name: host-container;
+}
+
+.section-title {
+  color: var(--mat-sys-on-primary-container);
+
+  mat-icon {
+    color: var(--mat-sys-on-primary-container);
+  }
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 16px;
+}
+
+@container host-container (width <= 620px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { SEGMENT_COLORS } from '../../../shared/constants/segment-colors';
+import { SEGMENT_COLORS } from '@shared/constants/segment-colors';
 
 type DonutData = {
   symbol: string;

@@ -1,0 +1,156 @@
+@use '@angular/material' as mat;
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  border-radius: 12px;
+
+  mat-card-header {
+    padding-bottom: 8px;
+
+    mat-card-title {
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    mat-card-subtitle {
+      font-size: 14px;
+    }
+  }
+}
+
+.score-container {
+  .score-value {
+    font-size: 32px;
+    font-weight: 600;
+    // color: var(--mat-sys-primary);
+    margin-bottom: 12px;
+  }
+
+  mat-progress-bar {
+    &.positive {
+      @include mat.progress-bar-overrides((
+        active-indicator-color: var(--stock-up),
+      ));
+    }
+
+    &.negative {
+      @include mat.progress-bar-overrides((
+        active-indicator-color: var(--stock-down),
+      ));
+    }
+
+    &.warning {
+      @include mat.progress-bar-overrides((
+        active-indicator-color: var(--stock-worn),
+      ));
+    }
+  }
+
+  .score-value,
+  mat-icon {
+    &.positive {
+      color: var(--stock-up);
+    }
+
+    &.negative {
+      color: var(--stock-down);
+    }
+
+    &.warning {
+      color: var(--stock-worn);
+    }
+  }
+
+  .score-feedback {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+}
+
+.holdings-list {
+  .holding-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .holding-rank {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--mat-sys-primary-container);
+      color: var(--mat-sys-on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .holding-info {
+      flex: 1;
+
+      .holding-symbol {
+        font-weight: 500;
+        color: var(--mat-sys-on-surface);
+      }
+
+      .holding-name {
+        font-size: 12px;
+        color: var(--mat-sys-on-surface-variant);
+        margin-top: 2px;
+      }
+    }
+
+    .holding-percent {
+      font-weight: 500;
+      color: var(--mat-sys-primary);
+      font-feature-settings: 'tnum';
+    }
+  }
+}
+
+.risk-indicator {
+  padding: 16px 0;
+
+  .risk-level {
+    height: 8px;
+    background: linear-gradient(to right, #21f3d7 0%, #e2ff00 60%, #F44336 100%);
+    border-radius: 4px;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: calc(var(--risk-value) * 1%);
+      width: 16px;
+      height: 16px;
+      background: var(--mat-sys-surface);
+      border: 2px solid var(--mat-sys-primary);
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
+  .risk-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--mat-sys-on-surface-variant);
+  }
+}

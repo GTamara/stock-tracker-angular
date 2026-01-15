@@ -1,0 +1,63 @@
+@let score = diversificationScore();
+@let progressUI = progressBarUI();
+
+<div class="grid-container">
+  <mat-card class="card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Diversification Score</mat-card-title>
+      <mat-card-subtitle>Based on allocation distribution</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="score-container">
+        <div class="score-value" [class]="progressUI?.score">{{score}} / 10</div>
+        <mat-progress-bar
+          [class]="progressUI?.score"
+          [value]="score * 10"
+          mode="determinate"
+        />
+        <div class="score-feedback">
+          <mat-icon [class]="progressUI?.score">{{progressUI?.icon}}</mat-icon>
+          <span>{{progressUI?.title}}</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Top Holdings</mat-card-title>
+      <mat-card-subtitle>Largest positions</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="holdings-list">
+        @for (holding of topHoldings(); track holding.symbol; let i = $index) {
+        <div class="holding-item">
+          <div class="holding-rank">{{i + 1}}</div>
+          <div class="holding-info">
+            <div class="holding-symbol">{{holding.symbol}}</div>
+            <div class="holding-name">{{ holding.name }}</div>
+          </div>
+          <div class="holding-percent">{{holding.targetPercent}}%</div>
+        </div>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Risk Level</mat-card-title>
+      <mat-card-subtitle>Based on asset composition</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="risk-indicator">
+        <div class="risk-level" [style.--risk-value]="riskLevel()"></div>
+        <div class="risk-labels">
+          <span>Conservative</span>
+          <span>Moderate</span>
+          <span>Aggressive</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

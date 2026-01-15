@@ -3,6 +3,7 @@ import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@ang
 import { Portfolio, PortfolioAsset } from '../../../../types/types';
 import * as PortfolioValidators from '../../validators/portfolio.validators';
 import * as AssetValidators from '../../validators/asset.validators';
+import { Instrument } from '@core/models/financial-instrument';
 
 export type PortfolioBuilderForm = FormGroup<{
   name: FormControl<string>;
@@ -11,7 +12,7 @@ export type PortfolioBuilderForm = FormGroup<{
 }>;
 
 export type AssetFormGroup = FormGroup<{
-  symbol: NonNullable<FormControl<string>>;
+  instrument: NonNullable<FormControl<Instrument>>;
   quantity: NonNullable<FormControl<number>>;
   targetPercent: NonNullable<FormControl<number>>;
   purchasePrice: NonNullable<FormControl<number>>;
@@ -61,7 +62,7 @@ export class PortfolioFormFactory {
 
   private createAssetGroup(asset: PortfolioAsset): AssetFormGroup {
     return this.fb.nonNullable.group({
-      symbol: this.fb.nonNullable.control<string>(asset.symbol, [
+      instrument: this.fb.nonNullable.control<Instrument>(asset.instrument, [
         Validators.required,
         AssetValidators.validateSymbolExists
       ]),

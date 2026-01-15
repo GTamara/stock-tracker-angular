@@ -27,11 +27,8 @@ export interface Instrument {
   [ALL_FI_KEYS.REGION]?: string;
   [ALL_FI_KEYS.UNIT]?: string;
   [ALL_FI_KEYS.CAPITALIZATION]?: string;
+  [ALL_FI_KEYS.CATEGORY]: EFinancialInstrumentCategories;
 }
-
-export type InstrumentWithCategory
-  = Instrument
-    & { category: EFinancialInstrumentCategories };
 
 export type FinancialInstrumentsMap = Map<string, Instrument>;
 
@@ -58,6 +55,7 @@ export enum EFinancialInstrumentCategories {
 export function isFinancialInstrumentCategoryGuard(
   val: unknown
 ): val is EFinancialInstrumentCategories {
+
   if (!val) {
     return false;
   }

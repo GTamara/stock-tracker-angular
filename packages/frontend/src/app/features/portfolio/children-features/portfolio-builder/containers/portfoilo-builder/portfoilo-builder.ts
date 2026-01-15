@@ -13,13 +13,13 @@ import { PortfolioSummaryComponent } from '../../components/portfolio-summary/po
 import { AssetFormGroup, PortfolioBuilderForm } from '../../services/portfolio-form-factory/portfolio-form-factory';
 import { AssetItemComponent } from '../../components/asset-item/asset-item';
 import { PortfolioBuilderDataService } from '../../services/portfolio-builder-data/portfolio-builder-data';
-import { SpinnerComponent } from '../../../../../../lib/ui/spinner/spinner';
 import { TranslocoPipe } from '@ngneat/transloco';
 import { Portfolio, PortfolioAsset } from '../../../../types/types';
-import { EFinancialInstrumentCategories } from '../../../../../../core/models/financial-instrument';
 import { MatDividerModule } from '@angular/material/divider';
 import { AllInstrumentsApiService } from '../../services/all-instruments-api/all-instruments-api';
 import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
+import { SpinnerComponent } from '@lib/ui/spinner/spinner';
+import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
 
 @Component({
   selector: 'app-portfolio-builder',
@@ -86,8 +86,8 @@ export class PortfolioBuilderComponent {
   }
 
   protected getAssetCategory(i: number): EFinancialInstrumentCategories | undefined {
-    const symbol = this.assets.at(i).controls.symbol?.value;
-    return this.formAssetsWithCategory().find(a => a.symbol === symbol)?.category;
+    const symbol = this.assets.at(i).controls.instrument?.value; // !!!!!!!!!!?
+    return this.formAssetsWithCategory().find(a => a.instrument === symbol)?.category;
   }
 
   // ========== FORM ACTIONS ==========
@@ -103,8 +103,6 @@ export class PortfolioBuilderComponent {
     }
     const formData = this.portfolioForm.value;
     this.builderStore.savePortfolio(formData as Portfolio);
-    console.log('Portfolio submitted:', formData);
-
   }
 
   protected savePortfolioAsDraft(): void {
@@ -139,6 +137,6 @@ export class PortfolioBuilderComponent {
   }
 
   trackByAsset(assetGroup: AssetFormGroup): string {
-    return assetGroup.controls.symbol.value;
+    return assetGroup.controls.instrument.value?.symbol;
   }
 }

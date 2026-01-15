@@ -28,7 +28,10 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "stylePreprocessorOptions": {
-              "includePaths": ["src/styles"]
+              "includePaths": [
+                "src/styles",
+                "src/app/lib"
+              ]
             },
             "assets": [
               {
@@ -80,7 +83,16 @@
           }
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.spec.json",
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "src/styles",
+                "src/app/lib"
+              ]
+            }
+          }
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",

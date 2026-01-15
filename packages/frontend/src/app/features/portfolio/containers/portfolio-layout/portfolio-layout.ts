@@ -11,11 +11,6 @@ import { MatTableModule } from '@angular/material/table';
     MatIconModule,
     MatTableModule,
   ],
-  viewProviders: [
-    // PortfolioApiService,
-    // PortfolioStoreService,
-    // MetricsStoreService,
-  ],
   providers: [
     RouterModule,
   ],

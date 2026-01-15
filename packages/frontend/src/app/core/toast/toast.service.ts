@@ -1,6 +1,6 @@
 import { ComponentRef, createComponent, EnvironmentInjector, inject, Injectable, OnDestroy, OutputRefSubscription } from '@angular/core';
 import { ToastConfig, ToastModel } from './types';
-import { ToastComponent } from '../../lib/ui/toast/toast';
+import { ToastComponent } from '@lib/ui/toast/toast';
 
 // Дефолтные настройки
 const DEFAULT_TOAST_CONFIG: Required<Omit<ToastConfig, 'message'>> = {

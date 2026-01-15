@@ -1,16 +1,14 @@
-import { EFinancialInstrumentCategories } from '../../../core/models/financial-instrument';
+import { EFinancialInstrumentCategories, Instrument } from '../../../core/models/financial-instrument';
 
 export interface PortfolioAsset {
-  symbol: string;
-  category: EFinancialInstrumentCategories;
+  instrument: Instrument;
+  category?: EFinancialInstrumentCategories;
   name?: string;
   quantity: number;
   targetPercent: number;
   purchasePrice: number;
-  price?: number;
-  change?: number;
-  changePercent?: number;
-  currentPrice?: number;
+  change?: number; // TODO: убрать
+  changePercent?: number; // TODO: убрать
 }
 
 export type Portfolio = {
@@ -18,6 +16,7 @@ export type Portfolio = {
   name: string;
   description: string;
   createdAt?: Date;
+  riskLevel: number;
   assets: PortfolioAsset[];
 }
 
@@ -26,13 +25,8 @@ export interface PortfolioForm {
   description: string;
   assets: PortfolioAsset[];
 }
-export interface Metric {
-  label: string;
-  value: string | number;
-  change?: number;
-  hint?: string;
-  icon?: string;
-  color?: 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info';
-  trend?: 'up' | 'down' | 'neutral';
-  error?: boolean;
+export interface PortfolioInstrument {
+  name: string;
+  category: EFinancialInstrumentCategories;
+  symbol: string;
 }

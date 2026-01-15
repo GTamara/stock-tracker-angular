@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MetricsGridComponent } from './metrics-grid';
+import { ViewerMetricsGridComponent } from './viewer-metrics-grid';
 
-describe('MetricsGridComponent', () => {
-  let component: MetricsGridComponent;
-  let fixture: ComponentFixture<MetricsGridComponent>;
+describe('ViewerMetricsGridComponent', () => {
+  let component: ViewerMetricsGridComponent;
+  let fixture: ComponentFixture<ViewerMetricsGridComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MetricsGridComponent]
+      imports: [ViewerMetricsGridComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(MetricsGridComponent);
+    fixture = TestBed.createComponent(ViewerMetricsGridComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

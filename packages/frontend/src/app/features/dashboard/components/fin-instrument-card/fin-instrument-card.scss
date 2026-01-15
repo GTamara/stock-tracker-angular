@@ -1,3 +1,9 @@
+@mixin card-flex-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
 .widget-card {
 
   mat-card-header {
@@ -88,32 +94,26 @@
 }
 
 .always-visible {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  @include card-flex-layout;
 }
 
 /* Контейнер для скрываемых элементов */
 .expandable-section {
   display: grid;
   grid-template-rows: 0fr;          /* Начальная высота = 0 (скрыто) */
-  transition: grid-template-rows 300ms cubic-bezier(0.4, 0, 0.2, 1);
-  opacity: 0.9;                     /* Легкая прозрачность в закрытом состоянии */
+  transition: grid-template-rows 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 12px;
 }
 
 /* Когда раскрыто */
 .expandable-section.expanded {
   grid-template-rows: 1fr;          /* Высота по содержимому */
-  opacity: 1;                       /* Полная непрозрачность */
 }
 
 /* Внутренний контент скрываемой части */
 .expandable-content {
   min-height: 0;                    /* КРИТИЧЕСКИ ВАЖНО! Позволяет сжиматься */
   overflow: hidden;                 /* Скрываем выходящее за пределы */
-
-  /* Плавное появление содержимого */
-  transition: opacity 0.3s ease .1s; /* Задержка для синхронизации с высотой */
 }
 
 mat-card-actions {

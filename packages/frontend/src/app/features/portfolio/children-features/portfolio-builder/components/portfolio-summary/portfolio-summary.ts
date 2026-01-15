@@ -9,15 +9,15 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { AllocationChartComponent } from '../allocation-chart/allocation-chart';
-import { MetricsGridComponent } from '../../../../components/metrics-grid/metrics-grid';
 import { TranslocoPipe } from '@ngneat/transloco';
+import { BuilderMetricsGridComponent } from '../builder-metrics-grid/builder-metrics-grid';
 
 
 @Component({
   selector: 'app-portfolio-summary',
   imports: [
     AllocationChartComponent,
-    MetricsGridComponent,
+    BuilderMetricsGridComponent,
 
     CommonModule,
     ReactiveFormsModule,

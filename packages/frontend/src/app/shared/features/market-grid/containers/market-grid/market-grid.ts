@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { AfterViewInit, Component, computed, effect, inject, input, InputSignal, output, OutputEmitterRef, signal, Signal, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, computed, effect, inject, input, InputSignal, signal, Signal, ViewChild } from '@angular/core';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -16,9 +16,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { GridConfig } from './data-grid-config';
 import { switchMap } from 'rxjs';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { PriceAnimateDirective } from '../../../../../lib/directives/price-animate/price-animate';
-import { EFinancialInstrumentCategories, FinancialInstrumentKey, Instrument } from '../../../../../core/models/financial-instrument';
 import { FavoritesStoreService } from '../../services/favorites-store/favorites-store';
+import { EFinancialInstrumentCategories, FinancialInstrumentKey, Instrument } from '@core/models/financial-instrument';
+import { PriceAnimateDirective } from '@lib/directives/price-animate/price-animate';
 
 type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
 
@@ -49,7 +49,6 @@ type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
   templateUrl: './market-grid.html',
   styleUrls: [
     './market-grid.scss',
-    '../../../../../lib/directives/price-animate/price-animate.scss',
   ],
 })
 export class MarketGridComponent implements AfterViewInit {
@@ -217,7 +216,7 @@ export class MarketGridComponent implements AfterViewInit {
   }
 
   trackByFn = (index: number, item: Instrument): string => {
-    return item.symbol; // Уникальный идентификатор
+    return item.symbol;
   };
 
 }

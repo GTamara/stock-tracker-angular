@@ -1,7 +1,7 @@
 import { Component, input, InputSignal, output, OutputEmitterRef } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { SortCode, SortField, SortState } from '../../../features/dashboard/types/fin-instrument-types';
+import { SortCode, SortField, SortState } from '@features/dashboard/types/fin-instrument-types';
 
 
 

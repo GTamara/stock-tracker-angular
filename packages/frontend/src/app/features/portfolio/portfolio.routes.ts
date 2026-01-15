@@ -6,8 +6,9 @@ import { PortfolioStoreService } from './services/portfolio-store/portfolio-stor
 import { PortfolioApiService } from './services/portfolio-api/portfolio-api';
 import { PortfolioFormFactory } from './children-features/portfolio-builder/services/portfolio-form-factory/portfolio-form-factory';
 import { PortfolioBuilderDataService } from './children-features/portfolio-builder/services/portfolio-builder-data/portfolio-builder-data';
-import { PriceWebSocketService } from '../../core/services/websocket/price-websocket';
-import { WebSocketConnectionFactory } from '../../core/services/websocket/websocket-connection-factory';
+import { PortfoloViewerDataService } from './children-features/portfolio-viewer/services/portfolio-viewer-data/portfolio-viewer-data';
+import { WebSocketConnectionFactory } from '@core/services/websocket/websocket-connection-factory';
+import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
 
 export const PORTFOLIO_ROUTES: Routes = [
   {
@@ -17,9 +18,7 @@ export const PORTFOLIO_ROUTES: Routes = [
       WebSocketConnectionFactory,
       PriceWebSocketService,
       PortfolioApiService,
-      // PortfolioBuilderFormService,
       PortfolioStoreService,
-      // PortfolioBuilderStoreService,
       {
         provide: 'DEBUG',
         useValue: () => console.log('🟡 PARENT ROUTE PROVIDERS INIT')
@@ -30,8 +29,7 @@ export const PORTFOLIO_ROUTES: Routes = [
       {
         path: '',
         providers: [
-          PortfolioFormFactory, // TODO: should remove later!!!
-          PortfolioBuilderDataService, // TODO: should remove later!!!
+          PortfoloViewerDataService,
         ],
         component: PortfolioViewerComponent,
         pathMatch: 'full',
@@ -42,10 +40,6 @@ export const PORTFOLIO_ROUTES: Routes = [
         providers: [
           PortfolioFormFactory,
           PortfolioBuilderDataService,
-          {
-            provide: 'DEBUG_CHILD',
-            useValue: () => console.log('🟢 CHILD ROUTE PROVIDERS INIT')
-          }
         ]
       }
     ],

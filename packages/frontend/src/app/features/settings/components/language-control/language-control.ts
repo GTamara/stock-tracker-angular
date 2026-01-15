@@ -1,13 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, Signal, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Signal } from '@angular/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
 import { TitleCasePipe } from '@angular/common';
-import { TranslocoService } from '@ngneat/transloco';
-import { TRANSLOCO_CONF } from '../../../../transloco/transloco-conf';
-import { LanguageNamePipe } from '../../../../lib/pipes/language-name/language-name-pipe';
 import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
-import { LanguageService } from '../../../../core/services/language/language';
 import { AVAILABLE_LANGUAGES, Language } from '../../../../transloco/transloco-types';
+import { LanguageNamePipe } from '@lib/pipes/language-name/language-name-pipe';
+import { LanguageService } from '@core/services/language/language';
 
 @Component({
   selector: 'app-lang-control',

@@ -1,39 +1,42 @@
 import { Component, computed, inject, Signal } from '@angular/core';
 import { formatCurrency } from '@angular/common';
-import { Metric, PortfolioAsset } from '../../types/types';
-import { PortfolioBuilderDataService } from '../../children-features/portfolio-builder/services/portfolio-builder-data/portfolio-builder-data';
-import { MetricCardComponent } from '../metric-card/metric-card';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslocoPipe } from '@ngneat/transloco';
+import { PortfoloViewerDataService } from '../../services/portfolio-viewer-data/portfolio-viewer-data';
+import { PortfolioAsset } from '../../../../types/types';
+import { Metric } from '@core/models/metrics';
+import { MetricCardComponent } from '@shared/components/metric-card/metric-card';
 
 @Component({
-  selector: 'app-metrics-grid',
+  selector: 'app-viewer-metrics-grid',
   imports: [
     TranslocoPipe,
 
     MetricCardComponent,
     MatIconModule,
   ],
-  templateUrl: './metrics-grid.html',
-  styleUrl: './metrics-grid.scss',
+  templateUrl: './viewer-metrics-grid.html',
+  styleUrl: './viewer-metrics-grid.scss',
 })
-export class MetricsGridComponent {
+export class ViewerMetricsGridComponent {
 
-  private readonly builderStore = inject(PortfolioBuilderDataService);
+  private readonly dataService = inject(PortfoloViewerDataService);
 
-  private readonly totalAllocation: Signal<number> = this.builderStore.totalAllocation;
-  private readonly totalValue: Signal<number> = this.builderStore.totalValue;
-  private readonly hasAllocationError: Signal<boolean> = this.builderStore.hasAllocationError;
-  private readonly assetsCount: Signal<number> = this.builderStore.assetsCount;
-  private readonly diversificationScore: Signal<number> = this.builderStore.diversificationScore;
-  private readonly dailyChange: Signal<{ rubles: number; percent: number }> = this.builderStore.dailyChange;
-  private readonly bestPerformer: Signal<Partial<PortfolioAsset> | null> = this.builderStore.bestPerformer;
+  private readonly totalAllocation: Signal<number> = this.dataService.totalAllocation;
+  private readonly totalValue: Signal<number> = this.dataService.totalValue;
+  private readonly assetsCount: Signal<number> = this.dataService.assetsCount;
+  private readonly diversificationScore: Signal<number> = this.dataService.diversificationScore;
+  private readonly dailyChange: Signal<{ rubles: number; percent: number }> = this.dataService.dailyChange;
+  private readonly bestPerformer: Signal<PortfolioAsset | null> = this.dataService.bestPerformer;
+  protected readonly isConnectionReady = this.dataService.isConnectionReady;
   // private readonly worstPerformer: Signal<Partial<PortfolioAsset> | null> = this.builderStore.worstPerformer;
 
   readonly metrics = computed<Metric[]>(() => {
     const diversificationScore: number = this.diversificationScore();
     const dailyPL = this.dailyChange();
-    const bestPerformer: Partial<PortfolioAsset> | null = this.bestPerformer();
+    const bestPerformer: PortfolioAsset | null = this.bestPerformer();
+    const changePercent = bestPerformer?.instrument.changePercent ?? 0;
+
     return [
       {
         label: 'Daily P&L',
@@ -46,15 +49,17 @@ export class MetricsGridComponent {
       {
         label: 'Best Performer',
         value: bestPerformer
-          ? `${bestPerformer.symbol || ''} • ${(bestPerformer.changePercent ?? 0).toFixed(2)}%`
+          ? `${bestPerformer.instrument.symbol || ''} • ${changePercent.toFixed(2)}%`
           : 'No data',
         icon: 'trending_up',
         color: 'success' as const,
-        trend: bestPerformer?.changePercent && (bestPerformer.changePercent > 0) ? 'up' : 'down',
+        trend: changePercent && (changePercent ?? 0 > 0)
+          ? 'up'
+          : 'down',
         hint: bestPerformer
-          ? `${bestPerformer.name || bestPerformer.symbol || ''}: ${(bestPerformer.change ?? 0) >= 0 ? '+' : ''}${formatCurrency((bestPerformer.change ?? 0) * (bestPerformer.quantity || 0), 'ru-RU', 'RUB', 'symbol', '1.0-0')} today`
+          ? `${bestPerformer.name || bestPerformer.instrument || ''}: ${(bestPerformer.change ?? 0) >= 0 ? '+' : ''}${formatCurrency((bestPerformer.change ?? 0) * (bestPerformer.quantity || 0), 'ru-RU', 'RUB', 'symbol', '1.0-0')} today`
           : undefined,
-        badge: bestPerformer?.symbol
+        badge: bestPerformer?.instrument
       },
       {
         label: 'Estimated Value',
@@ -71,7 +76,7 @@ export class MetricsGridComponent {
       },
       {
         label: 'Diversification',
-        value: `${diversificationScore}/10`,
+        value: `${diversificationScore} / 10`,
         icon: 'hub',
         color: this.getDiversificationColor(diversificationScore),
         hint: 'Based on allocation distribution',
@@ -82,8 +87,6 @@ export class MetricsGridComponent {
         value: `${this.totalAllocation().toFixed(2)}%`,
         icon: 'pie_chart',
         color: 'primary' as const,
-        error: this.hasAllocationError(),
-        hint: this.hasAllocationError() ? 'Should be exactly 100%' : undefined
       },
     ]
   });

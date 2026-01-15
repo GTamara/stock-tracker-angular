@@ -1,13 +1,13 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { FavoritesFacadeService } from '../../services/favorites-facade/favorites-facade';
-import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
-import { WebSocketConnectionFactory } from '../../../../core/services/websocket/websocket-connection-factory';
 import { AsyncPipe } from '@angular/common';
-import { SpinnerComponent } from '../../../../lib/ui/spinner/spinner';
 import { map } from 'rxjs';
-import { EFinancialInstrumentCategories, Instrument } from '../../../../core/models/financial-instrument';
 import { MatIconModule } from '@angular/material/icon';
-import { MarketGridComponent } from '../../../../shared/features/market-grid/containers/market-grid/market-grid';
+import { SpinnerComponent } from '@lib/ui/spinner/spinner';
+import { MarketGridComponent } from '@shared/features/market-grid/containers/market-grid/market-grid';
+import { WebSocketConnectionFactory } from '@core/services/websocket/websocket-connection-factory';
+import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
+import { EFinancialInstrumentCategories, Instrument } from '@core/models/financial-instrument';
 
 @Component({
   selector: 'app-favorites',

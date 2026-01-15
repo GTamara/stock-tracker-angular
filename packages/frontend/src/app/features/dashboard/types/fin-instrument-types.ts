@@ -1,4 +1,4 @@
-import { Instrument } from '../../../core/models/financial-instrument';
+import { Instrument } from '@core/models/financial-instrument';
 
 export type SortDirection = 'asc' | 'desc' | 'none';
 

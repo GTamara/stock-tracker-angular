@@ -1,7 +1,7 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { SEGMENT_COLORS } from '../../../shared/constants/segment-colors';
+import { SEGMENT_COLORS } from '@shared/constants/segment-colors';
 
 const RADIUS = 100;
 const INNER_RADIUS = 50;
