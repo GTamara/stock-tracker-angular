@@ -14,7 +14,7 @@ import { AssetFormGroup, PortfolioBuilderForm } from '../../services/portfolio-f
 import { AssetItemComponent } from '../../components/asset-item/asset-item';
 import { PortfolioBuilderDataService } from '../../services/portfolio-builder-data/portfolio-builder-data';
 import { TranslocoPipe } from '@ngneat/transloco';
-import { Portfolio, PortfolioAsset } from '../../../../types/types';
+import { Portfolio, StaticAsset } from '../../../../types/types';
 import { MatDividerModule } from '@angular/material/divider';
 import { AllInstrumentsApiService } from '../../services/all-instruments-api/all-instruments-api';
 import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
@@ -59,35 +59,35 @@ export class PortfolioBuilderComponent {
 
   protected readonly isFormLoaded: Signal<boolean> = this.builderStore.isFormLoaded;
   protected readonly portfolioForm: PortfolioBuilderForm = this.builderStore.portfolioForm;
-  protected readonly formAssetsWithCategory: Signal<PortfolioAsset[]>
-    = this.builderStore.formAssetsWithCategory as Signal<PortfolioAsset[]>;
+  protected readonly assetsFormChanges: Signal<Partial<StaticAsset>[]>
+    = this.builderStore.assetsFormChanges;
+  protected readonly totalAllocation: Signal<number> = this.builderStore.totalAllocation;
 
   // ========== GETTERS ==========
-  get assets(): FormArray<AssetFormGroup> {
+  get formAssets(): FormArray<AssetFormGroup> {
     return this.portfolioForm.controls.assets;
   }
 
-  get typedAssetControls(): AssetFormGroup[] {
-    return this.assets.controls as AssetFormGroup[];
+  get typedFormAssetControls(): AssetFormGroup[] {
+    return this.formAssets.controls as AssetFormGroup[];
   }
 
   protected readonly assetViewModels = computed(() => {
-    const assets = this.typedAssetControls;
+    const assets = this.typedFormAssetControls;
 
     return assets.map((asset, index) => ({
       asset,
       index,
       category: this.getAssetCategory(index),
     }))
-  })
+  });
 
   protected onAssetRemoved(index: number): void {
-    this.assets.removeAt(index);
+    this.formAssets.removeAt(index);
   }
 
   protected getAssetCategory(i: number): EFinancialInstrumentCategories | undefined {
-    const symbol = this.assets.at(i).controls.instrument?.value; // !!!!!!!!!!?
-    return this.formAssetsWithCategory().find(a => a.instrument === symbol)?.category;
+    return this.formAssets.at(i).controls.instrument?.value?.category;
   }
 
   // ========== FORM ACTIONS ==========

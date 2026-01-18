@@ -11,7 +11,7 @@ import { EFinancialInstrumentCategories, Instrument, isFinancialInstrumentCatego
 import { convertMapToArray } from '@lib/utils/helper-functions/convert-map-to-array';
 import { convertMapToObject } from '@lib/utils/helper-functions/convert-object-to-map';
 import { All } from '@core/models/types';
-import { ToastService } from '@core/toast/toast.service';
+import { ToastService } from '@core/services/toast/toast.service';
 export interface PriceMessage {
   type: EMessageType;
   payload?: {
@@ -293,7 +293,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
           timestamp: new Date(),
         });
         this.connectionReadySubject.next();
-        console.log('✅ CONNECTED msg type');
+        // console.log('✅ CONNECTED msg type');
         break;
 
       case EMessageType.SUBSCRIBED_SYMBOLS:

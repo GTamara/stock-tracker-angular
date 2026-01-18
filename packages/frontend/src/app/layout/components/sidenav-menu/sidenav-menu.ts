@@ -3,6 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatNavList } from '@angular/material/list';
 import { RouterLink, RouterModule } from '@angular/router';
+import { TranslocoPipe } from '@ngneat/transloco';
 import { ERoute } from '@routing/types';
 
 @Component({
@@ -10,6 +11,7 @@ import { ERoute } from '@routing/types';
   imports: [
     RouterLink,
     RouterModule,
+    TranslocoPipe,
 
     MatNavList,
     MatIconModule,
@@ -26,43 +28,43 @@ export class SidenavMenuComponent {
   menuItems = [
     {
       route: ERoute.BOARD,
-      title: 'Dashboard',
+      title: 'sideMenu.investments',
       icon: 'table_chart',
       exact: true,
     },
     {
       route: ERoute.MARKETS,
-      title: 'Markets',
+      title: 'sideMenu.markets',
       icon: 'grid_view',
       exact: false,
     },
     {
       route: ERoute.FAVORITES,
-      title: 'Favorites',
+      title: 'sideMenu.favorites',
       icon: 'star',
       exact: true
     },
     {
       route: `${ERoute.PORTFOLIO}/edit`,
-      title: 'Investment Builder',
+      title: 'sideMenu.portfolioBuilder',
       icon: 'pie_chart',
       exact: true
     },
     {
       route: ERoute.PORTFOLIO,
-      title: 'Portfolio',
+      title: 'sideMenu.portfolio',
       icon: 'donut_large',
       exact: true
     },
     {
       route: ERoute.SETTINGS,
-      title: 'Settings',
+      title: 'sideMenu.settings',
       icon: 'settings',
       exact: true
     },
     {
       route: ERoute.THEME_TEST,
-      title: 'Theme Test',
+      title: 'sideMenu.themeTest',
       icon: 'palette',
       exact: true
     },

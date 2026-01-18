@@ -14,9 +14,13 @@ export const ALL_FI_KEYS = {
   CAPITALIZATION: 'capitalization',
 } as const;
 
-export interface Instrument {
-  [ALL_FI_KEYS.SYMBOL]: string;
-  [ALL_FI_KEYS.NAME]: string;
+export interface BaseInstrument {
+  name: string;
+  category: EFinancialInstrumentCategories;
+  symbol: string;
+}
+
+export interface Instrument extends BaseInstrument {
   [ALL_FI_KEYS.PRICE]: number;
   [ALL_FI_KEYS.CHANGE]: number;
   [ALL_FI_KEYS.CHANGE_PERCENT]?: number;
@@ -24,10 +28,8 @@ export interface Instrument {
   [ALL_FI_KEYS.REGION]?: string;
   [ALL_FI_KEYS.YIELD]?: number;
   [ALL_FI_KEYS.MATURITY]?: string;
-  [ALL_FI_KEYS.REGION]?: string;
   [ALL_FI_KEYS.UNIT]?: string;
   [ALL_FI_KEYS.CAPITALIZATION]?: string;
-  [ALL_FI_KEYS.CATEGORY]: EFinancialInstrumentCategories;
 }
 
 export type FinancialInstrumentsMap = Map<string, Instrument>;

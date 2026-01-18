@@ -1,7 +1,12 @@
 {
-  "menu": {
+  "sideMenu": {
     "settings": "Settings",
-    "board": "Tasks Board"
+    "investments": "Investments",
+    "markets": "Markets",
+    "portfolio": "Portfolio",
+    "favorites": "Favorites",
+    "portfolioBuilder": "Portfolio Builder",
+    "themeTest": "Theme Test"
   },
   "portfolio": {
     "potfolioAssets": "Portfolio Assets",
@@ -9,5 +14,16 @@
       "portfolioSummary": "Portfolio Summary",
       "allocationDistribution": "Allocation Distribution"
     }
+  },
+  "metrics": {
+    "DailyP&L": "Daily P&L",
+    "BestPerformer": "Best Performer",
+    "EstimatedValue": "Estimated Value",
+    "NumberOfAssets": "Number of Assets",
+    "Diversification": "Diversification",
+    "TotalAllocation": "Total Allocation",
+    "BasedOnCurrentPrices": "Based on current prices",
+    "BasedOnAllocationDistribution": "Based on allocation distribution",
+    "ShouldBeExactly100": "Should be exactly 100%"
   }
 }

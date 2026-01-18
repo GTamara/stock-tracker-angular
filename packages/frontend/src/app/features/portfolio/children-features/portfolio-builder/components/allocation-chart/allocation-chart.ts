@@ -1,10 +1,10 @@
 import { Component, inject, input, Signal } from '@angular/core';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { DecimalPipe } from '@angular/common';
-import { PortfolioAsset } from '../../../../types/types';
 import { PortfolioBuilderDataService } from '../../services/portfolio-builder-data/portfolio-builder-data';
 import { TranslocoPipe } from '@ngneat/transloco';
 import { SEGMENT_COLORS } from '@shared/constants/segment-colors';
+import { StaticAsset } from '@features/portfolio/types/types';
 
 @Component({
   selector: 'app-allocation-chart',
@@ -23,14 +23,14 @@ export class AllocationChartComponent {
 
   readonly showLegend = input<boolean>(true);
 
-  readonly assetsSignal: Signal<Partial<PortfolioAsset>[]> = this.builderStore.formAssets;
+  readonly assetsSignal: Signal<Partial<StaticAsset>[]> = this.builderStore.assetsFormChanges;
   readonly totalAllocation = this.builderStore.totalAllocation;
 
   protected getSegmentColor(index: number): string {
     return SEGMENT_COLORS[index % SEGMENT_COLORS.length];
   }
 
-  protected getSegmentTooltip(asset: Partial<PortfolioAsset>): string {
+  protected getSegmentTooltip(asset: Partial<StaticAsset>): string {
     return `${asset.instrument?.symbol} • ${asset.instrument?.name} : ${asset.targetPercent}%`;
   }
 }

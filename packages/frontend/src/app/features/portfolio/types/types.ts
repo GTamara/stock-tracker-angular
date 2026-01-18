@@ -1,14 +1,22 @@
-import { EFinancialInstrumentCategories, Instrument } from '../../../core/models/financial-instrument';
+import { EFinancialInstrumentCategories, Instrument } from '@core/models/financial-instrument';
+export interface InstrumentRef {
+  symbol: string;
+  name: string;
+  category: EFinancialInstrumentCategories;
+}
 
-export interface PortfolioAsset {
+// 1. Данные о владении активом
+export type AssetHolding = {
+  quantity: number;      // Количество единиц
+  targetPercent: number; // Целевой процент в портфеле
+  purchasePrice: number; // Цена покупки
+}
+export interface LiveAsset extends AssetHolding { // "Живой" с ценами
   instrument: Instrument;
-  category?: EFinancialInstrumentCategories;
-  name?: string;
-  quantity: number;
-  targetPercent: number;
-  purchasePrice: number;
-  change?: number; // TODO: убрать
-  changePercent?: number; // TODO: убрать
+}
+
+export interface StaticAsset extends AssetHolding { // Статический, без цен
+  instrument: InstrumentRef;
 }
 
 export type Portfolio = {
@@ -17,16 +25,12 @@ export type Portfolio = {
   description: string;
   createdAt?: Date;
   riskLevel: number;
-  assets: PortfolioAsset[];
+  assets: LiveAsset[];
 }
 
-export interface PortfolioForm {
+export type FormPortfolio = {
   name: string;
   description: string;
-  assets: PortfolioAsset[];
+  assets: StaticAsset[];
 }
-export interface PortfolioInstrument {
-  name: string;
-  category: EFinancialInstrumentCategories;
-  symbol: string;
-}
+

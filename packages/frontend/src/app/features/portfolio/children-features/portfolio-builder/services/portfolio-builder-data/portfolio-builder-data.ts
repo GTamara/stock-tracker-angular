@@ -1,7 +1,7 @@
 import { inject, Injectable, effect, computed, Signal } from '@angular/core';
 import { PortfolioBuilderForm, PortfolioFormFactory } from '../portfolio-form-factory/portfolio-form-factory';
 import { PortfolioStoreService } from '../../../../services/portfolio-store/portfolio-store';
-import { Portfolio, PortfolioAsset } from '../../../../types/types';
+import { Portfolio, StaticAsset } from '../../../../types/types';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { getPortfolioData } from '../../../../types/defaulit-portfolio-data';
 import { distinctUntilChanged, startWith } from 'rxjs';
@@ -12,24 +12,6 @@ export class PortfolioBuilderDataService {
   private readonly formService = inject(PortfolioFormFactory);
   private readonly portfolioStore = inject(PortfolioStoreService);
 
-  readonly portfolioForm: PortfolioBuilderForm = this.formService.createPortfolioBuilderForm(
-    getPortfolioData()
-  );
-
-  readonly portfolioSource = this.portfolioStore.portfolioSource;
-
-
-  private readonly formValue$ = this.portfolioForm.valueChanges.pipe(
-    startWith(this.portfolioForm.value),
-    distinctUntilChanged((prev, curr) =>
-      JSON.stringify(prev) === JSON.stringify(curr)
-    ),
-  );
-  readonly formValue = toSignal(this.formValue$, { initialValue: null });
-
-  private readonly storedAssets: Signal<PortfolioAsset[]> = this.portfolioStore.storedAssets;
-  readonly hasPortfolio: Signal<boolean> = this.portfolioStore.hasPortfolio;
-
   constructor() {
     // изначально заполяем форму данными из стора, как только они в нем появятся.
     // до этого момента форма будет заполнена дефолтными значениями.
@@ -38,35 +20,55 @@ export class PortfolioBuilderDataService {
     });
   }
 
-  readonly formAssets = computed<Partial<PortfolioAsset>[]>(() => this.formValue()?.assets ?? []);
+  readonly portfolioForm: PortfolioBuilderForm = this.formService.createPortfolioBuilderForm(
+    getPortfolioData()
+  );
 
-  readonly formAssetsWithCategory = computed<Partial<PortfolioAsset>[]>(() => {
-    const assets = this.formAssets();
-    const storedAssets = this.storedAssets();
-    return assets.map(asset => ({
-      ...asset,
-      category: storedAssets.find(a => a.instrument === asset.instrument)?.category,
-    }));
-  })
+  readonly portfolioSource = this.portfolioStore.portfolioSource;
+
+  private readonly portfolioFormChanges$ = this.portfolioForm.valueChanges.pipe(
+    startWith(this.portfolioForm.value),
+    distinctUntilChanged((prev, curr) =>
+      JSON.stringify(prev) === JSON.stringify(curr)
+    ),
+  );
+  readonly portfolioFormChanges = toSignal(this.portfolioFormChanges$, { initialValue: null });
+
+  private readonly storedAssets: Signal<StaticAsset[]> = this.portfolioStore.storedAssets;
+  readonly hasPortfolio: Signal<boolean> = this.portfolioStore.hasPortfolio;
+
+  readonly assetsFormChanges = computed<Partial<StaticAsset>[]>(() => this.portfolioFormChanges()?.assets ?? []);
+
+  // readonly formAssetsWithCategory = computed<Partial<StaticAsset>[]>(() => {
+  //   const formAssets = this.formAssets();
+  //   const storedAssets = this.storedAssets();
+  //   return formAssets.map(asset => ({
+  //     instrument: {
+  //       category: storedAssets.find(a => a.instrument.symbol === asset.instrument)?.category
+  //     },
+  //     ...asset,
+  //     category: storedAssets.find(a => a.instrument === asset.instrument)?.category,
+  //   }));
+  // })
 
   readonly isFormLoaded = computed<boolean>(() => !!this.portfolioSource());
 
-  readonly assetsCount = computed<number>(() => this.formAssets().length);
+  readonly assetsCount = computed<number>(() => this.assetsFormChanges().length);
 
   readonly totalAllocation = computed<number>(() => {
-    const assets = this.formAssets();
+    const assets = this.assetsFormChanges();
     return assets.reduce((sum, asset) => sum + (asset.targetPercent ?? 0), 0);
   });
 
   readonly hasAllocationError = computed<boolean>(() => this.totalAllocation() !== 100);
 
   readonly totalQuantity = computed<number>(() => {
-    const assets = this.formAssets();
+    const assets = this.assetsFormChanges();
     return assets.reduce((sum, asset) => sum + (asset.quantity ?? 0), 0);
   });
 
   readonly diversificationScore = computed<number>(() => {
-    const assets = this.formAssets();
+    const assets = this.assetsFormChanges();
 
     // 1. Баллы за количество активов (0-5)
     const countScore = Math.min(5, assets.length);
@@ -92,7 +94,7 @@ export class PortfolioBuilderDataService {
     return Math.max(0, Math.min(10, countScore + uniformityScore + penalty));
   });
 
-  addAsset(asset: PortfolioAsset = {} as PortfolioAsset): void {
+  addAsset(asset: StaticAsset = {} as StaticAsset): void {
     const assetsFormArray = this.portfolioForm.controls.assets;
     this.formService.addAsset(assetsFormArray, asset);
   }

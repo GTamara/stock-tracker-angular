@@ -1,17 +1,23 @@
 @let data = (sortedData$ | async) ?? [];
 @let isExpanded = isCardExpanded();
+@let marketPresentationColors = colors();
+@let index = cardIndex();
 
 <mat-card class="widget-card card-with-shadow">
   <mat-card-header>
     <mat-card-title>
       <div [routerLink]="routerLink()" class="card-title">
-        <mat-icon [attr.data-index]="cardIndex()">{{ titleIcon() }}</mat-icon>
+        <mat-icon [style.color]="marketPresentationColors[index]">{{ titleIcon() }}</mat-icon>
         <div class="wrapper">
           <a class="link link-nice">{{ title() }}</a>
         </div>
       </div>
     </mat-card-title>
-    <app-filter-menu [fields]="filterItems()" [sortState]="sortStateSubj.value" (changeSort)="sortData($event)">
+    <app-filter-menu
+      [fields]="filterItems()"
+      [sortState]="sortStateSubj.value"
+      (changeSort)="sortData($event)"
+    >
     </app-filter-menu>
   </mat-card-header>
 

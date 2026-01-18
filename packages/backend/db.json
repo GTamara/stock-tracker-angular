@@ -118,18 +118,12 @@
               "symbol": "RTSI",
               "category": "russianIndexes"
             },
-            "quantity": 10,
-            "targetPercent": 9,
+            "quantity": 15,
+            "targetPercent": 10,
             "purchasePrice": 10
-          },
-          {
-            "instrument": "GBP/RUB",
-            "quantity": 1,
-            "targetPercent": 1,
-            "purchasePrice": 1
           }
         ],
-        "updatedAt": "2026-01-14T18:41:24.765Z",
+        "updatedAt": "2026-01-16T12:29:26.827Z",
         "createdAt": "2026-01-05T15:30:13.155Z"
       },
       "subscriptions": {},

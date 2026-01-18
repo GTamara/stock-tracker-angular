@@ -2,26 +2,17 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Portfolio } from '../../../portfolio/types/types';
 import { Observable } from 'rxjs';
-import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { Instrument } from '@core/models/financial-instrument';
 
-export type PortfolioAssetsResponse = {
-  category: EFinancialInstrumentCategories;
-  name: string;
+export type AssetsBackendModel = {
+  instrument: Instrument;
   purchasePrice: number;
   quantity: number;
-  symbol: string;
   targetPercent: number;
 }
 
-type PortfolioResponse = {
-  portfolio: {
-    id?: string | undefined;
-    name: string;
-    description: string;
-    createdAt?: Date | undefined;
-    riskLevel: number;
-    assets: PortfolioAssetsResponse[];
-},
+type PortfolioResponseBackendModel = {
+  portfolio: Portfolio,
   success: boolean,
   error?: string,
 }
@@ -37,12 +28,12 @@ export class PortfolioApiService {
     this.httpClient.post('/api/portfolio', portfolio);
   }
 
-  savePortfolio(portfolio: Portfolio): Observable<PortfolioResponse> {
-    return this.httpClient.put<PortfolioResponse>('/api/portfolio', portfolio);
+  savePortfolio(portfolio: Portfolio): Observable<PortfolioResponseBackendModel> {
+    return this.httpClient.put<PortfolioResponseBackendModel>('/api/portfolio', portfolio);
   }
 
-  getPortfolio(): Observable<PortfolioResponse> {
-    return this.httpClient.get<PortfolioResponse>('/api/portfolio');
+  getPortfolio(): Observable<PortfolioResponseBackendModel> {
+    return this.httpClient.get<PortfolioResponseBackendModel>('/api/portfolio');
   }
 }
 

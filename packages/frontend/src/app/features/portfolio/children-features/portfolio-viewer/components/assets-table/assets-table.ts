@@ -1,11 +1,11 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { PortfolioAsset } from '../../../../types/types';
 import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
+import { LiveAsset } from '@features/portfolio/types/types';
 
 @Component({
   selector: 'app-assets-table',
@@ -24,13 +24,13 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class AssetsTableComponent {
 
-  assets = input<PortfolioAsset[] | undefined>([]);
+  assets = input<LiveAsset[] | undefined>([]);
 
   selectedAsset = signal<string | null>(null);
   displayedColumns = ['symbol', 'allocation', 'quantity', 'value', 'performance', 'actions']
 
   protected readonly computedDataSource = computed(() => {
-    const source: PortfolioAsset[] = this.assets() || [];
+    const source: LiveAsset[] = this.assets() || [];
 
     return source.map(asset => ({
         ...asset,
@@ -47,17 +47,17 @@ export class AssetsTableComponent {
     return 'var(--mat-sys-primary)';
   }
 
-  calculateAssetValue(asset: PortfolioAsset): number {
+  calculateAssetValue(asset: LiveAsset): number {
     return asset.instrument?.price * asset.quantity;
   }
 
-  getPerformanceIcon(asset: PortfolioAsset): string {
+  getPerformanceIcon(asset: LiveAsset): string {
     return asset.instrument?.change >= 0 || (asset.instrument?.changePercent ?? 0) >= 0
       ? 'trending_up'
       : 'trending_down';
   }
 
-  trackByFn = (index: number, item: PortfolioAsset): string => {
+  trackByFn = (index: number, item: LiveAsset): string => {
     return item.instrument?.symbol;
   };
 
@@ -65,7 +65,7 @@ export class AssetsTableComponent {
     console.log('View asset details:', symbol);
   }
 
-  removeAsset(asset: PortfolioAsset): void {
+  removeAsset(asset: LiveAsset): void {
     console.log('Remove asset:', asset.instrument);
   }
 

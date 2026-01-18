@@ -1,9 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { Portfolio, PortfolioAsset } from '../../../../types/types';
+import { InstrumentRef, Portfolio, StaticAsset } from '../../../../types/types';
 import * as PortfolioValidators from '../../validators/portfolio.validators';
 import * as AssetValidators from '../../validators/asset.validators';
-import { Instrument } from '@core/models/financial-instrument';
 
 export type PortfolioBuilderForm = FormGroup<{
   name: FormControl<string>;
@@ -12,7 +11,7 @@ export type PortfolioBuilderForm = FormGroup<{
 }>;
 
 export type AssetFormGroup = FormGroup<{
-  instrument: NonNullable<FormControl<Instrument>>;
+  instrument: NonNullable<FormControl<InstrumentRef>>;
   quantity: NonNullable<FormControl<number>>;
   targetPercent: NonNullable<FormControl<number>>;
   purchasePrice: NonNullable<FormControl<number>>;
@@ -44,7 +43,7 @@ export class PortfolioFormFactory {
     return form;
   }
 
-  addAsset(assetsFormArray: FormArray, asset: PortfolioAsset): void {
+  addAsset(assetsFormArray: FormArray, asset: StaticAsset): void {
     assetsFormArray.push(this.createAssetGroup(asset));
   }
 
@@ -60,9 +59,9 @@ export class PortfolioFormFactory {
     form.controls.assets.clear();
   }
 
-  private createAssetGroup(asset: PortfolioAsset): AssetFormGroup {
+  private createAssetGroup(asset: StaticAsset): AssetFormGroup {
     return this.fb.nonNullable.group({
-      instrument: this.fb.nonNullable.control<Instrument>(asset.instrument, [
+      instrument: this.fb.nonNullable.control<InstrumentRef>(asset.instrument, [
         Validators.required,
         AssetValidators.validateSymbolExists
       ]),

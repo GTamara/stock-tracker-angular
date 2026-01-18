@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, input, InputSignal, signal } from '@angular/core';
+import { Component, inject, input, InputSignal, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -12,6 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { FilterMenuComponent } from '@lib/ui/filter-menu/filter-menu';
 import { SpinnerComponent } from '@lib/ui/spinner/spinner';
 import { Instrument } from '@core/models/financial-instrument';
+import { MarketPresentationColorsService } from '@shared/services/market-presentation-colors/market-presentation-colors.service';
 
 @Component({
   selector: 'app-fin-instrument-card',
@@ -37,6 +38,8 @@ import { Instrument } from '@core/models/financial-instrument';
 })
 export class FinInstrumentCard {
 
+  private readonly marketPresentationColors = inject(MarketPresentationColorsService);
+
   data: InputSignal<Instrument[]> = input<Instrument[]>([] as Instrument[]);
   title: InputSignal<string> = input<string>('');
   titleIcon: InputSignal<string> = input<string>('');
@@ -44,6 +47,8 @@ export class FinInstrumentCard {
   isLoading: InputSignal<boolean> = input<boolean>(false);
   cardIndex: InputSignal<number> = input<number>(0);
   routerLink: InputSignal<string> = input.required<string>();
+
+  protected readonly colors = this.marketPresentationColors.colors;
 
   protected readonly isCardExpanded = signal(false);
 

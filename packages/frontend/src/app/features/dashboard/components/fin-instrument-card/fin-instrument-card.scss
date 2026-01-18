@@ -32,33 +32,7 @@
       font-size: 28px;
       width: 28px;
       height: 28px;
-
-      // атрибутные селекторы
-      &[data-index="0"] {
-        color: #00a8e6;
-      }
-
-      &[data-index="1"] {
-        color: #dcae1e;
-      }
-
-      &[data-index="2"] {
-        color: #c628aa;
-      }
-
-      &[data-index="3"] {
-        color: #03b33a;
-      }
-
-      &[data-index="4"] {
-        color: #7325ea;
-      }
-
-      &[data-index="5"] {
-        color: #b60909;
-      }
     }
-
   }
 }
 

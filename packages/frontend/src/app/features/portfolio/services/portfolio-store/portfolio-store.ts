@@ -1,13 +1,13 @@
 import { inject, Injectable } from '@angular/core';
 import { ComponentStore } from '@ngrx/component-store';
-import { Portfolio, PortfolioAsset } from '../../types/types';
-import { PortfolioApiService, PortfolioAssetsResponse } from '../portfolio-api/portfolio-api';
+import { Portfolio, StaticAsset } from '../../types/types';
+import { PortfolioApiService, AssetsBackendModel } from '../portfolio-api/portfolio-api';
 import { catchError, EMPTY, Observable, of, startWith, switchMap, tap, withLatestFrom } from 'rxjs';
 import { Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { EFinancialInstrumentCategories, Instrument } from '@core/models/financial-instrument';
 import { SourceInstrumentsDataByCategory } from '@core/services/websocket/types';
-import { ToastService } from '@core/toast/toast.service';
+import { ToastService } from '@core/services/toast/toast.service';
 import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
 
 type PortfolioState = {
@@ -42,10 +42,10 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
   private readonly isConnectionReady$: Observable<boolean> = this.select(state => state.isConnectionReady);
   private readonly portfolioSelector$: Observable<Portfolio | null> = this.select((state) => state.portfolio);
   private readonly hasPortfolio$: Observable<boolean> = this.select(state => !!state.portfolio);
-  private readonly optionalAssets$: Observable<PortfolioAsset[] | undefined> = this.select(state => state.portfolio?.assets);
-  private readonly storedAssets$: Observable<PortfolioAsset[]>
+  private readonly optionalAssets$: Observable<StaticAsset[] | undefined> = this.select(state => state.portfolio?.assets);
+  private readonly storedAssets$: Observable<StaticAsset[]>
     = this.select(state => state.portfolio?.assets ?? []).pipe(
-      startWith([] as PortfolioAsset[]),
+      startWith([] as StaticAsset[]),
     );
 
   readonly wsSourceData = toSignal<SourceInstrumentsDataByCategory>(this.wsSourceData$);
@@ -76,7 +76,7 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
             description: respPortfolio.description,
             createdAt: respPortfolio.createdAt,
             riskLevel: respPortfolio.riskLevel,
-            assets: this.convertResponseAssetsToPortfolioAssets(respPortfolio.assets),
+            assets: respPortfolio.assets,
           });
         }),
         catchError((e) => {
@@ -92,19 +92,18 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
     }),
   ));
 
-  private readonly convertResponseAssetsToPortfolioAssets = (response: PortfolioAssetsResponse[]): PortfolioAsset[] => {
-    return response.map(item => ({
-      instrument: {
-        name: item.name,
-        symbol: item.symbol,
-        category: item.category,
-      } as Instrument,
-
-      purchasePrice: item.purchasePrice,
-      quantity: item.quantity,
-      targetPercent: item.targetPercent,
-    }));
-  };
+  // private readonly convertResponseAssetsToPortfolioAssets = (response: AssetsBackendModel[]): PortfolioAsset[] => {
+  //   return response.map(item => {
+  //     return {
+  //     instrument: {
+  //       ...item.instrument,
+  //     },
+  //     purchasePrice: item.purchasePrice,
+  //     quantity: item.quantity,
+  //     targetPercent: item.targetPercent,
+  //   }
+  //   });
+  // };
 
   readonly updatePortfolio = this.updater((state, portfolio: Portfolio) => {
     return {
@@ -132,7 +131,7 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
             description: response.portfolio.description,
             createdAt: response.portfolio.createdAt,
             riskLevel: response.portfolio.riskLevel,
-            assets: this.convertResponseAssetsToPortfolioAssets(response.portfolio.assets),
+            assets: response.portfolio.assets,
           },
         );
         this.toastService.showSuccess('Portfolio saved!');
@@ -152,6 +151,7 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
       }),
       withLatestFrom(this.optionalAssets$),
       tap(([_, assets]) => {
+
         if (assets && assets.length > 0) {
           // Создаем Map для передачи в subscribeSymbols
           const symbolsMap = this.convertAssetToMap(assets);
@@ -168,12 +168,13 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
 
   // for backend response only!
   private convertAssetToMap(
-    assets: PortfolioAsset[]
+    assets: StaticAsset[]
   ): Map<EFinancialInstrumentCategories, Set<string>> {
     const resultMap: Map<EFinancialInstrumentCategories, Set<string>> = new Map();
     assets.forEach(asset => {
       const category = asset.instrument.category;
       const symbol = asset.instrument?.symbol;
+
       if (!category || !symbol) {
         throw new Error('Unknown category or symbol');
       }

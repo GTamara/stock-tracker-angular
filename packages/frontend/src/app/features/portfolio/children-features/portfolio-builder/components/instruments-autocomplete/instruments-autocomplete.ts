@@ -4,7 +4,7 @@ import { ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, ReactiveFormsModu
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { map, startWith } from 'rxjs';
+import { map, startWith, tap } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
 import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
 import { InstrumentAutocompleteItem, InstrumentsByCategories } from '../../services/all-instruments-api/types';
@@ -41,6 +41,7 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
   readonly allInstrumentsData: Signal<InstrumentsByCategories> = this.dataService.allInstrumentsData;
 
   filteredOptions$ = this.internalControl.valueChanges.pipe(
+    tap((x) => console.log('TAP', x)),
     startWith(''),
     map((search) => {
       if (!search) return [];

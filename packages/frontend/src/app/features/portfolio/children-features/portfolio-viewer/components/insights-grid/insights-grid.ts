@@ -3,7 +3,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { PortfoloViewerDataService } from '../../services/portfolio-viewer-data/portfolio-viewer-data';
-import { Portfolio, PortfolioAsset } from '../../../../types/types';
+import { Portfolio, StaticAsset } from '../../../../types/types';
 
 export interface Holding {
   symbol: string;
@@ -25,7 +25,7 @@ export class InsightsGridComponent {
   private readonly dataService = inject(PortfoloViewerDataService);
 
   protected readonly diversificationScore = this.dataService.diversificationScore;
-  private readonly assets: Signal<PortfolioAsset[]> = this.dataService.storedAssets;
+  private readonly assets: Signal<StaticAsset[]> = this.dataService.storedAssets;
   private readonly portfolioSource: Signal<Portfolio | null> = this.dataService.portfolioSource;
 
   protected readonly progressBarUI = computed(() => {

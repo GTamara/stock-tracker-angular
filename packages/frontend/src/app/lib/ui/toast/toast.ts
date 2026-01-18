@@ -1,11 +1,17 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, input, Input, output, Output, OutputEmitterRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, OutputEmitterRef } from '@angular/core';
 import { MessageType, ToastPosition } from './types';
+import { MatButtonModule } from "@angular/material/button";
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-toast',
   templateUrl: './toast.html',
   styleUrl: './toast.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    MatButtonModule,
+    MatIconModule,
+  ],
 })
 export class ToastComponent {
 
@@ -16,15 +22,22 @@ export class ToastComponent {
 
   closeToast: OutputEmitterRef<void> = output<void>();
 
-  getIcon(): string {
-    const icons = {
-      'success': '✅',
-      'error': '❌',
-      'warning': '⚠️',
-      'info': 'ℹ️',
+  protected readonly icon = computed(() => {
+    const msgType = this.messageType();
+
+    switch (msgType) {
+      case 'success':
+        return 'check_circle_outline';
+      case 'error':
+        return 'error_outline';
+      case 'warning':
+        return 'warning_amber';
+      case 'info':
+        return 'info_outline';
+      default:
+        return 'info_outline';
     };
-    return icons[this.messageType()];
-  }
+  });
 
   close(): void {
     this.closeToast.emit();

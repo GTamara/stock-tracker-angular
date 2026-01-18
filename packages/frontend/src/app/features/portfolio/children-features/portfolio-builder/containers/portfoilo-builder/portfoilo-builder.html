@@ -60,7 +60,7 @@
     @if (isFormLoaded()) {
     <div formArrayName="assets" class="assets-container">
       <!-- Empty state -->
-        @if (assets.length === 0) {
+        @if (formAssets.length === 0) {
       <div class="empty-state">
         <mat-icon>add_chart</mat-icon>
         <p>No assets added yet. Click "Add Asset" to start building your portfolio.</p>
@@ -111,7 +111,7 @@
     @if (form.hasError('allocationSum')) {
     <mat-error>
       <mat-icon>error</mat-icon>
-      <!-- Total allocation must be exactly 100% (currently {{totalAllocation$ | async | number:'1.2-2'}}%) -->
+      Total allocation must be exactly 100% (currently {{totalAllocation() | number:'1.2-2'}}%)
     </mat-error>
     }
 

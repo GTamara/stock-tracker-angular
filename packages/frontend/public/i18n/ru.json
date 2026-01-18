@@ -1,7 +1,12 @@
 {
-  "menu": {
+  "sideMenu": {
     "settings": "Настройки",
-    "board": "Tasks Board"
+    "investments": "Инвестиции",
+    "markets": "Рынки",
+    "portfolio": "Портфель",
+    "favorites": "Избранное",
+    "portfolioBuilder": "Конструктор портфеля",
+    "themeTest": "Темы"
   },
   "portfolio": {
     "potfolioAssets": "Список активов",
@@ -9,5 +14,16 @@
       "portfolioSummary": "Сводная информация",
       "allocationDistribution": "Распределение активов"
     }
+  },
+  "metrics": {
+    "DailyP&L": "Дневной P&L",
+    "BestPerformer": "Лучший актив",
+    "EstimatedValue": "Оценочная стоимость",
+    "NumberOfAssets": "Количество активов",
+    "Diversification": "Диверсификация",
+    "TotalAllocation": "Общее распределение",
+    "BasedOnCurrentPrices": "На основе текущих цен",
+    "BasedOnAllocationDistribution": "На основе распределения средств",
+    "ShouldBeExactly100": "Должно быть ровно 100%"
   }
 }

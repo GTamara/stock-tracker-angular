@@ -12,12 +12,13 @@ import { PortfoloViewerDataService } from '../../services/portfolio-viewer-data/
 import { PortfolioMenuComponent } from '../../components/portfolio-menu/portfolio-menu';
 import { TranslocoPipe } from '@ngneat/transloco';
 import { AssetsTableComponent } from '../../components/assets-table/assets-table';
-import { Portfolio, PortfolioAsset } from '../../../../types/types';
+import { LiveAsset, Portfolio, StaticAsset } from '../../../../types/types';
 import { ViewerMetricsGridComponent } from '../../components/viewer-metrics-grid/viewer-metrics-grid';
 import { InsightsGridComponent } from '../../components/insights-grid/insights-grid';
 import { SvgDonutChartComponent } from '@lib/ui/svg-donut-chart/svg-donut-chart';
 import { DatePipe } from '@angular/common';
 import { ALL_FI_KEYS } from '@core/models/financial-instrument';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-portfolio-viewer',
   imports: [
@@ -47,15 +48,16 @@ import { ALL_FI_KEYS } from '@core/models/financial-instrument';
 export class PortfolioViewerComponent {
 
   private readonly dataService = inject(PortfoloViewerDataService);
+  private readonly router = inject(Router);
 
   protected readonly portfolioSource: Signal<Portfolio | null>
     = this.dataService.portfolioSource;
   protected readonly hasPortfolio: Signal<boolean> = this.dataService.hasPortfolio;
-  protected readonly assets: Signal<PortfolioAsset[]> = this.dataService.storedAssets;
+  protected readonly assets: Signal<StaticAsset[]> = this.dataService.storedAssets;
   protected readonly totalValue: Signal<number> = this.dataService.totalValue;
   protected readonly dailyChange: Signal<{ rubles: number; percent: number }>
     = this.dataService.dailyChange;
-  protected readonly wsAssetsData: Signal<PortfolioAsset[]> = this.dataService.wsAssetsData;
+  protected readonly wsAssetsData: Signal<LiveAsset[]> = this.dataService.wsAssetsData;
 
   protected readonly donutChartSource = computed(() => {
     const assets = this.assets();
@@ -80,10 +82,10 @@ export class PortfolioViewerComponent {
   }
 
   rebalancePortfolio(): void {
-    console.log('Rebalance portfolio');
+    this.router.navigate(['/portfolio', 'edit']);
   }
 
   onEdit(): void {
-    console.log('Edit portfolio');
+    this.router.navigate(['/portfolio', 'edit']);;
   }
 }

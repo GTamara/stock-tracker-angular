@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
 import { All } from '@core/models/types';
 import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
-import { ToastService } from '@core/toast/toast.service';
+import { ToastService } from '@core/services/toast/toast.service';
 import { convertObjectToMap } from '@lib/utils/helper-functions/convert-object-to-map';
 import { ComponentStore } from '@ngrx/component-store';
 import { FavoritesApiService } from '@shared/features/market-grid/services/favorites-api/favorites-api';

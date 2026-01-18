@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, Signal } from '@angular/core';
 import { PortfolioStoreService } from '../../../../services/portfolio-store/portfolio-store';
-import { Portfolio, PortfolioAsset } from '../../../../types/types';
+import { LiveAsset, Portfolio, StaticAsset } from '../../../../types/types';
 import { SourceInstrumentsDataByCategory } from '@core/services/websocket/types';
 import { EFinancialInstrumentCategories, Instrument, isFinancialInstrumentCategoryGuard } from '@core/models/financial-instrument';
 
@@ -12,14 +12,14 @@ export class PortfoloViewerDataService {
   private readonly portfolioStore = inject(PortfolioStoreService);
 
   readonly hasPortfolio: Signal<boolean> = this.portfolioStore.hasPortfolio;
-  readonly storedAssets: Signal<PortfolioAsset[]> = this.portfolioStore.storedAssets;
+  readonly storedAssets: Signal<StaticAsset[]> = this.portfolioStore.storedAssets;
   readonly portfolioSource: Signal<Portfolio | null> = this.portfolioStore.portfolioSource;
 
   readonly wsSourceData: Signal<SourceInstrumentsDataByCategory | undefined> = this.portfolioStore.wsSourceData;
   readonly isConnectionReady: Signal<boolean | undefined> = this.portfolioStore.isConnectionReady;
 
-  readonly wsAssetsData: Signal<PortfolioAsset[]> = computed(() => {
-    const assets: PortfolioAsset[] = this.storedAssets();
+  readonly wsAssetsData: Signal<LiveAsset[]> = computed(() => {
+    const assets: StaticAsset[] = this.storedAssets();
 
     return assets.map(asset => {
       const newAsset = {
@@ -33,12 +33,12 @@ export class PortfoloViewerDataService {
   readonly assetsCount = computed<number>(() => this.storedAssets().length);
 
   readonly totalAllocation = computed<number>(() => {
-    const assets: PortfolioAsset[] = this.storedAssets();
+    const assets: StaticAsset[] = this.storedAssets();
     return assets.reduce((sum, asset) => sum + (asset.targetPercent ?? 0), 0);
   });
 
   readonly totalValue = computed<number>(() => {
-    const wsAssets: PortfolioAsset[] = this.wsAssetsData();
+    const wsAssets: LiveAsset[] = this.wsAssetsData();
 
     return wsAssets.reduce((sum, asset) => {
       const category = asset.instrument?.category;
@@ -54,7 +54,7 @@ export class PortfoloViewerDataService {
   });
 
   readonly dailyChange = computed<{ rubles: number; percent: number }>(() => {
-    const assets: PortfolioAsset[] = this.storedAssets();
+    const assets: StaticAsset[] = this.storedAssets();
     const wsAssets: SourceInstrumentsDataByCategory | undefined = this.wsSourceData();
 
     let totalCurrentValue = 0;
@@ -115,7 +115,10 @@ export class PortfoloViewerDataService {
     return Math.max(0, Math.min(10, countScore + uniformityScore + penalty));
   });
 
-  private getWsAsset(asset: PortfolioAsset, sourceData?: SourceInstrumentsDataByCategory): Instrument | undefined {
+  private getWsAsset(
+    asset: StaticAsset,
+    sourceData?: SourceInstrumentsDataByCategory
+  ): Instrument | undefined {
     const wsSourceData: SourceInstrumentsDataByCategory | undefined = sourceData ?? this.wsSourceData();
 
     if (!wsSourceData) {
@@ -147,12 +150,12 @@ export class PortfoloViewerDataService {
     return undefined;
   }
 
-  readonly bestPerformer: Signal<PortfolioAsset | null> = computed(() => {
+  readonly bestPerformer: Signal<LiveAsset | null> = computed(() => {
     const assets = this.storedAssets();
 
     if (assets.length === 0) return null;
 
-    let bestAsset: PortfolioAsset | null = null;
+    let bestAsset: LiveAsset | null = null;
 
     let maxChangePercent = -Infinity;
 
