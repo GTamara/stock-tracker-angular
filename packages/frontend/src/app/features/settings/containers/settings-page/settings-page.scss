@@ -17,7 +17,7 @@ mat-card-header {
 }
 
 mat-card-title {
-  font-size: 24px;
+  font-size: 2rem;
 }
 
 .setting-row {
@@ -29,13 +29,14 @@ mat-card-title {
 
 .setting-info h3 {
   margin: 0 0 4px 0;
-  font-weight: var(--mat-sys-label-large-weight);
+  font-weight: 700;
+  font-size: 1.5rem;
 }
 
 .setting-info p {
   margin: 0;
   color: var(--mat-sys-on-tertiary-fixed-variant);
   color: var(--mat-sys-on-tertiary-container);
-  opacity: 0.7;
-  font-size: 14px;
+  font-size: 1rem;
+  font-weight: 350;
 }

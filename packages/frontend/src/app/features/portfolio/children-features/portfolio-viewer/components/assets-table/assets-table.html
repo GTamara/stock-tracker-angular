@@ -76,11 +76,11 @@
       <mat-menu #assetMenu="matMenu">
         <button mat-menu-item (click)="viewAssetDetails(asset.instrument.symbol)">
           <mat-icon>visibility</mat-icon>
-          View Details
+          {{ 'buttons.viewDetails' | transloco }}
         </button>
         <button mat-menu-item (click)="removeAsset(asset)">
           <mat-icon error-color>remove_circle</mat-icon>
-          Remove
+          {{ 'buttons.remove' | transloco }}
         </button>
       </mat-menu>
     </td>
@@ -101,7 +101,7 @@
   <p>Add assets to start building your portfolio</p>
   <button mat-raised-button primary-color (click)="onEdit()">
     <mat-icon>add_circle</mat-icon>
-    Add Assets
+    {{ 'buttons.addAssets' | transloco }}
   </button>
 </div>
 }

@@ -25,5 +25,27 @@
     "BasedOnCurrentPrices": "На основе текущих цен",
     "BasedOnAllocationDistribution": "На основе распределения средств",
     "ShouldBeExactly100": "Должно быть ровно 100%"
+  },
+    "buttons": {
+    "save": "Сохранить",
+    "saveAsDraft": "Сохранить как черновик",
+    "reset": "Сбросить",
+    "editPortfolio": "Редактировать портфель",
+    "duplicate": "Дублировать",
+    "deletePortfolio": "Удалить портфель",
+    "rebalance": "Перераспределить активы",
+    "share": "Поделиться",
+    "exportToCsv": "Экспорт в CSV",
+    "expand": "Развернуть",
+    "collapse": "Свернуть",
+    "addAsset": "Добавить актив",
+    "addAssets": "Добавить активы",
+    "viewDetails": "Подробнее",
+    "remove": "Удалить"
+  },
+  "marketGrid": {
+    "moreAbout": "Подробная информация о {{symbol}}",
+    "delete": "Удалить {{symbol}}",
+    "buy": "Купить {{symbol}}"
   }
 }

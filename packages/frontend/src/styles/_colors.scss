@@ -72,21 +72,21 @@ $colors-theme-dark: mat.define-theme((
 }
 
 :root {
-  --toolbar-gradient-light: linear-gradient(30deg,
-    #abd5bd 0%,
-    #a0c6d2 25%,
-    #b4e0c8 50%,
-    /* Яркий зелёный в центре */
-    #a0c6d2 85%,
-    #abd5bd 100%
-  );
-
   --toolbar-gradient-light: linear-gradient(
     30deg,
     #abd5bd 0%,
     #b7e1ee 25%,
     #caffed 50%,
     #d1f4ff 85%,
+    #abd5bd 100%
+  );
+
+  --toolbar-gradient-light: linear-gradient(
+    30deg,
+    #abd5bd 0%,
+    #e4f6fb 25%,
+    #caffed 50%,
+    #b7e1ee 85%,
     #abd5bd 100%
   );
 

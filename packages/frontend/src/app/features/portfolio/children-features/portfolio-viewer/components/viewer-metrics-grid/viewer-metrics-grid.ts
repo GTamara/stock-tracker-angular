@@ -58,7 +58,7 @@ export class ViewerMetricsGridComponent {
         badge: bestPerformer?.instrument
       },
       {
-        label: this.translocoService.translate('metrics.TotalValue'),
+        label: this.translocoService.translate('metrics.EstimatedValue'),
         value: formatCurrency(this.totalValue() ?? 0, 'ru-RU', 'RUB'),
         icon: 'account_balance',
         color: 'secondary' as const,

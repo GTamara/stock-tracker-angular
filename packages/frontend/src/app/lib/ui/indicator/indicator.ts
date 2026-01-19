@@ -13,10 +13,10 @@ import { WSConnectionStatus } from '@core/services/websocket/types';
 export class IndicatorComponent {
 
   size = input<number>(30);
-  status = input<WSConnectionStatus>('disconnected');
+  connectionStatus = input<WSConnectionStatus>('disconnected');
 
   statusText = computed(() => {
-    const status = this.status();
+    const status = this.connectionStatus();
     switch (status) {
       case 'disconnected':
         return 'Disconnected';
@@ -29,26 +29,8 @@ export class IndicatorComponent {
     }
   });
 
-  ngAfterViewInit() {
-    // setTimeout(() => this.status.set('error'), 3000);
-  }
-
-  // get sizeValue(): string | null {
-  //   return typeof this.size() === 'number' ? `${this.size()}px` : null;
-  // }
-
-  // get sizeClass(): IndicatorSize | null {
-  //   const size = this.size();
-  //   const sizes: IndicatorSize[] = ['small', 'medium', 'large'];
-
-  //   if (typeof size === 'number') {
-  //     return null;
-  //   }
-  //   return (sizes as string[]).includes(size.toString()) ? size : null;
-  // }
-
-  get tooltipText(): string {
-    const status = this.status();
+  protected readonly tooltipText = computed<string>(() => {
+    const status = this.connectionStatus();
     switch (status) {
       case 'disconnected':
         return 'Disconnected';
@@ -58,6 +40,8 @@ export class IndicatorComponent {
         return 'Connected';
       case 'error':
         return 'Error';
+      default:
+        return 'Disconnected';
     }
-  }
+  });
 }

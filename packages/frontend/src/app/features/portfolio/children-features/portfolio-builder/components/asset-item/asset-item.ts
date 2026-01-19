@@ -15,7 +15,9 @@ import { EFinancialInstrumentCategories } from '@core/models/financial-instrumen
   selector: 'app-asset-item',
   imports: [
     InstrumentsAutocompleteComponent,
+
     ReactiveFormsModule,
+
     MatChipsModule,
     MatCardModule,
     MatIconModule,

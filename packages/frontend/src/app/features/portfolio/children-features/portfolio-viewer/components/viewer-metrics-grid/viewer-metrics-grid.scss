@@ -7,14 +7,20 @@
   color: var(--mat-sys-on-primary-container);
 
   mat-icon {
-    color: var(--mat-sys-on-primary-container);
+    color: currentColor;
   }
 }
 
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(3, auto);
   gap: 16px;
+}
+
+@container host-container (width <= 1000px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, auto);
+  }
 }
 
 @container host-container (width <= 620px) {

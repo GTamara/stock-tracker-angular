@@ -1,9 +1,9 @@
 @let form = portfolioForm;
 
-<h2 class="main-title">
+<h1 class="main-title">
   <mat-icon primary-color class="title-icon">pie_chart</mat-icon>
   Investment Portfolio Builder
-</h2>
+</h1>
 <div class="main-description">Create and manage your investment portfolio allocation</div>
 
 <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex-layout">
@@ -53,7 +53,7 @@
         (click)="addAsset()"
       >
         <mat-icon class="btn-icon">add</mat-icon>
-        Add Asset
+        {{ 'buttons.addAsset' | transloco}}
       </button>
     </div>
 
@@ -90,17 +90,17 @@
   <section class="actions">
     <button matButton="outlined" type="button" (click)="resetForm()">
       <mat-icon class="btn-icon">refresh</mat-icon>
-      Reset
+      {{ 'buttons.reset' | transloco }}
     </button>
 
     <div class="actions__end">
       <button matButton="outlined" type="submit">
         <mat-icon class="btn-icon">schedule</mat-icon>
-        Save as Draft
+        {{ 'buttons.saveAsDraft' | transloco }}
       </button>
       <button matButton="tonal" accent-color type="button" (click)="savePortfolio()">
         <mat-icon class="btn-icon">save</mat-icon>
-        Save
+        {{ 'buttons.save' | transloco }}
       </button>
     </div>
   </section>

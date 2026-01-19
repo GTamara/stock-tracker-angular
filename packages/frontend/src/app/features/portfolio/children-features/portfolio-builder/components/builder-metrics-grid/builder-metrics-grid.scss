@@ -7,7 +7,7 @@
   color: var(--mat-sys-on-primary-container);
 
   mat-icon {
-    color: var(--mat-sys-on-primary-container);
+    color: currentColor;
   }
 }
 
@@ -17,7 +17,7 @@
   gap: 16px;
 }
 
-@container host-container (width <= 620px) {
+@container host-container (width <= 700px) {
   .metrics-grid {
     grid-template-columns: 1fr;
   }

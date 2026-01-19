@@ -26,9 +26,10 @@
   }
 
   &__title {
-    font-size: 28px;
-    font-weight: 500;
+    font-size: 30px;
+    font-weight: 900;
     color: var(--mat-sys-on-primary-container);
+    font-family: var(--accent-font-family);
   }
 
   &__subtitle {

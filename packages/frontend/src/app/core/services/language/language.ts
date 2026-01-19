@@ -1,4 +1,4 @@
-import { inject, Injectable, Signal, signal, WritableSignal } from '@angular/core';
+import { effect, inject, Injectable, Signal, signal, WritableSignal } from '@angular/core';
 import { isLanguageType, Language } from '../../../transloco/transloco-types';
 import { TranslocoService } from '@ngneat/transloco';
 
@@ -13,6 +13,15 @@ export class LanguageService {
 
   private readonly _currentLanguage: WritableSignal<Language | null> = signal(this.getSavedLanguage());
   readonly currentLanguage: Signal<Language | null> = this._currentLanguage.asReadonly();
+
+  constructor() {
+    const setAppLanguage = effect(() => {
+      const currentLang = this._currentLanguage();
+      if (currentLang) {
+        this.transloco.setActiveLang(currentLang);
+      }
+    })
+  }
 
   getSavedLanguage(): Language {
     const savedLang = localStorage.getItem(this.languageStorageKey);

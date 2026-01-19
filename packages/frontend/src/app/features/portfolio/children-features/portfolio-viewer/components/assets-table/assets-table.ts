@@ -6,12 +6,14 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { LiveAsset } from '@features/portfolio/types/types';
+import { TranslocoPipe } from '@ngneat/transloco';
 
 @Component({
   selector: 'app-assets-table',
   imports: [
     CurrencyPipe,
     DecimalPipe,
+    TranslocoPipe,
 
     MatIconModule,
     MatChipsModule,

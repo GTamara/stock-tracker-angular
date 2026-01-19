@@ -197,19 +197,19 @@
       <mat-cell mat-cell *matCellDef="let it">
         <div class="actions-content">
           <button mat-icon-button
-            [matTooltip]="'Купить ' + it.symbol"
+            [matTooltip]="'marketGrid.buy' | transloco : { symbol: it.symbol }"
             (click)="onBuyClick(it, $event)"
           >
             <mat-icon primary-color class="action-icon">shopping_cart</mat-icon>
           </button>
 
-          <button mat-icon-button [matTooltip]="'Подробнее о ' + it.symbol">
+          <button mat-icon-button [matTooltip]="'marketGrid.moreAbout' | transloco : { symbol: it.symbol }">
             <mat-icon neutral-color class="action-icon">info_outlined</mat-icon>
           </button>
           @if (hasDeleteAction()) {
           <button
             mat-icon-button
-            [matTooltip]="'Удалить ' + it.symbol"
+            [matTooltip]="'marketGrid.delete' | transloco : { symbol: it.symbol }"
             (click)="onDeleteClick(it, $event)"
           >
             <mat-icon error-color class="action-icon">delete_outline</mat-icon>
@@ -240,9 +240,7 @@
 </div>
 
 <div class="footer-actions">
-  <span class="last-update">Обновлено: {{ lastUpdatedTimestamp() | date:'dd.MM.yyyy HH:mm:ss' }}</span>
-  <!-- <button matButton="outlined">
-    <mat-icon>refresh</mat-icon>
-    Обновить
-  </button> -->
+  <span class="last-update">
+    Обновлено: {{ lastUpdatedTimestamp() | date:'dd.MM.yyyy HH:mm:ss' }}
+  </span>
 </div>

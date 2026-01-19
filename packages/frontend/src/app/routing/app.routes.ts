@@ -20,7 +20,7 @@ export const routes: Routes = [
   },
   {
     path: ERoute.THEME_TEST,
-    loadComponent: () => import('../lib/ui/connection-test/connection-test.component')
+    loadComponent: () => import('../lib/ui/theme-test/theme-test.component')
       .then(m => m.ConnectionTestComponent),
   },
   {

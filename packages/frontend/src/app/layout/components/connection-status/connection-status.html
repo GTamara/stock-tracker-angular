@@ -1,8 +1,14 @@
 <p>
   <span class="label">Цены:</span>
-  <app-indicator [size]="12" [status]="(connectionStatus$ | async)?.status || 'disconnected'" />
+  <app-indicator
+    [size]="12"
+    [connectionStatus]="(connectionStatus$ | async)?.status || 'disconnected'"
+  />
 </p>
 <p>
   <span class="label">Новости:</span>
-  <app-indicator [size]="12" [status]="(connectionStatus$ | async)?.status || 'disconnected'" />
+  <app-indicator
+    [size]="12"
+    [connectionStatus]="(connectionStatus$ | async)?.status || 'disconnected'"
+  />
 </p>

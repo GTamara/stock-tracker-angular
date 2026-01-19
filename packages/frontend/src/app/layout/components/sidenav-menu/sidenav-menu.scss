@@ -1,7 +1,7 @@
 :host {
   display: block;
   height: 100%;
-  font-family: var(--secondary-font-family);
+  font-family: var(--accent-font-family);
 }
 
 .menu {
@@ -39,6 +39,14 @@
       width: 5px;
       background-color: var(--mat-sys-secondary-fixed);
       border-radius: 0 var(--mat-sys-corner-extra-small) var(--mat-sys-corner-extra-small) 0;
+
+      :host-context(.light) & {
+        width: 5px;
+      }
+
+      :host-context(.dark) & {
+        width: 3px;
+      }
     }
   }
 

@@ -32,6 +32,9 @@
   --page-padding: 1.5rem;
   --stock-down: var(--mat-sys-error);
   --secondary-font-family: 'Sofia Sans', sans-serif;
+  --accent-font-family: 'Cormorant Infant', serif;
+  --regular-font-family: 'Sofia Sans', sans-serif;
+  // --regular-font-family: 'Roboto', sans-serif;
 }
 
 html,
@@ -41,17 +44,22 @@ body {
 
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-family: var(--regular-font-family);
 
 
   background: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Sofia Sans', sans-serif;
+h1, h2, h3, h4, h5, h6, mat-card-title {
+  font-family: var(--accent-font-family);
   font-weight: 700;
-  letter-spacing: 2px;
+  // letter-spacing: 1px;
+}
+
+h2 {
+  font-size: 2rem;
+  margin: 0;
 }
 
 mat-chip {

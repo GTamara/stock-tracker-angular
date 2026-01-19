@@ -19,6 +19,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FavoritesStoreService } from '../../services/favorites-store/favorites-store';
 import { EFinancialInstrumentCategories, FinancialInstrumentKey, Instrument } from '@core/models/financial-instrument';
 import { PriceAnimateDirective } from '@lib/directives/price-animate/price-animate';
+import { TranslocoPipe } from '@ngneat/transloco';
 
 type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
 
@@ -26,6 +27,9 @@ type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
   selector: 'app-market-grid',
   imports: [
     PriceAnimateDirective,
+
+    DatePipe,
+    TranslocoPipe,
 
     MatTableModule,
     MatSortModule,
@@ -40,8 +44,6 @@ type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
     MatFormFieldModule,
     MatInputModule,
     MatCheckboxModule,
-
-    DatePipe,
   ],
   providers: [
     FavoritesStoreService,

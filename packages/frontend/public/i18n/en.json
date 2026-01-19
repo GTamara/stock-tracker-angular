@@ -25,5 +25,27 @@
     "BasedOnCurrentPrices": "Based on current prices",
     "BasedOnAllocationDistribution": "Based on allocation distribution",
     "ShouldBeExactly100": "Should be exactly 100%"
+  },
+  "buttons": {
+    "save": "Save",
+    "saveAsDraft": "Save as Draft",
+    "reset": "Reset",
+    "editPortfolio": "Edit Portfolio",
+    "duplicate": "Duplicate",
+    "deletePortfolio": "Delete Portfolio",
+    "rebalance": "Rebalance",
+    "share": "Share",
+    "exportToCsv": "Export to CSV",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "addAsset": "Add Asset",
+    "addAssets": "Add Assets",
+    "viewDetails": "View Details",
+    "remove": "Remove"
+  },
+  "marketGrid": {
+    "moreAbout": "More details about {{symbol}}",
+    "delete": "Delete {{symbol}}",
+    "buy": "Buy {{symbol}}"
   }
 }

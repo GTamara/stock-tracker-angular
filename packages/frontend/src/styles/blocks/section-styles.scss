@@ -13,10 +13,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--mat-sys-on-surface);
+  color: var(--mat-sys-secondary);
   margin: 0;
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--accent-font-family);
 
   mat-icon {
     color: var(--mat-sys-primary);

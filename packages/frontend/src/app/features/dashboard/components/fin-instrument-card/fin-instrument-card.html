@@ -8,9 +8,7 @@
     <mat-card-title>
       <div [routerLink]="routerLink()" class="card-title">
         <mat-icon [style.color]="marketPresentationColors[index]">{{ titleIcon() }}</mat-icon>
-        <div class="wrapper">
-          <a class="link link-nice">{{ title() }}</a>
-        </div>
+        <app-decorated-link [title]="title()" />
       </div>
     </mat-card-title>
     <app-filter-menu
@@ -41,7 +39,7 @@
 
     <mat-card-actions>
       <button accent-color class="toggle" mat-button (click)="toggleExpanded()">
-        <span>{{ isExpanded ? 'Свернуть' : 'Развернуть' }}</span>
+        <span>{{ (isExpanded ? 'buttons.collapse' : 'buttons.expand') | transloco }}</span>
         <mat-icon>{{ isExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
       </button>
     </mat-card-actions>

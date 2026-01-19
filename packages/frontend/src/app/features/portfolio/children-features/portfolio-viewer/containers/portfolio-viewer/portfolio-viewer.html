@@ -83,21 +83,21 @@
   <div class="actions__left">
     <button matButton="outlined" (click)="exportToCsv()">
       <mat-icon>download</mat-icon>
-      Export CSV
+      {{ 'buttons.exportToCsv' | transloco }}
     </button>
     <button matButton="outlined" (click)="sharePortfolio()">
       <mat-icon>share</mat-icon>
-      Share
+      {{ 'buttons.share' | transloco }}
     </button>
   </div>
   <div class="actions__right">
     <button matButton="outlined" primary-color (click)="onEdit()" class="edit-button">
       <mat-icon>edit</mat-icon>
-      Edit Portfolio
+      {{ 'buttons.editPortfolio' | transloco }}
     </button>
     <button matButton="tonal" accent-color (click)="rebalancePortfolio()">
       <mat-icon>autorenew</mat-icon>
-      Rebalance
+      {{ 'buttons.rebalance' | transloco }}
     </button>
   </div>
 </section>

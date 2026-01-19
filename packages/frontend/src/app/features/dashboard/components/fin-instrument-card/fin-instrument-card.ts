@@ -13,6 +13,8 @@ import { FilterMenuComponent } from '@lib/ui/filter-menu/filter-menu';
 import { SpinnerComponent } from '@lib/ui/spinner/spinner';
 import { Instrument } from '@core/models/financial-instrument';
 import { MarketPresentationColorsService } from '@shared/services/market-presentation-colors/market-presentation-colors.service';
+import { DecoratedLinkComponent } from '@lib/ui/decorated-link/decorated-link';
+import { TranslocoPipe } from '@ngneat/transloco';
 
 @Component({
   selector: 'app-fin-instrument-card',
@@ -20,10 +22,12 @@ import { MarketPresentationColorsService } from '@shared/services/market-present
     FilterMenuComponent,
     InstrumentCardItemComponent,
     SpinnerComponent,
+    DecoratedLinkComponent,
 
     AsyncPipe,
     RouterLink,
     RouterModule,
+    TranslocoPipe,
 
     MatCardModule,
     MatIconModule,

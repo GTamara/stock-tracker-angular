@@ -18,7 +18,7 @@
   flex-direction: column;
 
   .symbol {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--mat-sys-on-surface);
     white-space: nowrap;
   }
@@ -28,6 +28,7 @@
     margin-top: 2px;
     font-size: 1.1rem;
     white-space: nowrap;
+    font-weight: 350;
   }
 }
 
@@ -39,7 +40,7 @@
   gap: 3px;
 
   .price {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--mat-sys-on-surface);
     margin-bottom: 2px;
   }

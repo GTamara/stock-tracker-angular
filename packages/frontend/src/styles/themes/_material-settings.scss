@@ -81,6 +81,10 @@
     label-text-size: 1.0rem, // фон "elevated" чипов
   ));
 
+  @include mat.card-overrides((
+    title-text-font: var(--accent-font-family),
+  ));
+
   [primary-color] {
     @include mat.button-overrides((
       filled-container-color: var(--mat-sys-primary),
@@ -145,7 +149,7 @@
     @include mat.chips-overrides((
       elevated-container-color: var(--mat-sys-tertiary-fixed-dim),
       outline-color: var(--mat-sys-tertiary),
-      label-text-color: var(--mat-sys-on-surface),
+      label-text-color: var(--mat-sys-on-tertiary-fixed),
       hover-state-layer-color: var(--mat-sys-tertiary),
     ));
 
