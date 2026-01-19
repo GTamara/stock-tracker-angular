@@ -35,11 +35,13 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
   private readonly router = inject(Router);
   private readonly priceWSService = inject(PriceWebSocketService);
 
-  private readonly wsSourceData$: Observable<SourceInstrumentsDataByCategory> = this.priceWSService.allData$;
+  private readonly wsSourceData$: Observable<SourceInstrumentsDataByCategory> = this.priceWSService.optionalAllData$;
   private readonly isLoading$: Observable<boolean> = this.priceWSService.isLoading$;
   private readonly error$: Observable<string | null> = this.priceWSService.error$;
   private readonly lastUpdatedTimestamp$: Observable<number | undefined> = this.priceWSService.lastUpdatedTimestamp$;
+  readonly symbolsSubscribed$: Observable<void> = this.priceWSService.symbolsSubscribed$;
   private readonly isConnectionReady$: Observable<boolean> = this.select(state => state.isConnectionReady);
+
   private readonly portfolioSelector$: Observable<Portfolio | null> = this.select((state) => state.portfolio);
   private readonly hasPortfolio$: Observable<boolean> = this.select(state => !!state.portfolio);
   private readonly optionalAssets$: Observable<StaticAsset[] | undefined> = this.select(state => state.portfolio?.assets);
@@ -91,19 +93,6 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
       );
     }),
   ));
-
-  // private readonly convertResponseAssetsToPortfolioAssets = (response: AssetsBackendModel[]): PortfolioAsset[] => {
-  //   return response.map(item => {
-  //     return {
-  //     instrument: {
-  //       ...item.instrument,
-  //     },
-  //     purchasePrice: item.purchasePrice,
-  //     quantity: item.quantity,
-  //     targetPercent: item.targetPercent,
-  //   }
-  //   });
-  // };
 
   readonly updatePortfolio = this.updater((state, portfolio: Portfolio) => {
     return {

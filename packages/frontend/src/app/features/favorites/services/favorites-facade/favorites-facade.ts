@@ -14,7 +14,7 @@ export class FavoritesFacadeService extends ComponentStore<{}> {
   private readonly favoritesApiService = inject(FavoritesApiService);
   private readonly toastService = inject(ToastService);
 
-  readonly data$ = this.priceSocketService.allData$;
+  readonly data$ = this.priceSocketService.optionalAllData$;
   readonly isLoading$ = this.priceSocketService.isLoading$;
   readonly error$ = this.priceSocketService.error$;
   readonly lastUpdatedTimestamp$ = this.priceSocketService.lastUpdatedTimestamp$;

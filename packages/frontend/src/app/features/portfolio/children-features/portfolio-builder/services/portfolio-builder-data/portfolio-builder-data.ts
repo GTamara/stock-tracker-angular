@@ -37,19 +37,7 @@ export class PortfolioBuilderDataService {
   private readonly storedAssets: Signal<StaticAsset[]> = this.portfolioStore.storedAssets;
   readonly hasPortfolio: Signal<boolean> = this.portfolioStore.hasPortfolio;
 
-  readonly assetsFormChanges = computed<Partial<StaticAsset>[]>(() => this.portfolioFormChanges()?.assets ?? []);
-
-  // readonly formAssetsWithCategory = computed<Partial<StaticAsset>[]>(() => {
-  //   const formAssets = this.formAssets();
-  //   const storedAssets = this.storedAssets();
-  //   return formAssets.map(asset => ({
-  //     instrument: {
-  //       category: storedAssets.find(a => a.instrument.symbol === asset.instrument)?.category
-  //     },
-  //     ...asset,
-  //     category: storedAssets.find(a => a.instrument === asset.instrument)?.category,
-  //   }));
-  // })
+  readonly assetsFormChanges = computed(() => this.portfolioFormChanges()?.assets ?? []);
 
   readonly isFormLoaded = computed<boolean>(() => !!this.portfolioSource());
 

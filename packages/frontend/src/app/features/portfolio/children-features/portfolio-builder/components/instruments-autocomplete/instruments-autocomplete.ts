@@ -1,6 +1,6 @@
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, JsonPipe } from '@angular/common';
 import { Component, forwardRef, inject, input, Signal } from '@angular/core';
-import { ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
+import { ControlValueAccessor, FormControl, NG_VALIDATORS, NG_VALUE_ACCESSOR, ReactiveFormsModule, ValidationErrors } from '@angular/forms';
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -14,6 +14,7 @@ import { InstrumentAutocompleteItem, InstrumentsByCategories } from '../../servi
   imports: [
     ReactiveFormsModule,
     AsyncPipe,
+    JsonPipe,
 
     MatFormFieldModule,
     MatAutocompleteModule,
@@ -40,15 +41,26 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
 
   readonly allInstrumentsData: Signal<InstrumentsByCategories> = this.dataService.allInstrumentsData;
 
+  // filteredOptions$ = this.internalControl.valueChanges.pipe(
+  //   tap((x) => console.log('TAP', x)),
+  //   startWith(''),
+  //   map((search) => {
+  //     if (!search) return [];
+  //     if (typeof search === 'string') {
+  //       return this.filterInstruments(search);
+  //     }
+  //     return [];
+  //   })
+  // );
+
   filteredOptions$ = this.internalControl.valueChanges.pipe(
-    tap((x) => console.log('TAP', x)),
     startWith(''),
     map((search) => {
-      if (!search) return [];
-      if (typeof search === 'string') {
-        return this.filterInstruments(search);
-      }
-      return [];
+      const searchString = typeof search === 'string'
+        ? search
+        : search?.symbol || '';
+
+      return this.filterInstruments(searchString);
     })
   );
 
@@ -90,15 +102,17 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
   }
 
   displayFn(instrument: InstrumentAutocompleteItem): string {
+    console.log('instrument', instrument)
     if (!instrument) return '';
-    return instrument ? `${instrument.symbol} - ${instrument.name}` : '';
+    return `${instrument.symbol} - ${instrument.name}`;
   }
 
   // Для связи с родительской формой
-  private onChange = (value: InstrumentAutocompleteItem) => { };
-  onTouched = () => { };
+  private onChange = (value: InstrumentAutocompleteItem | null) => { };
+  onTouched = () => {};
 
   writeValue(value: InstrumentAutocompleteItem): void {
+    console.log('writeValue получает:', value);
     this.internalControl.setValue(value, { emitEvent: false });
   }
 

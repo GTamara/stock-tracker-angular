@@ -28,7 +28,7 @@ export class MarketsFacadeService extends ComponentStore<{}> {
   readonly data$ = this.currentTab$.pipe(
     switchMap(tab => {
       const category = this.mapUrlParamToCategory(tab);
-      return this.socketService.allData$.pipe(
+      return this.socketService.optionalAllData$.pipe(
         map(data => data[category]),
       );
     })

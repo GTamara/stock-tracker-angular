@@ -143,6 +143,20 @@
       },
       "subscriptions": {},
       "createdAt": "2026-01-18T13:33:43.749Z"
+    },
+    "user_1768823494737_r3jeve": {
+      "favorites": {
+        "stocks": [],
+        "currencies": [],
+        "commodities": [],
+        "russianIndexes": [],
+        "worldIndices": [],
+        "crypto": [],
+        "bonds": [],
+        "etfs": []
+      },
+      "subscriptions": {},
+      "createdAt": "2026-01-19T11:51:34.737Z"
     }
   }
 }

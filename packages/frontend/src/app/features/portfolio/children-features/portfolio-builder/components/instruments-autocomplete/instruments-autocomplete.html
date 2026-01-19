@@ -22,11 +22,11 @@
 
     <mat-optgroup [label]="category">
       @for(it of categoryOptions; track $index) {
-        <mat-option [value]="it.symbol">
-        <div class="option-content">
-          <span class="symbol">{{it.symbol}}</span> |
-          <span class="name">{{it.name}}</span>
-        </div>
+        <mat-option [value]="it">
+          <div class="option-content">
+            <span class="symbol">{{it.symbol}}</span> |
+            <span class="name">{{it.name}}</span>
+          </div>
       </mat-option>
       }
 

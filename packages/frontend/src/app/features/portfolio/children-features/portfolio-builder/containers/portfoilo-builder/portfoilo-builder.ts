@@ -14,13 +14,19 @@ import { AssetFormGroup, PortfolioBuilderForm } from '../../services/portfolio-f
 import { AssetItemComponent } from '../../components/asset-item/asset-item';
 import { PortfolioBuilderDataService } from '../../services/portfolio-builder-data/portfolio-builder-data';
 import { TranslocoPipe } from '@ngneat/transloco';
-import { Portfolio, StaticAsset } from '../../../../types/types';
+import { InstrumentRef, Portfolio, StaticAsset } from '../../../../types/types';
 import { MatDividerModule } from '@angular/material/divider';
 import { AllInstrumentsApiService } from '../../services/all-instruments-api/all-instruments-api';
 import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
 import { SpinnerComponent } from '@lib/ui/spinner/spinner';
 import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
 
+type FormAsset = Partial<{
+    instrument: InstrumentRef | null;
+    quantity: number;
+    targetPercent: number;
+    purchasePrice: number;
+}>
 @Component({
   selector: 'app-portfolio-builder',
   imports: [

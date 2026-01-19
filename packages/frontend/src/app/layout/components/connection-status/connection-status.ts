@@ -17,5 +17,4 @@ export class ConnectionStatusComponent {
 
   wsStateService = inject(WebSocketStateService);
   connectionStatus$ = this.wsStateService.wsConnectionState$;
-  // isConnectionReady$ = this.wsStateService.isConnectionReady$;
 }

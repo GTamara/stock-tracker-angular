@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { WebSocketConnectionFactory } from './websocket-connection-factory';
 import { ComponentStore } from '@ngrx/component-store';
 import { WSConnectionState, EProtocols, EMessageType, WebSocketConfig, WSConnectionStatuses, SourceInstrumentsDataByCategory } from './types';
-import { catchError, defer, EMPTY, exhaustMap, filter, finalize, Observable, retry, Subject, tap } from 'rxjs';
+import { catchError, combineLatest, defer, EMPTY, exhaustMap, filter, finalize, Observable, retry, Subject, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isConnected } from './websocket-helpers';
 import { WebSocketSubject } from 'rxjs/webSocket';
@@ -58,15 +58,18 @@ const defaultState: State = {
 @Injectable()
 export class PriceWebSocketService extends ComponentStore<State> {
 
-  private factory = inject(WebSocketConnectionFactory);
-  private wsStateService = inject(WebSocketStateService);
-  private toastService = inject(ToastService);
+  private readonly factory = inject(WebSocketConnectionFactory);
+  private readonly wsStateService = inject(WebSocketStateService);
+  private readonly toastService = inject(ToastService);
 
   private priceSocketSubject: WebSocketSubject<PriceMessage> | null = null;
-  private connectionReadySubject = new Subject<void>();
-  readonly connectionReady$ = this.connectionReadySubject.asObservable();
+  private readonly connectionReadySubject = new Subject<void>();
+  private readonly symbolsSubscribedSubject = new Subject<void>();
 
-  // readonly priceMessages$ = this.priceSocketSubject?.asObservable() ;
+  readonly connectionReady$ = this.connectionReadySubject.asObservable();
+  readonly symbolsSubscribed$ = this.symbolsSubscribedSubject.asObservable();
+
+  // readonly priceMessages$ = this.priceSocketSubject?.asObservable();
   // priceMessages$ Вычисляется ПРИ СОЗДАНИИ СЕРВИСА!
   // В этот момент priceSocketSubject = undefined
   // ⇒ priceMessages$ = EMPTY (навсегда!)
@@ -98,13 +101,6 @@ export class PriceWebSocketService extends ComponentStore<State> {
       this.config.url
     );
 
-  // readonly isConnectionReady$ = createIsConnectionReady(
-  //   this.priceMessages$.pipe(
-  //     filter((msg): msg is PriceMessage => msg !== null),
-  //   ),
-  //   this.closeConnectionSubj,
-  // );
-
   firstMessage = true;
 
   constructor() {
@@ -132,7 +128,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
   readonly crypto$ = this.select(state => convertMapToArray(state.data.crypto));
   readonly bonds$ = this.select(state => convertMapToArray(state.data.bonds));
   readonly etfs$ = this.select(state => convertMapToArray(state.data.etfs));
-  readonly allData$: Observable<SourceInstrumentsDataByCategory> = this.select(state => {
+  readonly optionalAllData$: Observable<SourceInstrumentsDataByCategory> = this.select(state => {
     return {
       [EFinancialInstrumentCategories.STOCKS]: convertMapToArray(state.data.stocks),
       [EFinancialInstrumentCategories.CURRENCIES]: convertMapToArray(state.data.currencies),
@@ -145,6 +141,11 @@ export class PriceWebSocketService extends ComponentStore<State> {
     };
   });
 
+  readonly allData$ = combineLatest([
+    this.optionalAllData$,
+    this.symbolsSubscribedSubject.asObservable(),
+  ])
+
   readonly connect = this.effect((trigger$: Observable<void>) => {
     if (this.firstMessage) {
       this.patchState({ isLoading: true });
@@ -152,7 +153,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
     return trigger$.pipe(
       takeUntilDestroyed(),
       // Создаем соединение
-      // Не создавать новое соединение пока старое работает, на всякий случай, хотя, вроде бы таких ситуаций быть не должно
+      // Не создавать новое соединение пока старое работает, на всякий случай, хотя штатно таких ситуаций быть не должно
       exhaustMap(() => {
         const connection: WebSocketSubject<PriceMessage>
           = this.factory.createConnection<PriceMessage>(this.config);
@@ -293,7 +294,6 @@ export class PriceWebSocketService extends ComponentStore<State> {
           timestamp: new Date(),
         });
         this.connectionReadySubject.next();
-        // console.log('✅ CONNECTED msg type');
         break;
 
       case EMessageType.SUBSCRIBED_SYMBOLS:
@@ -306,6 +306,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
         //     ),
         //   }
         // });
+        this.symbolsSubscribedSubject.next();
         console.log('SUBSCRIBED_SYMBOLS:', message.payload);
         break;
 
@@ -329,7 +330,6 @@ export class PriceWebSocketService extends ComponentStore<State> {
             lastUpdatedTimestamp: message.timestamp,
           }
         });
-        // console.log('🔌 PRICE_UPDATE msg type');
         break;
       case EMessageType.ERROR:
         this.toastService.showError(message.error ?? 'WebSocket connection error');
@@ -341,11 +341,8 @@ export class PriceWebSocketService extends ComponentStore<State> {
       case EMessageType.CLOSE:
         console.log('❌ CLOSE msg type. WebSocket closed');
         break;
-      case EMessageType.INITIAL_DATA:
-        // console.log('📊 INITIAL_DATA msg type');
-        break;
       case EMessageType.PONG:
-        console.log('📊 PONG msg type');
+        console.log('PONG msg type');
     }
   }
 
@@ -390,7 +387,6 @@ export class PriceWebSocketService extends ComponentStore<State> {
       const storedInstruments = new Map(resultData[category]);
 
       for (const newInstrument of newInstruments ?? []) {
-        // const instrumentToUpdate = storedInstruments.get(newInstrument.symbol);
         storedInstruments.set(newInstrument.symbol, newInstrument);
       }
       resultData[category] = storedInstruments;

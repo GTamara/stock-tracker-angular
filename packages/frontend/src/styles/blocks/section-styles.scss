@@ -12,7 +12,7 @@
 .section-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   color: var(--mat-sys-secondary);
   margin: 0;
   font-size: 1.5rem;
@@ -29,7 +29,7 @@ mat-card .section-bg,
 section.section-bg,
 section .section-bg {
   background: var(--section-bg-gradient);
-  padding: 24px;
+  padding: 1.5rem;
   border-radius: 12px;
   border: 1px solid var(--mat-sys-outline-variant);
 
@@ -47,7 +47,6 @@ mat-card.card-with-shadow,
   box-shadow: 0 0px 4px var(--shadow-color);
 
   &:hover {
-    // background: red;
     box-shadow: 0 2px 4px
     var(--shadow-color),
     var(--shadowed-hover-effect);
