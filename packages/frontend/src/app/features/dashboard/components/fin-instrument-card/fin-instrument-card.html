@@ -1,13 +1,12 @@
 @let data = (sortedData$ | async) ?? [];
 @let isExpanded = isCardExpanded();
-@let marketPresentationColors = colors();
-@let index = cardIndex();
+@let ui = marketUi();
 
 <mat-card class="widget-card card-with-shadow">
   <mat-card-header>
     <mat-card-title>
       <div [routerLink]="routerLink()" class="card-title">
-        <mat-icon [style.color]="marketPresentationColors[index]">{{ titleIcon() }}</mat-icon>
+        <mat-icon [style.color]="ui.color">{{ ui.icon }}</mat-icon>
         <app-decorated-link [title]="title()" />
       </div>
     </mat-card-title>
@@ -20,9 +19,9 @@
   </mat-card-header>
 
   <mat-card-content>
-      @if (isLoading()) {
-        <app-spinner />
-      }
+    @if (isLoading()) {
+      <app-spinner />
+    }
     <div class="always-visible">
       @for (item of data.slice(0, 4); track $index) {
         <app-instrument-card-item [item]="item" />

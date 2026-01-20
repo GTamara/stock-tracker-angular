@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { EMarkets } from '@core/models/financial-instrument';
 import { DeleteSymbolResponse, InstrumentDescriptor } from '@features/favorites/types/types';
 import { Observable } from 'rxjs';
 @Injectable({
@@ -16,7 +16,7 @@ export class FavoritesApiService {
     );
   }
 
-  addSymbolToFavorite(category: EFinancialInstrumentCategories, symbol: string): Observable<void> {
+  addSymbolToFavorite(category: EMarkets, symbol: string): Observable<void> {
     console.log('setSymbolFavorite', category, symbol);
     return this.httpClient.post<void>(
       '/api/favorites',
@@ -31,14 +31,14 @@ export class FavoritesApiService {
     );
   }
 
-  addCategoryToFavorites(category: EFinancialInstrumentCategories): Observable<void> {
+  addCategoryToFavorites(category: EMarkets): Observable<void> {
     return this.httpClient.post<void>(
       '/api/favorites/all',
       { category },
     );
   }
 
-  removeCategoryFromFavorites(category: EFinancialInstrumentCategories): Observable<void> {
+  removeCategoryFromFavorites(category: EMarkets): Observable<void> {
     return this.httpClient.delete<void>(
       `/api/favorites/all`,
       { body: { category } },

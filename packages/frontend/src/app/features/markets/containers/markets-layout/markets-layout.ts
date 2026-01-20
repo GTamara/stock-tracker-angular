@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MarketsFacadeService } from '../../services/markets-facade/markets-facade';
 import { WebSocketConnectionFactory } from '@core/services/websocket/websocket-connection-factory';
 import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
-import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { EMarkets } from '@core/models/financial-instrument';
 import { getCategoryDisplayName } from '@shared/utils/get-category-display-name';
 import { CATEGORY_URL_PARAMETER } from '@routing/constants';
 import { ERoute } from '@routing/types';
@@ -61,42 +61,42 @@ export class MarketsLayoutComponent implements OnInit {
   tabs: Tab[] = [
     {
       type: ETabTypes.STOCKS,
-      label: getCategoryDisplayName(EFinancialInstrumentCategories.STOCKS), // 'Stocks',
+      label: getCategoryDisplayName(EMarkets.STOCKS), // 'Stocks',
       icon: 'trending_up',
     },
     {
       type: ETabTypes.CURRENCIES,
-      label: getCategoryDisplayName(EFinancialInstrumentCategories.CURRENCIES), // 'Currencies',
+      label: getCategoryDisplayName(EMarkets.CURRENCIES), // 'Currencies',
       icon: 'currency_exchange',
     },
     {
       type: ETabTypes.COMMODITIES,
-      label: getCategoryDisplayName(EFinancialInstrumentCategories.COMMODITIES), // 'Commodities',
+      label: getCategoryDisplayName(EMarkets.COMMODITIES), // 'Commodities',
       icon: 'agriculture',
     },
     {
       type: ETabTypes.WORLD_INDICES,
-      label: getCategoryDisplayName(EFinancialInstrumentCategories.WORLD_INDICES), // 'World Indices',
+      label: getCategoryDisplayName(EMarkets.WORLD_INDICES), // 'World Indices',
       icon: 'public',
     },
     {
       type: ETabTypes.RUSSIAN_INDICES,
-      label: getCategoryDisplayName(EFinancialInstrumentCategories.RUSSIAN_INDEXES), // 'Russian Indices',
+      label: getCategoryDisplayName(EMarkets.RUSSIAN_INDEXES), // 'Russian Indices',
       icon: 'emoji_flags',
     },
     {
       type: ETabTypes.CRYPTO,
-      label: getCategoryDisplayName(EFinancialInstrumentCategories.CRYPTO), // 'Crypto',
+      label: getCategoryDisplayName(EMarkets.CRYPTO), // 'Crypto',
       icon: 'currency_bitcoin',
     },
     {
       type: ETabTypes.ETFs,
-      label: getCategoryDisplayName(EFinancialInstrumentCategories.ETFs), // 'ETFs',
+      label: getCategoryDisplayName(EMarkets.ETFs), // 'ETFs',
       icon: 'stacked_line_chart',
     },
     {
       type: ETabTypes.BONDS,
-      label: getCategoryDisplayName(EFinancialInstrumentCategories.BONDS), // 'Bonds',
+      label: getCategoryDisplayName(EMarkets.BONDS), // 'Bonds',
       icon: 'corporate_fare',
     },
   ];

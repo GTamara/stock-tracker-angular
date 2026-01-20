@@ -6,25 +6,25 @@ import { PriceWebSocketService } from '@core/services/websocket/price-websocket'
 @Injectable()
 export class DashboardFacadeService extends ComponentStore<{}> {
 
-  private readonly priceWebSocketService = inject(PriceWebSocketService);
+  private readonly priceWSService = inject(PriceWebSocketService);
 
-  readonly stocks$ = this.priceWebSocketService.stocks$;
-  readonly currencies$ = this.priceWebSocketService.currencies$;
-  readonly commodities$ = this.priceWebSocketService.commodities$;
-  readonly russianIndexes$ = this.priceWebSocketService.russianIndexes$;
-  readonly worldIndices$ = this.priceWebSocketService.worldIndices$;
-  readonly crypto$ = this.priceWebSocketService.crypto$;
-  readonly bonds$ = this.priceWebSocketService.bonds$;
-  readonly etfs$ = this.priceWebSocketService.etfs$;
-  readonly isLoading$ = this.priceWebSocketService.isLoading$;
+  readonly stocks$ = this.priceWSService.stocks$;
+  readonly currencies$ = this.priceWSService.currencies$;
+  readonly commodities$ = this.priceWSService.commodities$;
+  readonly russianIndexes$ = this.priceWSService.russianIndexes$;
+  readonly worldIndices$ = this.priceWSService.worldIndices$;
+  readonly crypto$ = this.priceWSService.crypto$;
+  readonly bonds$ = this.priceWSService.bonds$;
+  readonly etfs$ = this.priceWSService.etfs$;
+  readonly isLoading$ = this.priceWSService.isWSLoading$;
 
   readonly connectAndSubscribe = this.effect((trigger$: Observable<void>) => trigger$.pipe(
-    tap(() => this.priceWebSocketService.connect()),
+    tap(() => this.priceWSService.connect()),
     switchMap(() =>
-      this.priceWebSocketService.connectionReady$.pipe(
+      this.priceWSService.connectionReady$.pipe(
         // filter(ready => ready === true),
         // take(1),
-        tap(() => this.priceWebSocketService.subscribeAllCategories()),
+        tap(() => this.priceWSService.subscribeAllCategories()),
       )
     ),
   ));

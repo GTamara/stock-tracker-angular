@@ -60,19 +60,19 @@
     @if (isFormLoaded()) {
     <div formArrayName="assets" class="assets-container">
       <!-- Empty state -->
-        @if (formAssets.length === 0) {
+        @if (assetViewModels().length === 0) {
       <div class="empty-state">
         <mat-icon>add_chart</mat-icon>
         <p>No assets added yet. Click "Add Asset" to start building your portfolio.</p>
       </div>
         }
 
-      @for (vm of assetViewModels(); track trackByAsset(vm.asset); let i = $index) {
+      @for (vm of assetViewModels(); track trackByAsset(vm.asset, vm.index)) {
         <app-asset-item
           [assetGroup]="vm.asset"
           [index]="vm.index"
           [instrumentCategory]="vm.category"
-          (assetRemoved)="onAssetRemoved(i)"
+          (assetRemoved)="onAssetRemoved(vm.index)"
         />
       }
     </div>
@@ -84,7 +84,7 @@
 
   <app-portfolio-summary />
 
-  <mat-divider class="divider"></mat-divider>
+  <mat-divider class="divider" />
 
   <!-- Кнопки действий -->
   <section class="actions">

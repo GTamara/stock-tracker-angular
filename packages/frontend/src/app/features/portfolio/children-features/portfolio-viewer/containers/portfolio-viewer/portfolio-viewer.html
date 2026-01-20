@@ -1,4 +1,5 @@
 @let p = portfolioSource();
+@let isLoading = isWSLoading$ | async;
 
 <section class="portfolio-viewer section">
   <mat-card-header class="section-bg">
@@ -36,7 +37,13 @@
     <mat-icon>assessment</mat-icon>
     {{ 'portfolio.summary.portfolioSummary' | transloco }}
   </h3>
-  <app-viewer-metrics-grid />
+
+  @if (!isLoading) {
+    <app-viewer-metrics-grid />
+  } @else {
+    <app-spinner size="large" />
+  }
+
 </section>
 
 <!-- Allocation Chart -->
@@ -52,6 +59,8 @@
 
 <!-- Assets Table -->
 <div class="section-content">
+
+  @if (!isLoading) {
   <div class="section-header-row">
     <h3 class="section-title">
       <mat-icon primary-color>list_alt</mat-icon>
@@ -62,6 +71,10 @@
     </mat-chip>
   </div>
   <app-assets-table [assets]="wsAssetsData()" />
+  } @else {
+    <app-spinner size="large" />
+  }
+
 </div>
 
 <!-- Insights Section -->

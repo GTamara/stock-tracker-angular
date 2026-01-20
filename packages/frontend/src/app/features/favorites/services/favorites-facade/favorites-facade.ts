@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { EMarkets } from '@core/models/financial-instrument';
 import { All } from '@core/models/types';
 import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
 import { ToastService } from '@core/services/toast/toast.service';
@@ -15,7 +15,7 @@ export class FavoritesFacadeService extends ComponentStore<{}> {
   private readonly toastService = inject(ToastService);
 
   readonly data$ = this.priceSocketService.optionalAllData$;
-  readonly isLoading$ = this.priceSocketService.isLoading$;
+  readonly isLoading$ = this.priceSocketService.isWSLoading$;
   readonly error$ = this.priceSocketService.error$;
   readonly lastUpdatedTimestamp$ = this.priceSocketService.lastUpdatedTimestamp$;
 
@@ -54,17 +54,17 @@ export class FavoritesFacadeService extends ComponentStore<{}> {
     this.priceSocketService.connect();
   }
 
-  addSymbolToFavorite(category: EFinancialInstrumentCategories, symbol: string): Observable<void> {
+  addSymbolToFavorite(category: EMarkets, symbol: string): Observable<void> {
     return this.favoritesApiService.addSymbolToFavorite(category, symbol);
   }
 
-  getFavorites(): Observable<Record<EFinancialInstrumentCategories, string[]>> {
+  getFavorites(): Observable<Record<EMarkets, string[]>> {
     return this.favoritesApiService.getFavoriteSymbols();
   }
 
   convertToMap(
-    data: Record<EFinancialInstrumentCategories, string[]>
-  ): Map<EFinancialInstrumentCategories, Set<string> | All> {
-    return convertObjectToMap<EFinancialInstrumentCategories>(data);
+    data: Record<EMarkets, string[]>
+  ): Map<EMarkets, Set<string> | All> {
+    return convertObjectToMap<EMarkets>(data);
   }
 }

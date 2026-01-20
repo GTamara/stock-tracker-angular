@@ -53,12 +53,19 @@ body {
 h1, h2, h3, h4, h5, h6, mat-card-title {
   font-family: var(--accent-font-family);
   font-weight: 700;
-  // letter-spacing: 1px;
+  margin: 0;
 }
 
 h2 {
   font-size: 2rem;
-  margin: 0;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size:1.2rem;
 }
 
 mat-chip {
@@ -82,3 +89,6 @@ button[matbutton] {
   overflow: hidden;
 }
 
+mat-error {
+  font-size: 0.8rem;
+}

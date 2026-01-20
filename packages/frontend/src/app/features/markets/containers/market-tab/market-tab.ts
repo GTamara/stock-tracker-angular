@@ -6,7 +6,7 @@ import { catchError, combineLatest, EMPTY, map, Observable, tap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { MarketsFacadeService } from '../../services/markets-facade/markets-facade';
 import { MarketStatisticsComponent } from '../../components/market-statistics/market-statistics';
-import { EFinancialInstrumentCategories, Instrument } from '@core/models/financial-instrument';
+import { EMarkets, Instrument } from '@core/models/financial-instrument';
 import { MarketGridComponent } from '@shared/features/market-grid/containers/market-grid/market-grid';
 import { SpinnerComponent } from '@lib/ui/spinner/spinner';
 import { GridConfig } from '@shared/features/market-grid/containers/market-grid/data-grid-config';
@@ -40,7 +40,7 @@ export class MarketTabComponent {
     = this.facadeService.data$;
   readonly lastUpdatedTimestamp$: Observable<number | undefined>
     = this.facadeService.lastUpdatedTimestamp$;
-  readonly category$: Observable<EFinancialInstrumentCategories>
+  readonly category$: Observable<EMarkets>
     = this.facadeService.category$;
 
   readonly title$: Observable<string> = this.facadeService.currentTab$.pipe(

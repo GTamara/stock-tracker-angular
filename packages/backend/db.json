@@ -19,7 +19,6 @@
           "BRENT",
           "GOLD",
           "SILVER",
-          "NATURALGAS",
           "COPPER",
           "WTI",
           "PLATINUM",
@@ -90,7 +89,7 @@
               "category": "stocks"
             },
             "quantity": 10,
-            "targetPercent": 30,
+            "targetPercent": 25,
             "purchasePrice": 2850.75
           },
           {
@@ -110,7 +109,7 @@
               "category": "commodities"
             },
             "quantity": 10,
-            "targetPercent": 20,
+            "targetPercent": 25,
             "purchasePrice": 6500
           },
           {
@@ -124,7 +123,7 @@
             "purchasePrice": 10
           }
         ],
-        "updatedAt": "2026-01-16T12:29:26.827Z",
+        "updatedAt": "2026-01-19T17:20:38.002Z",
         "createdAt": "2026-01-05T15:30:13.155Z"
       },
       "subscriptions": {},

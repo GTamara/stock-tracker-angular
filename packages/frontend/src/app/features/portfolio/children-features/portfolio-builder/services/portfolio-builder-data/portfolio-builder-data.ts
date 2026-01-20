@@ -1,10 +1,13 @@
-import { inject, Injectable, effect, computed, Signal } from '@angular/core';
-import { PortfolioBuilderForm, PortfolioFormFactory } from '../portfolio-form-factory/portfolio-form-factory';
+import { inject, Injectable, effect, computed, Signal, WritableSignal, signal } from '@angular/core';
+import { PortfolioFormFactory } from '../portfolio-form-factory/portfolio-form-factory';
 import { PortfolioStoreService } from '../../../../services/portfolio-store/portfolio-store';
 import { Portfolio, StaticAsset } from '../../../../types/types';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { getPortfolioData } from '../../../../types/defaulit-portfolio-data';
-import { distinctUntilChanged, startWith } from 'rxjs';
+import { distinctUntilChanged, startWith, tap } from 'rxjs';
+import { EMarkets } from '@core/models/financial-instrument';
+import { FormGroup } from '@angular/forms';
+import { AssetFormGroup, AssetViewModel, PortfolioBuilderForm } from '../../types/asset-view-model';
 
 @Injectable()
 export class PortfolioBuilderDataService {
@@ -12,13 +15,14 @@ export class PortfolioBuilderDataService {
   private readonly formService = inject(PortfolioFormFactory);
   private readonly portfolioStore = inject(PortfolioStoreService);
 
-  constructor() {
-    // изначально заполяем форму данными из стора, как только они в нем появятся.
-    // до этого момента форма будет заполнена дефолтными значениями.
-    const fillPortfolioFormWithStoredData = effect(() => {
-      this.fillPortfolioFormWithStoredData();
-    });
-  }
+  private readonly _assetViewModels: WritableSignal<AssetViewModel[]> = signal([]);
+  readonly assetViewModels = this._assetViewModels.asReadonly();
+
+  // изначально заполяем форму данными из стора, как только они в нем появятся.
+  // до этого момента форма будет заполнена дефолтными значениями.
+  private readonly fillFormWithStoredData = effect(() => {
+    this.fillPortfolioFormWithStoredData();
+  });
 
   readonly portfolioForm: PortfolioBuilderForm = this.formService.createPortfolioBuilderForm(
     getPortfolioData()
@@ -31,15 +35,38 @@ export class PortfolioBuilderDataService {
     distinctUntilChanged((prev, curr) =>
       JSON.stringify(prev) === JSON.stringify(curr)
     ),
+    tap(() => {
+      const models = this.portfolioForm.controls.assets.controls.map((asset, index) => ({
+        asset: asset,
+        index,
+        category: this.getAssetCategory(index),
+      }));
+      this._assetViewModels.set(models);
+    }),
   );
+
   readonly portfolioFormChanges = toSignal(this.portfolioFormChanges$, { initialValue: null });
 
-  private readonly storedAssets: Signal<StaticAsset[]> = this.portfolioStore.storedAssets;
-  readonly hasPortfolio: Signal<boolean> = this.portfolioStore.hasPortfolio;
+  // private readonly storedAssets: Signal<StaticAsset[]> = this.portfolioStore.storedAssets;
+  // readonly hasPortfolio: Signal<boolean> = this.portfolioStore.hasPortfolio;
 
   readonly assetsFormChanges = computed(() => this.portfolioFormChanges()?.assets ?? []);
 
   readonly isFormLoaded = computed<boolean>(() => !!this.portfolioSource());
+
+  // readonly assetViewModels = computed(() => {
+  //   const assets = this.assetsFormChanges();
+
+  //   return assets.map((asset, index) => ({
+  //     asset: asset as AssetFormGroup,
+  //     index,
+  //     category: this.getAssetCategory(index),
+  //   }))
+  // })
+
+  protected getAssetCategory(i: number): EMarkets | undefined {
+    return this.portfolioForm.controls.assets.at(i).controls.instrument?.value?.category;
+  }
 
   readonly assetsCount = computed<number>(() => this.assetsFormChanges().length);
 

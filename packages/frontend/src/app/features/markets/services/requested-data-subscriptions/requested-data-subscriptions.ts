@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { RequestedDataSubscriptionState } from '../../types';
-import { EFinancialInstrumentCategories, isFinancialInstrumentCategoryGuard } from '@core/models/financial-instrument';
+import { EMarkets, isFinancialInstrumentCategoryGuard } from '@core/models/financial-instrument';
 import { mergeCollectionsToSet } from '@core/utils/helper-functions/merge-collections';
 
 @Injectable({
@@ -11,25 +11,25 @@ export class RequestedDataSubscriptionService {
 
 
   readonly requestedDataSubj = new BehaviorSubject<RequestedDataSubscriptionState>({
-    categories: new Set<EFinancialInstrumentCategories>(),
+    categories: new Set<EMarkets>(),
     // Категория → Символы
-    symbols: new Map<EFinancialInstrumentCategories, Set<string>>(),
+    symbols: new Map<EMarkets, Set<string>>(),
   });
 
   getState (): RequestedDataSubscriptionState {
     return this.requestedDataSubj.value;
   }
 
-  getRequestedCategories (): Set<EFinancialInstrumentCategories> {
+  getRequestedCategories (): Set<EMarkets> {
     return this.requestedDataSubj.value.categories;
   }
 
-  getRequestedSymbols (): Map<EFinancialInstrumentCategories, Set<string>> {
+  getRequestedSymbols (): Map<EMarkets, Set<string>> {
     return this.requestedDataSubj.value.symbols;
   }
 
   setRequestedCategories (
-    categories: Set<EFinancialInstrumentCategories> | EFinancialInstrumentCategories[]
+    categories: Set<EMarkets> | EMarkets[]
   ): void {
     const currentRequestedData = this.requestedDataSubj.value;
     const newRequestedCategories = mergeCollectionsToSet(
@@ -42,7 +42,7 @@ export class RequestedDataSubscriptionService {
     );
   }
 
-  setRequestedSymbols (newSymbols: Map<EFinancialInstrumentCategories, Set<string>>): void {
+  setRequestedSymbols (newSymbols: Map<EMarkets, Set<string>>): void {
 
     if (!newSymbols || newSymbols.size === 0) {
       console.error('Empty requested symbols has passed to RequestedDataSubscriptionService');

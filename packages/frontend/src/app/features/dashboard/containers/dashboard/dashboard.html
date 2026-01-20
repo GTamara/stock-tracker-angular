@@ -8,9 +8,8 @@
     class="widget-card"
     [filterItems]="filterItems"
     title="Российские акции"
-    titleIcon="trending_up"
+    [marketType]="EMarkets.STOCKS"
     [isLoading]="isLoading"
-    [cardIndex]="0"
     [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.STOCKS"
   ></app-fin-instrument-card>
 
@@ -19,9 +18,8 @@
     class="widget-card"
     [filterItems]="filterItems"
     title="Курсы валют"
-    titleIcon="currency_exchange"
+    [marketType]="EMarkets.CURRENCIES"
     [isLoading]="isLoading"
-    [cardIndex]="1"
     [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.CURRENCIES"
   ></app-fin-instrument-card>
 
@@ -30,9 +28,8 @@
     class="widget-card"
     [filterItems]="filterItems"
     title="Сырьевой рынок"
-    titleIcon="local_gas_station"
+    [marketType]="EMarkets.COMMODITIES"
     [isLoading]="isLoading"
-    [cardIndex]="2"
     [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.COMMODITIES"
   ></app-fin-instrument-card>
 
@@ -41,9 +38,8 @@
     class="widget-card"
     [filterItems]="filterItems"
     title="Индексы РФ"
-    titleIcon="landscape"
+    [marketType]="EMarkets.RUSSIAN_INDEXES"
     [isLoading]="isLoading"
-    [cardIndex]="3"
     [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.RUSSIAN_INDICES"
   ></app-fin-instrument-card>
 
@@ -52,9 +48,8 @@
     class="widget-card"
     [filterItems]="filterItems"
     title="Мировые индексы"
-    titleIcon="public"
+    [marketType]="EMarkets.WORLD_INDICES"
     [isLoading]="isLoading"
-    [cardIndex]="4"
     [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.WORLD_INDICES"
   ></app-fin-instrument-card>
 
@@ -63,9 +58,8 @@
     class="widget-card"
     [filterItems]="filterItems"
     title="Криптовалюты"
-    titleIcon="currency_bitcoin"
+    [marketType]="EMarkets.CRYPTO"
     [isLoading]="isLoading"
-    [cardIndex]="5"
     [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.CRYPTO"
   ></app-fin-instrument-card>
 
@@ -74,9 +68,8 @@
     class="widget-card"
     [filterItems]="filterItems"
     title="ETF фонды"
-    titleIcon="pie_chart"
+    [marketType]="EMarkets.ETFs"
     [isLoading]="isLoading"
-    [cardIndex]="0"
     [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.ETFs"
   ></app-fin-instrument-card>
 
@@ -85,9 +78,8 @@
     class="widget-card"
     [filterItems]="filterItems"
     title="Облигации"
-    titleIcon="savings"
+    [marketType]="EMarkets.BONDS"
     [isLoading]="isLoading"
-    [cardIndex]="1"
     [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.BONDS"
   ></app-fin-instrument-card>
 </div>

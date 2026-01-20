@@ -1,7 +1,5 @@
 @let assets = assetsSignal();
 
-<h4>{{ 'portfolio.summary.allocationDistribution' | transloco }}</h4>
-
 <!-- График в виде полосы -->
 <div class="chart-container">
   @for (asset of assets; track asset.instrument?.symbol; let i = $index) {

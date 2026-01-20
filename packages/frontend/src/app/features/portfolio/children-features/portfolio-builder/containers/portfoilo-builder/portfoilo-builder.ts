@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, ChangeDetectionStrategy, Signal, computed } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, Signal, computed, OnInit } from '@angular/core';
 import { FormArray, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatCardModule } from '@angular/material/card';
@@ -10,7 +10,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
 import { PortfolioSummaryComponent } from '../../components/portfolio-summary/portfolio-summary';
-import { AssetFormGroup, PortfolioBuilderForm } from '../../services/portfolio-form-factory/portfolio-form-factory';
 import { AssetItemComponent } from '../../components/asset-item/asset-item';
 import { PortfolioBuilderDataService } from '../../services/portfolio-builder-data/portfolio-builder-data';
 import { TranslocoPipe } from '@ngneat/transloco';
@@ -19,13 +18,14 @@ import { MatDividerModule } from '@angular/material/divider';
 import { AllInstrumentsApiService } from '../../services/all-instruments-api/all-instruments-api';
 import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
 import { SpinnerComponent } from '@lib/ui/spinner/spinner';
-import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { EMarkets } from '@core/models/financial-instrument';
+import { AssetFormGroup, PortfolioBuilderForm } from '../../types/asset-view-model';
 
 type FormAsset = Partial<{
-    instrument: InstrumentRef | null;
-    quantity: number;
-    targetPercent: number;
-    purchasePrice: number;
+  instrument: InstrumentRef | null;
+  quantity: number;
+  targetPercent: number;
+  purchasePrice: number;
 }>
 @Component({
   selector: 'app-portfolio-builder',
@@ -57,43 +57,21 @@ type FormAsset = Partial<{
   ],
   templateUrl: './portfoilo-builder.html',
   styleUrl: './portfoilo-builder.scss',
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PortfolioBuilderComponent {
+export class PortfolioBuilderComponent implements OnInit {
 
   private readonly builderStore = inject(PortfolioBuilderDataService);
 
   protected readonly isFormLoaded: Signal<boolean> = this.builderStore.isFormLoaded;
   protected readonly portfolioForm: PortfolioBuilderForm = this.builderStore.portfolioForm;
-  protected readonly assetsFormChanges: Signal<Partial<StaticAsset>[]>
-    = this.builderStore.assetsFormChanges;
+
   protected readonly totalAllocation: Signal<number> = this.builderStore.totalAllocation;
 
-  // ========== GETTERS ==========
-  get formAssets(): FormArray<AssetFormGroup> {
-    return this.portfolioForm.controls.assets;
-  }
-
-  get typedFormAssetControls(): AssetFormGroup[] {
-    return this.formAssets.controls as AssetFormGroup[];
-  }
-
-  protected readonly assetViewModels = computed(() => {
-    const assets = this.typedFormAssetControls;
-
-    return assets.map((asset, index) => ({
-      asset,
-      index,
-      category: this.getAssetCategory(index),
-    }))
-  });
+  protected readonly assetViewModels = this.builderStore.assetViewModels;
 
   protected onAssetRemoved(index: number): void {
-    this.formAssets.removeAt(index);
-  }
-
-  protected getAssetCategory(i: number): EFinancialInstrumentCategories | undefined {
-    return this.formAssets.at(i).controls.instrument?.value?.category;
+    this.portfolioForm.controls.assets.removeAt(index);
   }
 
   // ========== FORM ACTIONS ==========
@@ -142,7 +120,11 @@ export class PortfolioBuilderComponent {
     });
   }
 
-  trackByAsset(assetGroup: AssetFormGroup): string {
-    return assetGroup.controls.instrument.value?.symbol;
+  trackByAsset(assetGroup: AssetFormGroup, index: number): string {
+    return assetGroup.controls?.instrument.value?.symbol + index;
+  }
+
+  ngOnInit(): void {
+
   }
 }

@@ -1,10 +1,10 @@
-import { AsyncPipe, JsonPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, forwardRef, inject, input, Signal } from '@angular/core';
-import { ControlValueAccessor, FormControl, NG_VALIDATORS, NG_VALUE_ACCESSOR, ReactiveFormsModule, ValidationErrors } from '@angular/forms';
+import { ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { map, startWith, tap } from 'rxjs';
+import { map, startWith } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
 import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
 import { InstrumentAutocompleteItem, InstrumentsByCategories } from '../../services/all-instruments-api/types';
@@ -14,7 +14,6 @@ import { InstrumentAutocompleteItem, InstrumentsByCategories } from '../../servi
   imports: [
     ReactiveFormsModule,
     AsyncPipe,
-    JsonPipe,
 
     MatFormFieldModule,
     MatAutocompleteModule,
@@ -37,21 +36,12 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
 
   private readonly dataService = inject(AllInstrumentsDataService);
 
-  readonly internalControl = new FormControl<InstrumentAutocompleteItem | null>(null);
+  readonly internalControl = new FormControl<InstrumentAutocompleteItem | null>(
+    null,
+    { validators: [Validators.required] }
+  );
 
   readonly allInstrumentsData: Signal<InstrumentsByCategories> = this.dataService.allInstrumentsData;
-
-  // filteredOptions$ = this.internalControl.valueChanges.pipe(
-  //   tap((x) => console.log('TAP', x)),
-  //   startWith(''),
-  //   map((search) => {
-  //     if (!search) return [];
-  //     if (typeof search === 'string') {
-  //       return this.filterInstruments(search);
-  //     }
-  //     return [];
-  //   })
-  // );
 
   filteredOptions$ = this.internalControl.valueChanges.pipe(
     startWith(''),
@@ -97,13 +87,21 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
   }
 
   onInput(event: any): void {
-    this.internalControl.setValue(event.target.value);
-    this.onChange(event.target.value);
+    const inputValue = event.target.value;
+    this.internalControl.setValue(inputValue);
+
+    if (!inputValue.trim()) {
+      this.onChange(null);
+    }
   }
 
   displayFn(instrument: InstrumentAutocompleteItem): string {
-    console.log('instrument', instrument)
     if (!instrument) return '';
+
+    if (typeof instrument === 'string') {
+      return instrument; // Просто возвращаем введенный текст
+    }
+
     return `${instrument.symbol} - ${instrument.name}`;
   }
 
@@ -112,7 +110,6 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
   onTouched = () => {};
 
   writeValue(value: InstrumentAutocompleteItem): void {
-    console.log('writeValue получает:', value);
     this.internalControl.setValue(value, { emitEvent: false });
   }
 

@@ -16,7 +16,7 @@ export const ALL_FI_KEYS = {
 
 export interface BaseInstrument {
   name: string;
-  category: EFinancialInstrumentCategories;
+  category: EMarkets;
   symbol: string;
 }
 
@@ -43,7 +43,7 @@ export function isFinancialInstrumentKeyGuard(key: string): key is FinancialInst
   return Object.values(ALL_FI_KEYS).includes(key as FinancialInstrumentKey);
 }
 
-export enum EFinancialInstrumentCategories {
+export enum EMarkets {
   CURRENCIES = 'currencies',
   COMMODITIES = 'commodities',
   RUSSIAN_INDEXES = 'russianIndexes',
@@ -56,12 +56,12 @@ export enum EFinancialInstrumentCategories {
 
 export function isFinancialInstrumentCategoryGuard(
   val: unknown
-): val is EFinancialInstrumentCategories {
+): val is EMarkets {
 
   if (!val) {
     return false;
   }
   return Object
-    .values(EFinancialInstrumentCategories)
-    .includes(val as EFinancialInstrumentCategories);
+    .values(EMarkets)
+    .includes(val as EMarkets);
 }

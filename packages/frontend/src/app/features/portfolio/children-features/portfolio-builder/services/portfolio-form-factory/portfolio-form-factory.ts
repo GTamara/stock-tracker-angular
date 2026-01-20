@@ -3,19 +3,8 @@ import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@ang
 import { InstrumentRef, Portfolio, StaticAsset } from '../../../../types/types';
 import * as PortfolioValidators from '../../validators/portfolio.validators';
 import * as AssetValidators from '../../validators/asset.validators';
+import { AssetFormGroup, PortfolioBuilderForm } from '../../types/asset-view-model';
 
-export type PortfolioBuilderForm = FormGroup<{
-  name: FormControl<string>;
-  description: FormControl<string>;
-  assets: FormArray<AssetFormGroup>;
-}>;
-
-export type AssetFormGroup = FormGroup<{
-  instrument: NonNullable<FormControl<InstrumentRef>>;
-  quantity: NonNullable<FormControl<number>>;
-  targetPercent: NonNullable<FormControl<number>>;
-  purchasePrice: NonNullable<FormControl<number>>;
-}>;
 @Injectable()
 export class PortfolioFormFactory {
 
@@ -72,12 +61,12 @@ export class PortfolioFormFactory {
       ]),
       targetPercent: this.fb.nonNullable.control<number>(asset.targetPercent, [
         Validators.required,
-        Validators.min(0.1),
+        Validators.min(0.0001),
         Validators.max(100)
       ]),
       purchasePrice: this.fb.nonNullable.control<number>(asset.purchasePrice, [
         Validators.required,
-        Validators.min(0)
+        Validators.min(0.0001)
       ]),
     });
   }

@@ -1,7 +1,7 @@
-import { ALL_FI_KEYS, EFinancialInstrumentCategories, FinancialInstrumentKey, isFinancialInstrumentKeyGuard } from '@core/models/financial-instrument';
+import { ALL_FI_KEYS, EMarkets, FinancialInstrumentKey, isFinancialInstrumentKeyGuard } from '@core/models/financial-instrument';
 
 const COLUMN_SETS = {
-  [EFinancialInstrumentCategories.BONDS]: [
+  [EMarkets.BONDS]: [
     ALL_FI_KEYS.SYMBOL,
     ALL_FI_KEYS.NAME,
     ALL_FI_KEYS.YIELD,
@@ -10,7 +10,7 @@ const COLUMN_SETS = {
     ALL_FI_KEYS.MATURITY
   ] as const,
 
-  [EFinancialInstrumentCategories.STOCKS]: [
+  [EMarkets.STOCKS]: [
     ALL_FI_KEYS.SYMBOL,
     ALL_FI_KEYS.NAME,
     ALL_FI_KEYS.PRICE,
@@ -27,7 +27,7 @@ const COLUMN_SETS = {
     ALL_FI_KEYS.REGION,
   ] as const,
 
-  [EFinancialInstrumentCategories.CURRENCIES]: [
+  [EMarkets.CURRENCIES]: [
     ALL_FI_KEYS.SYMBOL,
     ALL_FI_KEYS.NAME,
     ALL_FI_KEYS.PRICE,
@@ -38,25 +38,25 @@ const COLUMN_SETS = {
 
 export class GridConfig {
 
-  static getColumnsSetByCategory(category: EFinancialInstrumentCategories): Set<FinancialInstrumentKey> {
+  static getColumnsSetByCategory(category: EMarkets): Set<FinancialInstrumentKey> {
     let columns: readonly FinancialInstrumentKey[];
 
     switch (category) {
-      case EFinancialInstrumentCategories.BONDS:
-        columns = COLUMN_SETS[EFinancialInstrumentCategories.BONDS];
+      case EMarkets.BONDS:
+        columns = COLUMN_SETS[EMarkets.BONDS];
         break;
-      case EFinancialInstrumentCategories.WORLD_INDICES:
-      case EFinancialInstrumentCategories.RUSSIAN_INDEXES:
+      case EMarkets.WORLD_INDICES:
+      case EMarkets.RUSSIAN_INDEXES:
         columns = COLUMN_SETS.INDIXES;
         break;
-      case EFinancialInstrumentCategories.ETFs:
-      case EFinancialInstrumentCategories.COMMODITIES:
-      case EFinancialInstrumentCategories.CURRENCIES:
-        columns = COLUMN_SETS[EFinancialInstrumentCategories.CURRENCIES];
+      case EMarkets.ETFs:
+      case EMarkets.COMMODITIES:
+      case EMarkets.CURRENCIES:
+        columns = COLUMN_SETS[EMarkets.CURRENCIES];
         break;
-      case EFinancialInstrumentCategories.CRYPTO:
-      case EFinancialInstrumentCategories.STOCKS:
-        columns = COLUMN_SETS[EFinancialInstrumentCategories.STOCKS];
+      case EMarkets.CRYPTO:
+      case EMarkets.STOCKS:
+        columns = COLUMN_SETS[EMarkets.STOCKS];
         break;
     }
 

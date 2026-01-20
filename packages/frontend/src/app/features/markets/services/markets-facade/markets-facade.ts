@@ -5,7 +5,7 @@ import { ETabTypes, isTabTypeGuard } from '../../types';
 import { PriceWebSocketService } from '../../../../core/services/websocket/price-websocket';
 import { ComponentStore } from '@ngrx/component-store';
 import { CATEGORY_URL_PARAMETER } from '@routing/constants';
-import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { EMarkets } from '@core/models/financial-instrument';
 
 @Injectable()
 export class MarketsFacadeService extends ComponentStore<{}> {
@@ -74,28 +74,28 @@ export class MarketsFacadeService extends ComponentStore<{}> {
     this.socketService.connect();
   }
 
-  mapUrlParamToCategory(tab: ETabTypes): EFinancialInstrumentCategories {
+  mapUrlParamToCategory(tab: ETabTypes): EMarkets {
     switch (tab) {
       case ETabTypes.STOCKS:
-        return EFinancialInstrumentCategories.STOCKS;
+        return EMarkets.STOCKS;
       case ETabTypes.CURRENCIES:
-        return EFinancialInstrumentCategories.CURRENCIES;
+        return EMarkets.CURRENCIES;
       case ETabTypes.COMMODITIES:
-        return EFinancialInstrumentCategories.COMMODITIES;
+        return EMarkets.COMMODITIES;
       case ETabTypes.RUSSIAN_INDICES:
-        return EFinancialInstrumentCategories.RUSSIAN_INDEXES;
+        return EMarkets.RUSSIAN_INDEXES;
       case ETabTypes.WORLD_INDICES:
-        return EFinancialInstrumentCategories.WORLD_INDICES;
+        return EMarkets.WORLD_INDICES;
       case ETabTypes.CRYPTO:
-        return EFinancialInstrumentCategories.CRYPTO;
+        return EMarkets.CRYPTO;
       case ETabTypes.ETFs:
-        return EFinancialInstrumentCategories.ETFs;
+        return EMarkets.ETFs;
       case ETabTypes.BONDS:
-        return EFinancialInstrumentCategories.BONDS;
+        return EMarkets.BONDS;
     }
   }
 
-  subscribeCategories(categories: EFinancialInstrumentCategories[]) {
+  subscribeCategories(categories: EMarkets[]) {
     this.socketService.subscribeCategories(categories);
   }
 

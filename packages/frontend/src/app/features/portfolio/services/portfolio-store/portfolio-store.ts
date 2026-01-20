@@ -5,7 +5,7 @@ import { PortfolioApiService, AssetsBackendModel } from '../portfolio-api/portfo
 import { catchError, EMPTY, Observable, of, startWith, switchMap, tap, withLatestFrom } from 'rxjs';
 import { Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { EFinancialInstrumentCategories, Instrument } from '@core/models/financial-instrument';
+import { EMarkets, Instrument } from '@core/models/financial-instrument';
 import { SourceInstrumentsDataByCategory } from '@core/services/websocket/types';
 import { ToastService } from '@core/services/toast/toast.service';
 import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
@@ -35,8 +35,8 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
   private readonly router = inject(Router);
   private readonly priceWSService = inject(PriceWebSocketService);
 
-  private readonly wsSourceData$: Observable<SourceInstrumentsDataByCategory> = this.priceWSService.optionalAllData$;
-  private readonly isLoading$: Observable<boolean> = this.priceWSService.isLoading$;
+  private readonly wsSourceData$: Observable<SourceInstrumentsDataByCategory> = this.priceWSService.allData$;
+  readonly isWSLoading$: Observable<boolean> = this.priceWSService.isWSLoading$;
   private readonly error$: Observable<string | null> = this.priceWSService.error$;
   private readonly lastUpdatedTimestamp$: Observable<number | undefined> = this.priceWSService.lastUpdatedTimestamp$;
   readonly symbolsSubscribed$: Observable<void> = this.priceWSService.symbolsSubscribed$;
@@ -55,6 +55,10 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
   readonly portfolioSource = toSignal<Portfolio | null>(this.portfolioSelector$, { initialValue: null });
   readonly storedAssets = toSignal(this.storedAssets$, { initialValue: [] });
   readonly hasPortfolio = toSignal(this.hasPortfolio$, { initialValue: false });
+  readonly isWsLoading = toSignal(
+    this.select(state => state.isLoading),
+    // { initialValue: false }
+  );
 
   constructor() {
     super(defaultState);
@@ -158,8 +162,8 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
   // for backend response only!
   private convertAssetToMap(
     assets: StaticAsset[]
-  ): Map<EFinancialInstrumentCategories, Set<string>> {
-    const resultMap: Map<EFinancialInstrumentCategories, Set<string>> = new Map();
+  ): Map<EMarkets, Set<string>> {
+    const resultMap: Map<EMarkets, Set<string>> = new Map();
     assets.forEach(asset => {
       const category = asset.instrument.category;
       const symbol = asset.instrument?.symbol;

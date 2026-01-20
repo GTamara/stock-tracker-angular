@@ -1,15 +1,16 @@
-import { Component, computed, input, InputSignal, output } from '@angular/core';
+import { Component, computed, input, InputSignal, OnInit, output } from '@angular/core';
 import { MatChipsModule } from '@angular/material/chips';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatError, MatFormFieldModule } from '@angular/material/form-field';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { InstrumentsAutocompleteComponent } from '../instruments-autocomplete/instruments-autocomplete';
-import { AssetFormGroup } from '../../services/portfolio-form-factory/portfolio-form-factory';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltip } from "@angular/material/tooltip";
-import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { EMarkets } from '@core/models/financial-instrument';
+import { JsonPipe } from '@angular/common';
+import { AssetFormGroup } from '../../types/asset-view-model';
 
 @Component({
   selector: 'app-asset-item',
@@ -17,6 +18,7 @@ import { EFinancialInstrumentCategories } from '@core/models/financial-instrumen
     InstrumentsAutocompleteComponent,
 
     ReactiveFormsModule,
+    JsonPipe,
 
     MatChipsModule,
     MatCardModule,
@@ -30,11 +32,11 @@ import { EFinancialInstrumentCategories } from '@core/models/financial-instrumen
   templateUrl: './asset-item.html',
   styleUrl: './asset-item.scss',
 })
-export class AssetItemComponent {
+export class AssetItemComponent implements OnInit {
 
   assetGroup: InputSignal<AssetFormGroup> = input.required<AssetFormGroup>();
   index: InputSignal<number> = input.required<number>();
-  instrumentCategory = input<EFinancialInstrumentCategories>();
+  instrumentCategory = input<EMarkets>();
 
   protected readonly humanReadableCategory = computed(() => this.instrumentCategory());
 
@@ -49,4 +51,13 @@ export class AssetItemComponent {
     return assetGroup.invalid && (assetGroup.dirty || assetGroup.touched);
   })
 
+  ngOnInit() {
+    console.log('AssetItemComponent initialized');
+    console.log('assetGroup:', this.assetGroup());
+    console.log('Is FormGroup?', this.assetGroup() instanceof FormGroup);
+
+    if (!this.assetGroup()) {
+      console.error('assetGroup is undefined!');
+    }
+  }
 }

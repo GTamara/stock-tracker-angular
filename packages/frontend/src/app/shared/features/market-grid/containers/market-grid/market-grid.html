@@ -1,10 +1,12 @@
-
 <div class="header">
+  <ng-content />
+  @if (items().length > 5) {
   <mat-form-field subscriptSizing="dynamic" class="search-field">
     <mat-label>Поиск</mat-label>
     <input matInput (keyup)="applyFilter($event)">
-    <mat-icon matSuffix>search</mat-icon>
+    <mat-icon primary-color matSuffix>search</mat-icon>
   </mat-form-field>
+  }
 </div>
 
 <div class="table-container container-for-queries">

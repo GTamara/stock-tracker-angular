@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, inject, input, InputSignal, signal } from '@angular/core';
+import { Component, computed, inject, input, InputSignal, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -11,10 +11,11 @@ import { InstrumentCardItemComponent } from '../instrument-card-item/instrument-
 import { MatButtonModule } from '@angular/material/button';
 import { FilterMenuComponent } from '@lib/ui/filter-menu/filter-menu';
 import { SpinnerComponent } from '@lib/ui/spinner/spinner';
-import { Instrument } from '@core/models/financial-instrument';
-import { MarketPresentationColorsService } from '@shared/services/market-presentation-colors/market-presentation-colors.service';
+import { EMarkets, Instrument } from '@core/models/financial-instrument';
+import { MarketPresentationUIService } from '@shared/services/market-presentation-ui/market-presentation-ui.service';
 import { DecoratedLinkComponent } from '@lib/ui/decorated-link/decorated-link';
 import { TranslocoPipe } from '@ngneat/transloco';
+import { MARKET_PRESENTATION_ICONS } from '@shared/services/market-presentation-ui/market-presentation-ui-constants';
 
 @Component({
   selector: 'app-fin-instrument-card',
@@ -42,17 +43,25 @@ import { TranslocoPipe } from '@ngneat/transloco';
 })
 export class FinInstrumentCard {
 
-  private readonly marketPresentationColors = inject(MarketPresentationColorsService);
+  private readonly marketPresentationUI = inject(MarketPresentationUIService);
+
+  private readonly MARKET_PRESENTATION_ICONS = MARKET_PRESENTATION_ICONS;
 
   data: InputSignal<Instrument[]> = input<Instrument[]>([] as Instrument[]);
   title: InputSignal<string> = input<string>('');
-  titleIcon: InputSignal<string> = input<string>('');
   filterItems: InputSignal<SortField[]> = input<SortField[]>([]);
   isLoading: InputSignal<boolean> = input<boolean>(false);
-  cardIndex: InputSignal<number> = input<number>(0);
   routerLink: InputSignal<string> = input.required<string>();
+  marketType: InputSignal<EMarkets> = input.required<EMarkets>();
 
-  protected readonly colors = this.marketPresentationColors.colors;
+  protected readonly colors = this.marketPresentationUI.colors;
+
+  protected readonly marketUi = computed(() => {
+    const marketType = this.marketType();
+    const icon = MARKET_PRESENTATION_ICONS[marketType];
+    const color = this.colors()[marketType];
+    return { icon, color };
+  });
 
   protected readonly isCardExpanded = signal(false);
 

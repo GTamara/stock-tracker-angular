@@ -1,7 +1,7 @@
-import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { EMarkets } from '@core/models/financial-instrument';
 
 export type InstrumentDescriptor = {
-  category: EFinancialInstrumentCategories,
+  category: EMarkets,
   symbol: string
 }
 

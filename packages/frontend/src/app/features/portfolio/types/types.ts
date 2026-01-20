@@ -1,8 +1,8 @@
-import { EFinancialInstrumentCategories, Instrument } from '@core/models/financial-instrument';
+import { EMarkets, Instrument } from '@core/models/financial-instrument';
 export interface InstrumentRef {
   symbol: string;
   name: string;
-  category: EFinancialInstrumentCategories;
+  category: EMarkets;
 }
 
 // 1. Данные о владении активом

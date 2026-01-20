@@ -4,7 +4,7 @@ import { FavoritesApiService } from '../favorites-api/favorites-api';
 import { catchError, EMPTY, map, Observable, switchMap, tap } from 'rxjs';
 import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
 import { ToastService } from '@core/services/toast/toast.service';
-import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { EMarkets } from '@core/models/financial-instrument';
 import { DeleteSymbolResponse, InstrumentDescriptor } from '@features/favorites/types/types';
 
 @Injectable()
@@ -15,7 +15,7 @@ export class FavoritesStoreService extends ComponentStore<{}> {
   toastService = inject(ToastService);
 
   addSymbolToFavorite = this.effect<{
-    category: EFinancialInstrumentCategories,
+    category: EMarkets,
     symbol: string
   }>(params$ => params$.pipe(
     switchMap(({ category, symbol }) => {
@@ -44,16 +44,14 @@ export class FavoritesStoreService extends ComponentStore<{}> {
       );
     });
 
-  getFavoritesByCategory (category: EFinancialInstrumentCategories): Observable<string[]> {
+  getFavoritesByCategory (category: EMarkets): Observable<string[]> {
     return this.favoritesApiService.getFavoriteSymbols().pipe(
-      tap(x => console.log('getFavoritesByCategory', x)),
       map(favorites => favorites[category] ?? []),
-      tap(x => console.log('category', category)),
     );
   }
 
   readonly addCategoryToFavorites =
-    this.effect<EFinancialInstrumentCategories>(category$ => {
+    this.effect<EMarkets>(category$ => {
       return category$.pipe(
         switchMap(category => {
           return this.favoritesApiService.addCategoryToFavorites(category);
@@ -63,7 +61,7 @@ export class FavoritesStoreService extends ComponentStore<{}> {
   );
 
   readonly removeCategoryFromFavorites =
-    this.effect<EFinancialInstrumentCategories>(category$ => {
+    this.effect<EMarkets>(category$ => {
       return category$.pipe(
         switchMap(category => {
           return this.favoritesApiService.removeCategoryFromFavorites(category);

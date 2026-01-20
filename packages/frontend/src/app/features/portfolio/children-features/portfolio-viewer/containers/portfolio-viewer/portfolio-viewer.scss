@@ -82,17 +82,51 @@
   align-items: center;
   justify-content: space-between;
   padding-block: 0 1.5rem;
+  gap: 1rem;
 
   &__left,
   &__right {
     display: flex;
     gap: 12px;
     align-items: center;
+    flex-wrap: wrap;
+  }
+
+  &__left {
+    justify-content: flex-start;
+  }
+
+  &__right {
+    justify-content: flex-end;
   }
 
   .edit-button {
     mat-icon {
       margin-right: 4px;
+    }
+  }
+}
+
+/* Стили для отзывчивого дизайна */
+:host {
+  // display: block;
+  // position: relative;
+  container-type: inline-size;
+  container-name: host-container;
+}
+
+@container host-container (width <=600px) {
+  .actions {
+    flex-direction: column;
+
+    &__left,
+    &__right {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    button {
+      width: 100%;
     }
   }
 }

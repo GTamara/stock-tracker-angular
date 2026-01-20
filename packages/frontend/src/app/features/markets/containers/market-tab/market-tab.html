@@ -20,7 +20,7 @@
       @if (category) {
         <app-market-grid
           [items]="state?.data ?? []"
-          [category]="category"
+          [marketType]="category"
           [isLoading]="false"
           [lastUpdatedTimestamp]="( lastUpdatedTimestamp$ | async ) ?? 0"
           [hasFavoritesToggler]="true"

@@ -1,5 +1,5 @@
 import { Subject } from 'rxjs';
-import { EFinancialInstrumentCategories, Instrument } from '../../models/financial-instrument';
+import { EMarkets, Instrument } from '../../models/financial-instrument';
 
 // types.ts
 export enum EProtocols {
@@ -61,5 +61,5 @@ export enum EMessageType {
   ERROR = 'ERROR'
 }
 
-export type SourceInstrumentsDataByCategory = Record<EFinancialInstrumentCategories, Instrument[] | undefined>;
+export type SourceInstrumentsDataByCategory = Record<EMarkets, Instrument[] | undefined>;
 

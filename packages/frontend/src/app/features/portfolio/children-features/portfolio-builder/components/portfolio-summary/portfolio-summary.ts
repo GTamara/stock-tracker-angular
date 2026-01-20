@@ -11,6 +11,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { AllocationChartComponent } from '../allocation-chart/allocation-chart';
 import { TranslocoPipe } from '@ngneat/transloco';
 import { BuilderMetricsGridComponent } from '../builder-metrics-grid/builder-metrics-grid';
+import { MatDividerModule } from '@angular/material/divider';
 
 
 @Component({
@@ -30,6 +31,7 @@ import { BuilderMetricsGridComponent } from '../builder-metrics-grid/builder-met
     MatFormFieldModule,
     MatAutocompleteModule,
     MatInputModule,
+    MatDividerModule,
   ],
   templateUrl: './portfolio-summary.html',
   styleUrl: './portfolio-summary.scss',

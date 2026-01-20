@@ -31,7 +31,6 @@ export class LanguageControlComponent {
 
 
   switchLanguage(lang: MatButtonToggleChange) {
-    console.log('switchLanguage', lang);
     this.languageService.setLanguage(lang.value);
   }
 

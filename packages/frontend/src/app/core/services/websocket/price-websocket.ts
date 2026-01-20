@@ -2,12 +2,12 @@ import { inject, Injectable } from '@angular/core';
 import { WebSocketConnectionFactory } from './websocket-connection-factory';
 import { ComponentStore } from '@ngrx/component-store';
 import { WSConnectionState, EProtocols, EMessageType, WebSocketConfig, WSConnectionStatuses, SourceInstrumentsDataByCategory } from './types';
-import { catchError, combineLatest, defer, EMPTY, exhaustMap, filter, finalize, Observable, retry, Subject, tap } from 'rxjs';
+import { catchError, combineLatest, defer, EMPTY, exhaustMap, filter, finalize, Observable, retry, Subject, switchMap, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isConnected } from './websocket-helpers';
 import { WebSocketSubject } from 'rxjs/webSocket';
 import { WebSocketStateService } from './websocket-state.service';
-import { EFinancialInstrumentCategories, Instrument, isFinancialInstrumentCategoryGuard } from '@core/models/financial-instrument';
+import { EMarkets, Instrument, isFinancialInstrumentCategoryGuard } from '@core/models/financial-instrument';
 import { convertMapToArray } from '@lib/utils/helper-functions/convert-map-to-array';
 import { convertMapToObject } from '@lib/utils/helper-functions/convert-object-to-map';
 import { All } from '@core/models/types';
@@ -16,11 +16,11 @@ export interface PriceMessage {
   type: EMessageType;
   payload?: {
     // Для PRICE_UPDATE
-    data?: Record<EFinancialInstrumentCategories, Instrument[]>;
+    data?: Record<EMarkets, Instrument[]>;
     // Для SUBSCRIBE_CATEGORIES
-    subscribedCategories?: EFinancialInstrumentCategories[];
+    subscribedCategories?: EMarkets[];
     // Для SUBSCRIBE_SYMBOLS
-    symbols?: Record<EFinancialInstrumentCategories, string[]>;
+    symbols?: Record<EMarkets, string[]>;
   };
   success?: boolean;
   error?: string;
@@ -29,27 +29,27 @@ export interface PriceMessage {
 }
 
 interface State {
-  isLoading: boolean;
+  isWSLoading: boolean;
   error: string | null;
   // данные, которые прислал бэк
-  data: Record<EFinancialInstrumentCategories, Map<string, Instrument> | undefined>;
+  data: Record<EMarkets, Map<string, Instrument> | undefined>;
   // подписки фронта
-  subscriptions?: Map<EFinancialInstrumentCategories, Set<string> | All> | undefined;
+  subscriptions?: Map<EMarkets, Set<string> | All> | undefined;
   lastUpdatedTimestamp?: number | undefined;
 }
 
 const defaultState: State = {
-  isLoading: false,
+  isWSLoading: false,
   error: null,
   data: {
-    [EFinancialInstrumentCategories.STOCKS]: undefined,
-    [EFinancialInstrumentCategories.CURRENCIES]: undefined,
-    [EFinancialInstrumentCategories.COMMODITIES]: undefined,
-    [EFinancialInstrumentCategories.RUSSIAN_INDEXES]: undefined,
-    [EFinancialInstrumentCategories.WORLD_INDICES]: undefined,
-    [EFinancialInstrumentCategories.CRYPTO]: undefined,
-    [EFinancialInstrumentCategories.BONDS]: undefined,
-    [EFinancialInstrumentCategories.ETFs]: undefined,
+    [EMarkets.STOCKS]: undefined,
+    [EMarkets.CURRENCIES]: undefined,
+    [EMarkets.COMMODITIES]: undefined,
+    [EMarkets.RUSSIAN_INDEXES]: undefined,
+    [EMarkets.WORLD_INDICES]: undefined,
+    [EMarkets.CRYPTO]: undefined,
+    [EMarkets.BONDS]: undefined,
+    [EMarkets.ETFs]: undefined,
   },
   subscriptions: undefined,
   lastUpdatedTimestamp: undefined,
@@ -116,7 +116,9 @@ export class PriceWebSocketService extends ComponentStore<State> {
     )
   });
 
-  readonly isLoading$ = this.select(state => state.isLoading);
+  readonly isWSLoading$: Observable<boolean> = this.select(state => state.isWSLoading).pipe(
+    tap(x => console.log('!!!!!!!!!!!!! isWSLoading', x)),
+  );
   readonly error$ = this.select(state => state.error);
   readonly lastUpdatedTimestamp$ = this.select(state => state.lastUpdatedTimestamp);
 
@@ -130,25 +132,27 @@ export class PriceWebSocketService extends ComponentStore<State> {
   readonly etfs$ = this.select(state => convertMapToArray(state.data.etfs));
   readonly optionalAllData$: Observable<SourceInstrumentsDataByCategory> = this.select(state => {
     return {
-      [EFinancialInstrumentCategories.STOCKS]: convertMapToArray(state.data.stocks),
-      [EFinancialInstrumentCategories.CURRENCIES]: convertMapToArray(state.data.currencies),
-      [EFinancialInstrumentCategories.COMMODITIES]: convertMapToArray(state.data.commodities),
-      [EFinancialInstrumentCategories.RUSSIAN_INDEXES]: convertMapToArray(state.data.russianIndexes),
-      [EFinancialInstrumentCategories.WORLD_INDICES]: convertMapToArray(state.data.worldIndices),
-      [EFinancialInstrumentCategories.CRYPTO]: convertMapToArray(state.data.crypto),
-      [EFinancialInstrumentCategories.BONDS]: convertMapToArray(state.data.bonds),
-      [EFinancialInstrumentCategories.ETFs]: convertMapToArray(state.data.etfs),
+      [EMarkets.STOCKS]: convertMapToArray(state.data.stocks),
+      [EMarkets.CURRENCIES]: convertMapToArray(state.data.currencies),
+      [EMarkets.COMMODITIES]: convertMapToArray(state.data.commodities),
+      [EMarkets.RUSSIAN_INDEXES]: convertMapToArray(state.data.russianIndexes),
+      [EMarkets.WORLD_INDICES]: convertMapToArray(state.data.worldIndices),
+      [EMarkets.CRYPTO]: convertMapToArray(state.data.crypto),
+      [EMarkets.BONDS]: convertMapToArray(state.data.bonds),
+      [EMarkets.ETFs]: convertMapToArray(state.data.etfs),
     };
   });
 
-  readonly allData$ = combineLatest([
-    this.optionalAllData$,
-    this.symbolsSubscribedSubject.asObservable(),
-  ])
+  // readonly allData$ = this.symbolsSubscribedSubject.asObservable().pipe(
+  //   switchMap(() => this.optionalAllData$),
+  // );
+
+  readonly allData$ = this.optionalAllData$
 
   readonly connect = this.effect((trigger$: Observable<void>) => {
     if (this.firstMessage) {
-      this.patchState({ isLoading: true });
+      this.patchState({ isWSLoading: true });
+      console.log('isWSLoading: true')
     }
     return trigger$.pipe(
       takeUntilDestroyed(),
@@ -182,7 +186,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
   });
 
   readonly subscribeSymbols = this.effect((
-    symbols$: Observable<Map<EFinancialInstrumentCategories, Set<string> | All>>
+    symbols$: Observable<Map<EMarkets, Set<string> | All>>
   ) => {
     return symbols$.pipe(
       filter(() => isConnected(this.priceSocketSubject)),
@@ -204,7 +208,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
   })
 
   readonly unsubscribeSymbols = this.effect((
-    symbols$: Observable<Map<EFinancialInstrumentCategories, Set<string> | All>>
+    symbols$: Observable<Map<EMarkets, Set<string> | All>>
   ) => {
     return symbols$.pipe(
       filter(() => isConnected(this.priceSocketSubject)),
@@ -225,11 +229,11 @@ export class PriceWebSocketService extends ComponentStore<State> {
   })
 
   readonly subscribeCategories = this.effect((
-    categiries$: Observable<EFinancialInstrumentCategories[]>
+    categiries$: Observable<EMarkets[]>
   ) => {
     return categiries$.pipe(
       filter(() => isConnected(this.priceSocketSubject)),
-      tap((categories: EFinancialInstrumentCategories[]) => {
+      tap((categories: EMarkets[]) => {
         console.log('🚀 Sending subscription:', categories);
         this.priceSocketSubject?.next({
           type: EMessageType.SUBSCRIBE_CATEGORIES,
@@ -307,17 +311,19 @@ export class PriceWebSocketService extends ComponentStore<State> {
         //   }
         // });
         this.symbolsSubscribedSubject.next();
-        console.log('SUBSCRIBED_SYMBOLS:', message.payload);
+        // console.log('SUBSCRIBED_SYMBOLS:', message.payload);
         break;
 
 
       case EMessageType.PRICE_UPDATE:
         if (this.firstMessage) {
           this.patchState({
-            isLoading: false,
+            isWSLoading: false,
           });
+          console.log('isWSLoading: false, firstMessage: false');
           this.firstMessage = false;
         }
+
         const data = message.payload?.data;
 
         if (!data) {
@@ -352,8 +358,8 @@ export class PriceWebSocketService extends ComponentStore<State> {
     return EMPTY;
   }
 
-  convertResponseToPriceData(data: Record<EFinancialInstrumentCategories, Instrument[]>): Record<EFinancialInstrumentCategories, Map<string, Instrument>> {
-    const categoriesToUpdate = Object.keys(data) as EFinancialInstrumentCategories[];
+  convertResponseToPriceData(data: Record<EMarkets, Instrument[]>): Record<EMarkets, Map<string, Instrument>> {
+    const categoriesToUpdate = Object.keys(data) as EMarkets[];
 
     return categoriesToUpdate.reduce((acc, category) => {
       if (!isFinancialInstrumentCategoryGuard(category)) {
@@ -362,19 +368,19 @@ export class PriceWebSocketService extends ComponentStore<State> {
       }
       acc[category] = new Map(data[category].map(instrument => [instrument.symbol, instrument]));
       return acc;
-    }, {} as Record<EFinancialInstrumentCategories, Map<string, Instrument>>);
+    }, {} as Record<EMarkets, Map<string, Instrument>>);
   }
 
   mergePriceData(
     storedData: State['data'],
-    newData: Record<EFinancialInstrumentCategories, Instrument[]>
+    newData: Record<EMarkets, Instrument[]>
   ): State['data'] {
 
     if (!newData) {
       return storedData;
     }
     const resultData = { ...storedData };
-    const categoriesToUpdate = Object.keys(newData) as EFinancialInstrumentCategories[];
+    const categoriesToUpdate = Object.keys(newData) as EMarkets[];
 
     categoriesToUpdate.forEach(category => {
 

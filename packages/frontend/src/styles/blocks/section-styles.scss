@@ -15,7 +15,7 @@
   gap: 0.5rem;
   color: var(--mat-sys-secondary);
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 700;
   font-family: var(--accent-font-family);
 
@@ -51,4 +51,10 @@ mat-card.card-with-shadow,
     var(--shadow-color),
     var(--shadowed-hover-effect);
   }
+}
+
+.section-outline {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--mat-sys-outline-variant);
 }

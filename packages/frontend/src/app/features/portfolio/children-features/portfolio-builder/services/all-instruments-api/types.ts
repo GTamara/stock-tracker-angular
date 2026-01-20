@@ -1,4 +1,4 @@
-import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { EMarkets } from '@core/models/financial-instrument';
 
 export type InstrumentAutocompleteItem = {
   name: string;
@@ -6,5 +6,5 @@ export type InstrumentAutocompleteItem = {
 }
 
 export type InstrumentsByCategories = {
-  [key in EFinancialInstrumentCategories]: InstrumentAutocompleteItem[]
+  [key in EMarkets]: InstrumentAutocompleteItem[]
 }

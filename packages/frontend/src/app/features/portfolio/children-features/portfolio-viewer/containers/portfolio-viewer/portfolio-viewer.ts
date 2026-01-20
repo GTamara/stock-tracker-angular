@@ -16,9 +16,11 @@ import { LiveAsset, Portfolio, StaticAsset } from '../../../../types/types';
 import { ViewerMetricsGridComponent } from '../../components/viewer-metrics-grid/viewer-metrics-grid';
 import { InsightsGridComponent } from '../../components/insights-grid/insights-grid';
 import { SvgDonutChartComponent } from '@lib/ui/svg-donut-chart/svg-donut-chart';
-import { DatePipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { ALL_FI_KEYS } from '@core/models/financial-instrument';
 import { Router } from '@angular/router';
+import { SpinnerComponent } from "@lib/ui/spinner/spinner";
+import { Observable } from 'rxjs';
 @Component({
   selector: 'app-portfolio-viewer',
   imports: [
@@ -30,6 +32,7 @@ import { Router } from '@angular/router';
 
     DatePipe,
     TranslocoPipe,
+    AsyncPipe,
 
     MatIconModule,
     MatCardModule,
@@ -40,7 +43,8 @@ import { Router } from '@angular/router';
     MatTooltipModule,
     MatProgressBarModule,
     MatButtonModule,
-  ],
+    SpinnerComponent
+],
   providers: [PortfoloViewerDataService],
   templateUrl: './portfolio-viewer.html',
   styleUrl: './portfolio-viewer.scss',
@@ -57,7 +61,8 @@ export class PortfolioViewerComponent {
   protected readonly totalValue: Signal<number> = this.dataService.totalValue;
   protected readonly dailyChange: Signal<{ rubles: number; percent: number }>
     = this.dataService.dailyChange;
-  protected readonly wsAssetsData: Signal<LiveAsset[]> = this.dataService.wsAssetsData;
+  protected readonly wsAssetsData: Signal<LiveAsset[] | undefined> = this.dataService.wsAssetsData;
+  protected readonly isWSLoading$: Observable<boolean> = this.dataService.isWSLoading$;
 
   protected readonly donutChartSource = computed(() => {
     const assets = this.assets();

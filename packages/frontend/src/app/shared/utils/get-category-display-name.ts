@@ -1,22 +1,22 @@
-import { EFinancialInstrumentCategories } from '@core/models/financial-instrument';
+import { EMarkets } from '@core/models/financial-instrument';
 
-export const getCategoryDisplayName = (category: EFinancialInstrumentCategories): string => {
+export const getCategoryDisplayName = (category: EMarkets): string => {
   switch (category) {
-    case EFinancialInstrumentCategories.STOCKS:
+    case EMarkets.STOCKS:
       return 'Stocks';
-    case EFinancialInstrumentCategories.CURRENCIES:
+    case EMarkets.CURRENCIES:
       return 'Currencies';
-    case EFinancialInstrumentCategories.COMMODITIES:
+    case EMarkets.COMMODITIES:
       return 'Commodities';
-    case EFinancialInstrumentCategories.RUSSIAN_INDEXES:
+    case EMarkets.RUSSIAN_INDEXES:
       return 'Russian Indices';
-    case EFinancialInstrumentCategories.WORLD_INDICES:
+    case EMarkets.WORLD_INDICES:
       return 'World Indices';
-    case EFinancialInstrumentCategories.CRYPTO:
+    case EMarkets.CRYPTO:
       return 'Crypto';
-    case EFinancialInstrumentCategories.ETFs:
+    case EMarkets.ETFs:
       return 'ETFs';
-    case EFinancialInstrumentCategories.BONDS:
+    case EMarkets.BONDS:
       return 'Bonds';
   }
 }

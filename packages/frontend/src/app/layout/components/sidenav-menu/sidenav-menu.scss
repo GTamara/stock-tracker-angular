@@ -25,6 +25,7 @@
 
   text-decoration: none;
   color: var(--mat-sys-secondary);
+  font-weight: 650;
 
   &[routerlinkactive].active {
     background: var(--mat-sys-tertiary-container);

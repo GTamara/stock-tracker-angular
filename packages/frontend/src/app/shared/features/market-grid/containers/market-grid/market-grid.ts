@@ -17,9 +17,10 @@ import { GridConfig } from './data-grid-config';
 import { switchMap } from 'rxjs';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FavoritesStoreService } from '../../services/favorites-store/favorites-store';
-import { EFinancialInstrumentCategories, FinancialInstrumentKey, Instrument } from '@core/models/financial-instrument';
+import { EMarkets, FinancialInstrumentKey, Instrument } from '@core/models/financial-instrument';
 import { PriceAnimateDirective } from '@lib/directives/price-animate/price-animate';
 import { TranslocoPipe } from '@ngneat/transloco';
+import { MARKET_PRESENTATION_ICONS } from '@shared/services/market-presentation-ui/market-presentation-ui-constants';
 
 type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
 
@@ -27,10 +28,8 @@ type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
   selector: 'app-market-grid',
   imports: [
     PriceAnimateDirective,
-
     DatePipe,
     TranslocoPipe,
-
     MatTableModule,
     MatSortModule,
     MatCardModule,
@@ -44,7 +43,7 @@ type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
     MatFormFieldModule,
     MatInputModule,
     MatCheckboxModule,
-  ],
+],
   providers: [
     FavoritesStoreService,
   ],
@@ -60,7 +59,7 @@ export class MarketGridComponent implements AfterViewInit {
   items: InputSignal<Instrument[]> = input.required<Instrument[]>();
   isLoading: InputSignal<boolean> = input<boolean>(false);
   lastUpdatedTimestamp: InputSignal<number> = input(new Date().getTime());
-  category: InputSignal<EFinancialInstrumentCategories> = input.required<EFinancialInstrumentCategories>();
+  marketType: InputSignal<EMarkets> = input.required<EMarkets>();
   hasFavoritesToggler: InputSignal<boolean> = input<boolean>(false);
   hasDeleteAction: InputSignal<boolean> = input<boolean>(false);
 
@@ -73,7 +72,7 @@ export class MarketGridComponent implements AfterViewInit {
       columns.push('select');
     }
     return columns.concat([
-      ...GridConfig.getColumnsSetByCategory(this.category()),
+      ...GridConfig.getColumnsSetByCategory(this.marketType()),
       'actions'
     ]);
   });
@@ -83,7 +82,7 @@ export class MarketGridComponent implements AfterViewInit {
   readonly selectedRows = signal<Set<string>>(new Set());
 
   private favoriteSymbols = toSignal<string[]>(
-    toObservable(this.category).pipe(
+    toObservable(this.marketType).pipe(
       switchMap(category => this.favoritesStoreService.getFavoritesByCategory(category)),
     ),
   );
@@ -108,7 +107,7 @@ export class MarketGridComponent implements AfterViewInit {
   onDeleteClick(item: Instrument, event: Event): void {
     event.stopPropagation();
     this.favoritesStoreService.removeSymbolFromFavorite({
-      category: this.category(),
+      category: this.marketType(),
       symbol: item.symbol,
     });
   }
@@ -129,10 +128,10 @@ export class MarketGridComponent implements AfterViewInit {
   toggleAllRows() {
     if (this.isAllSelected()) {
       this.selectedRows.set(new Set());
-      this.favoritesStoreService.removeCategoryFromFavorites(this.category());
+      this.favoritesStoreService.removeCategoryFromFavorites(this.marketType());
     } else {
       this.selectedRows.set(new Set(this.items().map(item => item.symbol)));
-      this.favoritesStoreService.addCategoryToFavorites(this.category());
+      this.favoritesStoreService.addCategoryToFavorites(this.marketType());
     }
     console.log('toggleAllRows .selectedRows', this.selectedRows());
   }
@@ -144,13 +143,13 @@ export class MarketGridComponent implements AfterViewInit {
       if (current.has(row.symbol)) {
         current.delete(row.symbol);
         this.favoritesStoreService.removeSymbolFromFavorite({
-          category: this.category(),
+          category: this.marketType(),
           symbol: row.symbol,
         });
       } else {
         current.add(row.symbol);
         this.favoritesStoreService.addSymbolToFavorite({
-          category: this.category(),
+          category: this.marketType(),
           symbol: row.symbol,
         });
       }

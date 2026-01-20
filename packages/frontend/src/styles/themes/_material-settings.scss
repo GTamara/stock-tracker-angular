@@ -48,12 +48,6 @@
   @include mat.progress-spinner-overrides((
     active-indicator-color: var(--mat-sys-tertiary)
   ));
-
-  // при необходимости — свои overrides для dark
-  @include mat.form-field-overrides((
-    container-height: 34px,
-    container-vertical-padding: 8px,
-  ));
 }
 
 :root {
@@ -83,6 +77,20 @@
 
   @include mat.card-overrides((
     title-text-font: var(--accent-font-family),
+  ));
+
+  @include mat.table-overrides((
+    // background-color: orange,
+    // header-headline-color: red,
+    header-headline-font: var(--accent-font-family),
+    header-headline-weight: 700,
+    row-item-label-text-font: var(--regular-font-family),
+
+  ));
+
+  @include mat.form-field-overrides((
+    container-height: 38px,
+    container-vertical-padding: 8px,
   ));
 
   [primary-color] {

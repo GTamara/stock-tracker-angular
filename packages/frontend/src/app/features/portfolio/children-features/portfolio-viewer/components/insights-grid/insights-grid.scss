@@ -13,12 +13,12 @@
     padding-bottom: 8px;
 
     mat-card-title {
-      font-size: 18px;
-      font-weight: 500;
+      font-size: 22px;
+      font-weight: 700;
     }
 
     mat-card-subtitle {
-      font-size: 14px;
+      font-size: 18px;
     }
   }
 }
@@ -33,21 +33,18 @@
 
   mat-progress-bar {
     &.positive {
-      @include mat.progress-bar-overrides((
-        active-indicator-color: var(--stock-up),
-      ));
+      @include mat.progress-bar-overrides((active-indicator-color: var(--stock-up),
+        ));
     }
 
     &.negative {
-      @include mat.progress-bar-overrides((
-        active-indicator-color: var(--stock-down),
-      ));
+      @include mat.progress-bar-overrides((active-indicator-color: var(--stock-down),
+        ));
     }
 
     &.warning {
-      @include mat.progress-bar-overrides((
-        active-indicator-color: var(--stock-worn),
-      ));
+      @include mat.progress-bar-overrides((active-indicator-color: var(--stock-worn),
+        ));
     }
   }
 
@@ -150,7 +147,35 @@
     display: flex;
     justify-content: space-between;
     margin-top: 8px;
-    font-size: 12px;
+    font-size: 16px;
     color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+/* Стили для отзывчивого дизайна */
+:host {
+  display: block;
+  position: relative;
+  container-type: inline-size;
+  container-name: host-container;
+}
+
+@container host-container (width <=1200px) {
+  .grid-container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+
+    .card:nth-child(3) {
+      grid-column: 1 / span 2;
+      grid-row: 2;
+    }
+  }
+}
+
+@container host-container (width <=700px) {
+  .grid-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 }

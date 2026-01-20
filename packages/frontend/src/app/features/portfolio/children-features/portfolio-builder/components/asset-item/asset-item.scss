@@ -15,14 +15,14 @@
   padding: 1.3rem;
 
   .mat-card-title {
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 500;
   }
 
   .remove-button {
     position: absolute;
-    right: 8px;
-    top: 8px;
+    right: 0.5rem;
+    top: 0.5rem;
   }
 }
 
@@ -33,7 +33,7 @@
 .asset-fields-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: 1rem;
   align-items: start;
 
   mat-icon[matSuffix] {
@@ -45,7 +45,7 @@
 }
 
 .asset-errors {
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 
 .asset-info mat-chip {

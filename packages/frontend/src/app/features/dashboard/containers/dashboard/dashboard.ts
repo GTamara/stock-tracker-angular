@@ -10,6 +10,7 @@ import { LocaleService } from '@core/services/locale/locale';
 import { WebSocketConnectionFactory } from '@core/services/websocket/websocket-connection-factory';
 import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
 import { ERoute } from '@routing/types';
+import { EMarkets } from '@core/models/financial-instrument';
 
 interface FinancialInstrument {
   symbol: string;
@@ -54,6 +55,7 @@ export class DashboardComponent implements OnInit {
 
   ERoute = ERoute;
   ETabTypes = ETabTypes;
+  EMarkets = EMarkets;
 
   filterItems: SortField[] = [
     { title: 'По инструменту', code: 'symbol' },
