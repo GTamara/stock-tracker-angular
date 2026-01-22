@@ -12,10 +12,7 @@
       <div>{{ state.message }}</div>
     }
     @case ('loaded') {
-      <app-market-statistics
-        [items]="state.data"
-        [columns]="state.columns"
-      />
+
       @let category = category$ | async;
       @if (category) {
         <app-market-grid
@@ -24,7 +21,12 @@
           [isLoading]="false"
           [lastUpdatedTimestamp]="( lastUpdatedTimestamp$ | async ) ?? 0"
           [hasFavoritesToggler]="true"
-        />
+        >
+          <app-market-statistics
+            [items]="state.data"
+            [columns]="state.columns"
+          />
+        </app-market-grid>
       }
 
     }

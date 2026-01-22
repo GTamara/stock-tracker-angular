@@ -3,8 +3,8 @@ import { EMarkets } from '@core/models/financial-instrument';
 export enum ETabTypes {
   CURRENCIES = 'currencies',
   COMMODITIES = 'commodities',
-  RUSSIAN_INDICES = 'russian-indices',
-  WORLD_INDICES = 'world-indices',
+  RUSSIAN_INDEXES = 'russian-indexes',
+  WORLD_INDEXES = 'world-indexes',
   STOCKS = 'stocks',
   CRYPTO = 'crypto',
   BONDS = 'bonds',

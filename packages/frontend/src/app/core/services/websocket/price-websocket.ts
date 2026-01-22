@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { WebSocketConnectionFactory } from './websocket-connection-factory';
 import { ComponentStore } from '@ngrx/component-store';
 import { WSConnectionState, EProtocols, EMessageType, WebSocketConfig, WSConnectionStatuses, SourceInstrumentsDataByCategory } from './types';
-import { catchError, combineLatest, defer, EMPTY, exhaustMap, filter, finalize, Observable, retry, Subject, switchMap, tap } from 'rxjs';
+import { catchError, defer, EMPTY, exhaustMap, filter, finalize, Observable, retry, Subject, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isConnected } from './websocket-helpers';
 import { WebSocketSubject } from 'rxjs/webSocket';
@@ -46,7 +46,7 @@ const defaultState: State = {
     [EMarkets.CURRENCIES]: undefined,
     [EMarkets.COMMODITIES]: undefined,
     [EMarkets.RUSSIAN_INDEXES]: undefined,
-    [EMarkets.WORLD_INDICES]: undefined,
+    [EMarkets.WORLD_INDEXES]: undefined,
     [EMarkets.CRYPTO]: undefined,
     [EMarkets.BONDS]: undefined,
     [EMarkets.ETFs]: undefined,
@@ -116,9 +116,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
     )
   });
 
-  readonly isWSLoading$: Observable<boolean> = this.select(state => state.isWSLoading).pipe(
-    tap(x => console.log('!!!!!!!!!!!!! isWSLoading', x)),
-  );
+  readonly isWSLoading$: Observable<boolean> = this.select(state => state.isWSLoading);
   readonly error$ = this.select(state => state.error);
   readonly lastUpdatedTimestamp$ = this.select(state => state.lastUpdatedTimestamp);
 
@@ -136,7 +134,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
       [EMarkets.CURRENCIES]: convertMapToArray(state.data.currencies),
       [EMarkets.COMMODITIES]: convertMapToArray(state.data.commodities),
       [EMarkets.RUSSIAN_INDEXES]: convertMapToArray(state.data.russianIndexes),
-      [EMarkets.WORLD_INDICES]: convertMapToArray(state.data.worldIndices),
+      [EMarkets.WORLD_INDEXES]: convertMapToArray(state.data.worldIndices),
       [EMarkets.CRYPTO]: convertMapToArray(state.data.crypto),
       [EMarkets.BONDS]: convertMapToArray(state.data.bonds),
       [EMarkets.ETFs]: convertMapToArray(state.data.etfs),
@@ -152,7 +150,6 @@ export class PriceWebSocketService extends ComponentStore<State> {
   readonly connect = this.effect((trigger$: Observable<void>) => {
     if (this.firstMessage) {
       this.patchState({ isWSLoading: true });
-      console.log('isWSLoading: true')
     }
     return trigger$.pipe(
       takeUntilDestroyed(),

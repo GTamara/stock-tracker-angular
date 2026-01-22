@@ -47,7 +47,7 @@ export enum EMarkets {
   CURRENCIES = 'currencies',
   COMMODITIES = 'commodities',
   RUSSIAN_INDEXES = 'russianIndexes',
-  WORLD_INDICES = 'worldIndices',
+  WORLD_INDEXES = 'worldIndices',
   STOCKS = 'stocks',
   CRYPTO = 'crypto',
   BONDS = 'bonds',

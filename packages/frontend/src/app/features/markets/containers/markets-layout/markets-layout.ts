@@ -42,8 +42,6 @@ export class MarketsLayoutComponent implements OnInit {
   router = inject(Router);
   route = inject(ActivatedRoute);
 
-  private readonly tabType = signal
-
   constructor () {
     effect(() => {
       const paramMap = this.route.firstChild?.snapshot.paramMap || this.route.snapshot.paramMap;
@@ -61,42 +59,42 @@ export class MarketsLayoutComponent implements OnInit {
   tabs: Tab[] = [
     {
       type: ETabTypes.STOCKS,
-      label: getCategoryDisplayName(EMarkets.STOCKS), // 'Stocks',
+      label: getCategoryDisplayName(EMarkets.STOCKS),
       icon: 'trending_up',
     },
     {
       type: ETabTypes.CURRENCIES,
-      label: getCategoryDisplayName(EMarkets.CURRENCIES), // 'Currencies',
+      label: getCategoryDisplayName(EMarkets.CURRENCIES),
       icon: 'currency_exchange',
     },
     {
       type: ETabTypes.COMMODITIES,
-      label: getCategoryDisplayName(EMarkets.COMMODITIES), // 'Commodities',
+      label: getCategoryDisplayName(EMarkets.COMMODITIES),
       icon: 'agriculture',
     },
     {
-      type: ETabTypes.WORLD_INDICES,
-      label: getCategoryDisplayName(EMarkets.WORLD_INDICES), // 'World Indices',
+      type: ETabTypes.WORLD_INDEXES,
+      label: getCategoryDisplayName(EMarkets.WORLD_INDEXES),
       icon: 'public',
     },
     {
-      type: ETabTypes.RUSSIAN_INDICES,
-      label: getCategoryDisplayName(EMarkets.RUSSIAN_INDEXES), // 'Russian Indices',
+      type: ETabTypes.RUSSIAN_INDEXES,
+      label: getCategoryDisplayName(EMarkets.RUSSIAN_INDEXES),
       icon: 'emoji_flags',
     },
     {
       type: ETabTypes.CRYPTO,
-      label: getCategoryDisplayName(EMarkets.CRYPTO), // 'Crypto',
+      label: getCategoryDisplayName(EMarkets.CRYPTO),
       icon: 'currency_bitcoin',
     },
     {
       type: ETabTypes.ETFs,
-      label: getCategoryDisplayName(EMarkets.ETFs), // 'ETFs',
+      label: getCategoryDisplayName(EMarkets.ETFs),
       icon: 'stacked_line_chart',
     },
     {
       type: ETabTypes.BONDS,
-      label: getCategoryDisplayName(EMarkets.BONDS), // 'Bonds',
+      label: getCategoryDisplayName(EMarkets.BONDS),
       icon: 'corporate_fare',
     },
   ];

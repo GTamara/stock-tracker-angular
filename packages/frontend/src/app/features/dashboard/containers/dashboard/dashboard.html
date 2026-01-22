@@ -1,85 +1,18 @@
 @let isLoading = (isLoading$ | async) ?? false;
+@let data = dashboardCardData();
 
 <h1 class="dashboard-title">Финансовый дашборд</h1>
 
 <div class="widgets-grid">
+  @for (card of data; track $index) {
   <app-fin-instrument-card
-    [data]="(stocks$ | async) ?? []"
+    [data]="(card.data | async) ?? []"
     class="widget-card"
     [filterItems]="filterItems"
-    title="Российские акции"
-    [marketType]="EMarkets.STOCKS"
+    [title]="card.title"
+    [marketType]="card.marketType"
     [isLoading]="isLoading"
-    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.STOCKS"
-  ></app-fin-instrument-card>
-
-  <app-fin-instrument-card
-    [data]="(currencies$ | async) ?? []"
-    class="widget-card"
-    [filterItems]="filterItems"
-    title="Курсы валют"
-    [marketType]="EMarkets.CURRENCIES"
-    [isLoading]="isLoading"
-    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.CURRENCIES"
-  ></app-fin-instrument-card>
-
-  <app-fin-instrument-card
-    [data]="(commodities$ | async) ?? []"
-    class="widget-card"
-    [filterItems]="filterItems"
-    title="Сырьевой рынок"
-    [marketType]="EMarkets.COMMODITIES"
-    [isLoading]="isLoading"
-    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.COMMODITIES"
-  ></app-fin-instrument-card>
-
-  <app-fin-instrument-card
-    [data]="(russianIndexes$ | async) ?? []"
-    class="widget-card"
-    [filterItems]="filterItems"
-    title="Индексы РФ"
-    [marketType]="EMarkets.RUSSIAN_INDEXES"
-    [isLoading]="isLoading"
-    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.RUSSIAN_INDICES"
-  ></app-fin-instrument-card>
-
-  <app-fin-instrument-card
-    [data]="(worldIndices$ | async) ?? []"
-    class="widget-card"
-    [filterItems]="filterItems"
-    title="Мировые индексы"
-    [marketType]="EMarkets.WORLD_INDICES"
-    [isLoading]="isLoading"
-    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.WORLD_INDICES"
-  ></app-fin-instrument-card>
-
-  <app-fin-instrument-card
-    [data]="(crypto$ | async) ?? []"
-    class="widget-card"
-    [filterItems]="filterItems"
-    title="Криптовалюты"
-    [marketType]="EMarkets.CRYPTO"
-    [isLoading]="isLoading"
-    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.CRYPTO"
-  ></app-fin-instrument-card>
-
-  <app-fin-instrument-card
-    [data]="(bonds$ | async) ?? []"
-    class="widget-card"
-    [filterItems]="filterItems"
-    title="ETF фонды"
-    [marketType]="EMarkets.ETFs"
-    [isLoading]="isLoading"
-    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.ETFs"
-  ></app-fin-instrument-card>
-
-  <app-fin-instrument-card
-    [data]="(etfs$ | async) ?? []"
-    class="widget-card"
-    [filterItems]="filterItems"
-    title="Облигации"
-    [marketType]="EMarkets.BONDS"
-    [isLoading]="isLoading"
-    [routerLink]="'/' + ERoute.MARKETS + '/' + ETabTypes.BONDS"
-  ></app-fin-instrument-card>
+    [routerLink]="card.routerLink"
+  />
+  }
 </div>

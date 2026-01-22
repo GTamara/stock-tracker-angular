@@ -61,6 +61,8 @@
 
   @include mat.table-overrides((
     row-item-outline-color: var(--mat-sys-outline-variant),
+    row-item-label-text-size: 1.0rem,
+    header-headline-size: 1.0rem,
   ));
 
   @include mat.tabs-overrides((

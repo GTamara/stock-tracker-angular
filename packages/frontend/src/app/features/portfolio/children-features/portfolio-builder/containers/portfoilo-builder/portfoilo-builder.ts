@@ -13,13 +13,14 @@ import { PortfolioSummaryComponent } from '../../components/portfolio-summary/po
 import { AssetItemComponent } from '../../components/asset-item/asset-item';
 import { PortfolioBuilderDataService } from '../../services/portfolio-builder-data/portfolio-builder-data';
 import { TranslocoPipe } from '@ngneat/transloco';
-import { InstrumentRef, Portfolio, StaticAsset } from '../../../../types/types';
+import { FormPortfolio, InstrumentRef, Portfolio, StaticAsset } from '../../../../types/types';
 import { MatDividerModule } from '@angular/material/divider';
 import { AllInstrumentsApiService } from '../../services/all-instruments-api/all-instruments-api';
 import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
 import { SpinnerComponent } from '@lib/ui/spinner/spinner';
 import { EMarkets } from '@core/models/financial-instrument';
-import { AssetFormGroup, PortfolioBuilderForm } from '../../types/asset-view-model';
+import { AssetFormGroup, AssetViewModel, PortfolioBuilderForm } from '../../types/asset-view-model';
+import { DEFAULT_PORTFOLIO } from '@features/portfolio/types/defaulit-portfolio-data';
 
 type FormAsset = Partial<{
   instrument: InstrumentRef | null;
@@ -61,14 +62,14 @@ type FormAsset = Partial<{
 })
 export class PortfolioBuilderComponent implements OnInit {
 
-  private readonly builderStore = inject(PortfolioBuilderDataService);
+  private readonly dataService = inject(PortfolioBuilderDataService);
 
-  protected readonly isFormLoaded: Signal<boolean> = this.builderStore.isFormLoaded;
-  protected readonly portfolioForm: PortfolioBuilderForm = this.builderStore.portfolioForm;
+  protected readonly isFormLoaded: Signal<boolean> = this.dataService.isFormLoaded;
+  protected readonly portfolioForm: PortfolioBuilderForm = this.dataService.portfolioForm;
 
-  protected readonly totalAllocation: Signal<number> = this.builderStore.totalAllocation;
+  protected readonly totalAllocation: Signal<number> = this.dataService.totalAllocation;
 
-  protected readonly assetViewModels = this.builderStore.assetViewModels;
+  protected readonly assetViewModels: Signal<AssetViewModel[]> = this.dataService.assetViewModels;
 
   protected onAssetRemoved(index: number): void {
     this.portfolioForm.controls.assets.removeAt(index);
@@ -85,8 +86,26 @@ export class PortfolioBuilderComponent implements OnInit {
     if (this.portfolioForm.invalid) {
       return;
     }
+
     const formData = this.portfolioForm.value;
-    this.builderStore.savePortfolio(formData as Portfolio);
+    const assets = (formData.assets ?? []).map((asset: Partial<StaticAsset>, index) => {
+      return {
+        instrument: {
+          category: this.dataService.getAssetCategory(index) as EMarkets,
+          symbol: asset.instrument?.symbol ?? '',
+          name: asset.instrument?.name ?? '',
+        },
+        quantity: asset.quantity ?? 0,
+        targetPercent: asset.targetPercent ?? 0,
+        purchasePrice: asset.purchasePrice ?? 0,
+      };
+    });
+    const payload: FormPortfolio = {
+      name: formData.name ?? DEFAULT_PORTFOLIO.name,
+      description: formData.description ?? DEFAULT_PORTFOLIO.description,
+      assets: assets ?? DEFAULT_PORTFOLIO.assets,
+    }
+    this.dataService.savePortfolio(payload);
   }
 
   protected savePortfolioAsDraft(): void {
@@ -95,11 +114,11 @@ export class PortfolioBuilderComponent implements OnInit {
   }
 
   protected addAsset(): void {
-    this.builderStore.addAsset();
+    this.dataService.addAsset();
   }
 
   protected resetForm(): void {
-    this.builderStore.fillPortfolioFormWithStoredData();
+    this.dataService.fillPortfolioFormWithStoredData();
   }
 
   markAllAsTouched(): void {

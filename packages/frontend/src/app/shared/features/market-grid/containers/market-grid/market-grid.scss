@@ -19,29 +19,6 @@
   gap: 8px;
 }
 
-// Стили для таблицы лучше, чем у Material
-.table-container {
-  position: relative;
-  border-radius: 12px;
-  border: 1px solid var(--mat-sys-outline-variant);
-  overflow-x: auto;
-  margin-block-start: var(--vertical-gap);
-
-  mat-table {
-    width: min-content;
-    // Делаем САМУ ТАБЛИЦУ grid-контейнером
-    display: grid !important;
-
-    mat-header-cell,
-    mat-cell {
-      min-width: 0;
-      overflow: visible;
-      display: flex;
-      align-items: center;
-    }
-  }
-}
-
 .table-container {
   mat-header-row {
     background: var(--mat-sys-surface-container-low);
@@ -59,7 +36,7 @@
           font-size: 18px;
           width: 18px;
           height: 18px;
-          opacity: 0.6;
+          opacity: 0.8;
           color: var(--mat-sys-primary);
         }
       }
@@ -104,7 +81,7 @@
   h3 {
     color: var(--mat-sys-on-surface);
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 700;
     margin: 0;
   }
 
@@ -113,10 +90,6 @@
     font-size: 14px;
     margin: 0;
   }
-}
-
-.symbol-text {
-  font-size: 15px;
 }
 
 .yield-content {
@@ -137,6 +110,7 @@
     display: flex;
     align-items: baseline;
     gap: 4px;
+    font-size: 1rem;
 
     .price-value {
       font-weight: 700;
@@ -146,7 +120,8 @@
 
 .change-content {
   @include flex-cell;
-  font-weight: 700;
+  font-weight: 750;
+  font-size: 1rem;
 
   mat-icon {
     font-size: 16px;
@@ -182,6 +157,7 @@
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
+  gap: 1rem;
   width: 100%;
   margin-block-end: var(--vertical-gap);
 

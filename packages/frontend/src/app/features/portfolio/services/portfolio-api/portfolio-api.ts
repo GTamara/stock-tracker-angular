@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Portfolio } from '../../../portfolio/types/types';
+import { FormPortfolio, Portfolio } from '../../../portfolio/types/types';
 import { Observable } from 'rxjs';
 import { Instrument } from '@core/models/financial-instrument';
 
@@ -28,7 +28,7 @@ export class PortfolioApiService {
     this.httpClient.post('/api/portfolio', portfolio);
   }
 
-  savePortfolio(portfolio: Portfolio): Observable<PortfolioResponseBackendModel> {
+  savePortfolio(portfolio: FormPortfolio): Observable<PortfolioResponseBackendModel> {
     return this.httpClient.put<PortfolioResponseBackendModel>('/api/portfolio', portfolio);
   }
 

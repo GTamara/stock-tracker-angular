@@ -10,7 +10,7 @@ export const getCategoryDisplayName = (category: EMarkets): string => {
       return 'Commodities';
     case EMarkets.RUSSIAN_INDEXES:
       return 'Russian Indices';
-    case EMarkets.WORLD_INDICES:
+    case EMarkets.WORLD_INDEXES:
       return 'World Indices';
     case EMarkets.CRYPTO:
       return 'Crypto';

@@ -154,7 +154,7 @@
       <mat-cell mat-cell *matCellDef="let it">
         <div class="change-content" [style.color]="getChangeColor(it.changePercent)">
           <mat-icon>{{ getChangeIcon(it.changePercent) }}</mat-icon>
-          <span [appPriceAnimate]="it.changePercent" class="change-value">{{ formatChange(it.changePercent) }}%</span>
+          <span [appPriceAnimate]="it.changePercent">{{ formatChange(it.changePercent) }}%</span>
         </div>
       </mat-cell>
     </ng-container>
@@ -170,7 +170,7 @@
       <mat-cell mat-cell *matCellDef="let it">
         <div class="change-content" [style.color]="getChangeColor(it.volume)">
           <mat-icon>{{ getChangeIcon(it.volume) }}</mat-icon>
-          <span class="change-value">{{ formatChange(it.volume) }}%</span>
+          <span>{{ formatChange(it.volume) }}%</span>
         </div>
       </mat-cell>
     </ng-container>
@@ -178,7 +178,7 @@
         <!-- Регион -->
     <ng-container matColumnDef="region">
       <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
-        <div class="column-header">
+        <div>
           <mat-icon>place</mat-icon>
           Регион
         </div>

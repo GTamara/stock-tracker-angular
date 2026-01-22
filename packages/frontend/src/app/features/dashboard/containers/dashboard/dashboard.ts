@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,16 +10,14 @@ import { LocaleService } from '@core/services/locale/locale';
 import { WebSocketConnectionFactory } from '@core/services/websocket/websocket-connection-factory';
 import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
 import { ERoute } from '@routing/types';
-import { EMarkets } from '@core/models/financial-instrument';
+import { EMarkets, Instrument } from '@core/models/financial-instrument';
+import { Observable } from 'rxjs';
 
-interface FinancialInstrument {
-  symbol: string;
-  name: string;
-  price: number;
-  change: number;
-  changePercent: number;
-  unit?: string; // для валют и сырья
-  region?: string;
+type DashboardCard = {
+  marketType: EMarkets;
+  data: Observable<Instrument[] | undefined>;
+  title: string;
+  routerLink: string;
 }
 
 @Component({
@@ -70,52 +68,56 @@ export class DashboardComponent implements OnInit {
     this.dashboardFacadeService.connectAndSubscribe();
   }
 
-  // Форматирование цены
-  formatPrice(price: number, symbol?: string): string {
-    if (price < 10 && price > -10 && price !== 0) {
-      return price.toFixed(4);
-    }
-    return price.toFixed(2);
-  }
-
-  // Получение единицы измерения для отображения
-  getUnit(instrument: FinancialInstrument): string {
-    if (instrument.unit) {
-      return instrument.unit;
-    }
-    return this.localeService.currencySymbol();
-  }
-
-  formatIndexPrice(price: number): string {
-    // Для очень больших значений (индексы)
-    let minimumFractionDigits: number,
-      maximumFractionDigits: number;
-    if (price >= 100000) {
-      minimumFractionDigits = 0,
-        maximumFractionDigits = 0;
-    }
-
-    // Для средних значений
-    if (price >= 1000) {
-      minimumFractionDigits = 0;
-      maximumFractionDigits = 0;
-    }
-
-    // Для дробных значений
-    if (price >= 100) {
-      minimumFractionDigits = 1;
-      maximumFractionDigits = 1;
-    }
-    // Для маленьких значений
-    minimumFractionDigits = 2;
-    maximumFractionDigits = 2;
-
-    return price.toLocaleString(
-      this.localeService.locale(),
+  protected readonly dashboardCardData = computed<DashboardCard[]>(() => {
+    return [
       {
-        minimumFractionDigits,
-        maximumFractionDigits,
-      }
-    );
-  }
+        marketType: EMarkets.STOCKS,
+        title: 'marketType.short.stocks',
+        routerLink: `/${ERoute.MARKETS}/${ETabTypes.STOCKS}`,
+        data: this.stocks$
+      },
+      {
+        marketType: EMarkets.CURRENCIES,
+        title: 'marketType.short.currencies',
+        routerLink: `/${ERoute.MARKETS}/${ETabTypes.CURRENCIES}`,
+        data: this.currencies$
+      },
+      {
+        marketType: EMarkets.COMMODITIES,
+        title: 'marketType.short.commodities',
+        routerLink: `/${ERoute.MARKETS}/${ETabTypes.COMMODITIES}`,
+        data: this.commodities$
+      },
+      {
+        marketType: EMarkets.RUSSIAN_INDEXES,
+        title: 'marketType.short.russianIndices',
+        routerLink: `/${ERoute.MARKETS}/${ETabTypes.RUSSIAN_INDEXES}`,
+        data: this.russianIndexes$
+      },
+      {
+        marketType: EMarkets.WORLD_INDEXES,
+        title: 'marketType.short.worldIndices',
+        routerLink: `/${ERoute.MARKETS}/${ETabTypes.WORLD_INDEXES}`,
+        data: this.worldIndices$
+      },
+      {
+        marketType: EMarkets.CRYPTO,
+        title: 'marketType.short.crypto',
+        routerLink: `/${ERoute.MARKETS}/${ETabTypes.CRYPTO}`,
+        data: this.crypto$
+      },
+      {
+        marketType: EMarkets.ETFs,
+        title: 'marketType.short.etfs',
+        routerLink: `/${ERoute.MARKETS}/${ETabTypes.ETFs}`,
+        data: this.etfs$
+      },
+      {
+        marketType: EMarkets.BONDS,
+        title: 'marketType.short.bonds',
+        routerLink: `/${ERoute.MARKETS}/${ETabTypes.BONDS}`,
+        data: this.bonds$
+      },
+    ]
+  })
 }

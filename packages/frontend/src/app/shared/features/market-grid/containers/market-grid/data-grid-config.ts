@@ -45,7 +45,7 @@ export class GridConfig {
       case EMarkets.BONDS:
         columns = COLUMN_SETS[EMarkets.BONDS];
         break;
-      case EMarkets.WORLD_INDICES:
+      case EMarkets.WORLD_INDEXES:
       case EMarkets.RUSSIAN_INDEXES:
         columns = COLUMN_SETS.INDIXES;
         break;

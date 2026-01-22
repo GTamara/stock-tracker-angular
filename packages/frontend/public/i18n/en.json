@@ -47,5 +47,20 @@
     "moreAbout": "More details about {{symbol}}",
     "delete": "Delete {{symbol}}",
     "buy": "Buy {{symbol}}"
+  },
+  "marketType": {
+    "long": {
+      "stocks": "Stocks"
+    },
+    "short": {
+      "stocks": "Stocks",
+      "currencies": "Currencies",
+      "commodities": "Commodities",
+      "russianIndices": "Russian Indices",
+      "worldIndices": "World Indices",
+      "crypto": "Crypto",
+      "etfs": "ETFs",
+      "bonds": "Bonds"
+    }
   }
 }

@@ -26,7 +26,7 @@
     "BasedOnAllocationDistribution": "На основе распределения средств",
     "ShouldBeExactly100": "Должно быть ровно 100%"
   },
-    "buttons": {
+  "buttons": {
     "save": "Сохранить",
     "saveAsDraft": "Сохранить как черновик",
     "reset": "Сбросить",
@@ -47,5 +47,20 @@
     "moreAbout": "Подробная информация о {{symbol}}",
     "delete": "Удалить {{symbol}}",
     "buy": "Купить {{symbol}}"
+  },
+  "marketType": {
+    "long": {
+      "stocks": "Stocks"
+    },
+    "short": {
+      "stocks": "Российские акции",
+      "currencies": "Курсы валют",
+      "commodities": "Сырьевой рынок",
+      "russianIndices": "Российские индексы",
+      "worldIndices": "Мировые индексы",
+      "crypto": "Криптовалюты",
+      "etfs": "ETF фонды",
+      "bonds": "Облигации"
+    }
   }
 }

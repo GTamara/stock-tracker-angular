@@ -54,7 +54,21 @@ mat-card.card-with-shadow,
 }
 
 .section-outline {
+  border: 1px solid var(--mat-sys-outline-variant);
+}
+
+.table-section {
   padding: 1rem;
   border-radius: 12px;
-  border: 1px solid var(--mat-sys-outline-variant);
+  // background: radial-gradient(var(--mat-sys-secondary-fixed-dim), transparent);
+
+  // background: radial-gradient(var(--mat-sys-secondary-container), transparent);
+  // background: radial-gradient(var(--mat-sys-outline-variant), transparent);
+  // background: radial-gradient(var(--mat-sys-secondary-container), transparent);
+  // background: radial-gradient(var(--mat-sys-tertiary-container), transparent);
+  // background: radial-gradient(var(--mat-sys-tertiary-fixed-dim), transparent);
+  // background: radial-gradient(var(--mat-sys-outline), transparent);
+  // background: radial-gradient(var(--mat-sys-surface-dim), transparent);
+  background: radial-gradient(var(--mat-sys-surface-variant), transparent);
+
 }

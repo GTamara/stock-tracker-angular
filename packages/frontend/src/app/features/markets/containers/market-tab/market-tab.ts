@@ -79,8 +79,8 @@ export class MarketTabComponent {
       [ETabTypes.STOCKS]: 'Stock Market - Real-time Quotes & Analysis',
       [ETabTypes.CURRENCIES]: 'Currency Exchange Rates & Forex Trading',
       [ETabTypes.COMMODITIES]: 'Commodities Prices: Oil, Gold, Metals & More',
-      [ETabTypes.WORLD_INDICES]: 'Global Market Indices & World Stock Markets',
-      [ETabTypes.RUSSIAN_INDICES]: 'Russian Stock Market Indices & MOEX Analysis',
+      [ETabTypes.WORLD_INDEXES]: 'Global Market Indices & World Stock Markets',
+      [ETabTypes.RUSSIAN_INDEXES]: 'Russian Stock Market Indices & MOEX Analysis',
       [ETabTypes.CRYPTO]: 'Cryptocurrency Prices, Charts & Market Capitalization',
       [ETabTypes.ETFs]: 'ETF (Exchange Traded Funds) Prices & Performance',
       [ETabTypes.BONDS]: 'Bond Market: Government & Corporate Bonds Yields'

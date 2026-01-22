@@ -15,7 +15,7 @@ import { EMarkets, Instrument } from '@core/models/financial-instrument';
 import { MarketPresentationUIService } from '@shared/services/market-presentation-ui/market-presentation-ui.service';
 import { DecoratedLinkComponent } from '@lib/ui/decorated-link/decorated-link';
 import { TranslocoPipe } from '@ngneat/transloco';
-import { MARKET_PRESENTATION_ICONS } from '@shared/services/market-presentation-ui/market-presentation-ui-constants';
+import { MARKET_PRESENTATION_ICONS } from '@shared/constants/market-presentation-ui-constants';
 
 @Component({
   selector: 'app-fin-instrument-card',

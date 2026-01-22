@@ -9,7 +9,7 @@ import { WebSocketConnectionFactory } from '@core/services/websocket/websocket-c
 import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
 import { EMarkets, Instrument } from '@core/models/financial-instrument';
 import { MarketPresentationUIService } from '@shared/services/market-presentation-ui/market-presentation-ui.service';
-import { MARKET_PRESENTATION_ICONS } from '@shared/services/market-presentation-ui/market-presentation-ui-constants';
+import { MARKET_PRESENTATION_ICONS } from '@shared/constants/market-presentation-ui-constants';
 
 @Component({
   selector: 'app-favorites',
@@ -59,7 +59,7 @@ export class FavoritesTabComponent implements OnInit {
     [EMarkets.COMMODITIES, 'Commodities'],
     [EMarkets.CURRENCIES, 'Currencies'],
     [EMarkets.RUSSIAN_INDEXES, 'Russian Indices'],
-    [EMarkets.WORLD_INDICES, 'World Indices'],
+    [EMarkets.WORLD_INDEXES, 'World Indices'],
     [EMarkets.CRYPTO, 'Crypto'],
     [EMarkets.BONDS, 'Bonds'],
     [EMarkets.ETFs, 'ETFs'],

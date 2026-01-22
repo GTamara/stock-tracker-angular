@@ -1,7 +1,7 @@
 import { inject, Injectable, effect, computed, Signal, WritableSignal, signal } from '@angular/core';
 import { PortfolioFormFactory } from '../portfolio-form-factory/portfolio-form-factory';
 import { PortfolioStoreService } from '../../../../services/portfolio-store/portfolio-store';
-import { Portfolio, StaticAsset } from '../../../../types/types';
+import { FormPortfolio, Portfolio, StaticAsset } from '../../../../types/types';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { getPortfolioData } from '../../../../types/defaulit-portfolio-data';
 import { distinctUntilChanged, startWith, tap } from 'rxjs';
@@ -54,17 +54,7 @@ export class PortfolioBuilderDataService {
 
   readonly isFormLoaded = computed<boolean>(() => !!this.portfolioSource());
 
-  // readonly assetViewModels = computed(() => {
-  //   const assets = this.assetsFormChanges();
-
-  //   return assets.map((asset, index) => ({
-  //     asset: asset as AssetFormGroup,
-  //     index,
-  //     category: this.getAssetCategory(index),
-  //   }))
-  // })
-
-  protected getAssetCategory(i: number): EMarkets | undefined {
+  getAssetCategory(i: number): EMarkets | undefined {
     return this.portfolioForm.controls.assets.at(i).controls.instrument?.value?.category;
   }
 
@@ -130,7 +120,7 @@ export class PortfolioBuilderDataService {
     data?.assets.forEach((asset) => this.addAsset(asset));
   }
 
-  savePortfolio(portfoilo: Portfolio): void {
+  savePortfolio(portfoilo: FormPortfolio): void {
     this.portfolioStore.savePortfolio(portfoilo);
   }
 

@@ -1,6 +1,6 @@
 import { Portfolio } from './types';
 
-const DEFAULT_PORTFOLIO: Portfolio = {
+export const DEFAULT_PORTFOLIO: Portfolio = {
   id: Math.random().toString(),
   name: 'My Investment Portfolio',
   description: 'Long-term growth portfolio with tech focus',

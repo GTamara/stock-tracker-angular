@@ -9,7 +9,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltip } from "@angular/material/tooltip";
 import { EMarkets } from '@core/models/financial-instrument';
-import { JsonPipe } from '@angular/common';
 import { AssetFormGroup } from '../../types/asset-view-model';
 
 @Component({
@@ -18,7 +17,6 @@ import { AssetFormGroup } from '../../types/asset-view-model';
     InstrumentsAutocompleteComponent,
 
     ReactiveFormsModule,
-    JsonPipe,
 
     MatChipsModule,
     MatCardModule,

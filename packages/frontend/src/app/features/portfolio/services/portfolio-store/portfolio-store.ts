@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { ComponentStore } from '@ngrx/component-store';
-import { Portfolio, StaticAsset } from '../../types/types';
+import { FormPortfolio, Portfolio, StaticAsset } from '../../types/types';
 import { PortfolioApiService, AssetsBackendModel } from '../portfolio-api/portfolio-api';
 import { catchError, EMPTY, Observable, of, startWith, switchMap, tap, withLatestFrom } from 'rxjs';
 import { Router } from '@angular/router';
@@ -105,7 +105,7 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
     };
   });
 
-  readonly savePortfolio = this.effect<Portfolio>((portfolio$) => {
+  readonly savePortfolio = this.effect<FormPortfolio>((portfolio$) => {
     return portfolio$.pipe(
       switchMap((portfolio) => {
         return this.apiService.savePortfolio(portfolio).pipe(

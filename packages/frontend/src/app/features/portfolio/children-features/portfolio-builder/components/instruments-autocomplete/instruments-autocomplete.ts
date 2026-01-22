@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, forwardRef, inject, input, Signal } from '@angular/core';
+import { Component, computed, forwardRef, inject, input, Signal } from '@angular/core';
 import { ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -41,7 +41,15 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
     { validators: [Validators.required] }
   );
 
-  readonly allInstrumentsData: Signal<InstrumentsByCategories> = this.dataService.allInstrumentsData;
+  readonly allSourceData: Signal<InstrumentsByCategories> = this.dataService.allInstrumentsData;
+  readonly allData = computed(() => {
+    const sourceData = this.allSourceData();
+    const entries: Array<[string, InstrumentAutocompleteItem[]]> = Object.entries(sourceData);
+    return entries.map(([category, instruments]) => ({
+      category,
+      instruments: instruments.map(i => ({ ...i, category })),
+    }));
+  });
 
   filteredOptions$ = this.internalControl.valueChanges.pipe(
     startWith(''),
@@ -56,7 +64,7 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
 
   private filterInstruments(value: string): Array<[string, InstrumentAutocompleteItem[]]> {
     const filterValue = value.toLowerCase().trim();
-    const data: InstrumentsByCategories = this.allInstrumentsData() as InstrumentsByCategories;
+    const data: InstrumentsByCategories = this.allSourceData();
     const entries: Array<[string, InstrumentAutocompleteItem[]]> = Object.entries(data);
     const filteredEntries: Array<[string, InstrumentAutocompleteItem[]]> = entries
       .map(([category, instruments]) => {
@@ -72,7 +80,7 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
 
         if (filteredInstruments.length > 0) {
           return [category, filteredInstruments];
-        } else return undefined;;
+        } else return undefined;
 
       })
       .filter((item): item is [string, InstrumentAutocompleteItem[]] => !!item);

@@ -20,7 +20,7 @@ import { FavoritesStoreService } from '../../services/favorites-store/favorites-
 import { EMarkets, FinancialInstrumentKey, Instrument } from '@core/models/financial-instrument';
 import { PriceAnimateDirective } from '@lib/directives/price-animate/price-animate';
 import { TranslocoPipe } from '@ngneat/transloco';
-import { MARKET_PRESENTATION_ICONS } from '@shared/services/market-presentation-ui/market-presentation-ui-constants';
+import { MARKET_PRESENTATION_ICONS } from '@shared/constants/market-presentation-ui-constants';
 
 type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
 
