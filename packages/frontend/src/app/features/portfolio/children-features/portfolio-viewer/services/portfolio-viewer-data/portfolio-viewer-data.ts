@@ -136,7 +136,7 @@ export class PortfoloViewerDataService {
   const category: EMarkets = asset.instrument.category;
   if (isMarketGuard(category)) {
     const instrumentsByCategory = wsSourceData?.[category];
-    if (!!instrumentsByCategory) {
+    if (instrumentsByCategory) {
       const foundInstrument = instrumentsByCategory
         .find((instr: Instrument) => {
           return instr.symbol === asset.instrument?.symbol;

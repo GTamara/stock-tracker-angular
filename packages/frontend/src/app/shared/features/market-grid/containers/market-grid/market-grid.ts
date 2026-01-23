@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { AfterViewInit, Component, computed, effect, inject, input, InputSignal, signal, Signal, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, computed, effect, inject, input, InputSignal, signal, Signal, ViewChild, OnChanges } from '@angular/core';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -52,7 +52,7 @@ type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
     './market-grid.scss',
   ],
 })
-export class MarketGridComponent implements AfterViewInit {
+export class MarketGridComponent implements AfterViewInit, OnChanges {
 
   favoritesStoreService = inject(FavoritesStoreService);
 

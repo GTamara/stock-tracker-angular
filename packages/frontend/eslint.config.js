@@ -3,6 +3,7 @@ const eslint = require("@eslint/js");
 const { defineConfig } = require("eslint/config");
 const tseslint = require("typescript-eslint");
 const angular = require("angular-eslint");
+const prettierConfig = require("eslint-config-prettier");
 
 module.exports = defineConfig([
   {
@@ -10,11 +11,13 @@ module.exports = defineConfig([
     extends: [
       eslint.configs.recommended,
       tseslint.configs.recommended,
-      tseslint.configs.stylistic,
+      // УБИРАЕМ tseslint.configs.stylistic - он содержит агрессивные автофиксы
       angular.configs.tsRecommended,
+      prettierConfig,
     ],
     processor: angular.processInlineTemplates,
     rules: {
+      // Ваши текущие правила
       "@angular-eslint/directive-selector": [
         "error",
         {
@@ -31,6 +34,26 @@ module.exports = defineConfig([
           style: "kebab-case",
         },
       ],
+
+      // ОТКЛЮЧАЕМ агрессивные правила, которые меняют type на interface
+      "@typescript-eslint/consistent-type-definitions": "off",
+      "@typescript-eslint/prefer-function-type": "off",
+
+      // ОТКЛЮЧАЕМ правила, меняющие new Map()
+      "@typescript-eslint/prefer-regexp-exec": "off",
+      "prefer-regex-literals": "off",
+
+      // Другие возможные проблемные правила
+      "@typescript-eslint/no-unused-expressions": "off",
+      "@typescript-eslint/array-type": "off",
+      "@typescript-eslint/consistent-indexed-object-style": "off",
+
+      // Если хотите type вместо interface
+      // "@typescript-eslint/consistent-type-definitions": ["error", "type"],
+
+      // Дополнительно: настройка предпочтений
+      "prefer-const": "warn", // вместо error, если он слишком агрессивен
+      "@typescript-eslint/no-inferrable-types": "warn",
     },
   },
   {
@@ -38,11 +61,26 @@ module.exports = defineConfig([
     extends: [
       angular.configs.templateRecommended,
       angular.configs.templateAccessibility,
+      prettierConfig,
     ],
     plugins: {
       "@angular-eslint/template": angular.templatePlugin,
       "html": require("eslint-plugin-html")
     },
-
+    // Правила для шаблонов
+    rules: {
+      // Настройка форматирования атрибутов в шаблонах
+      "@angular-eslint/template/attributes-order": ["error", {
+        "alphabetical": false,
+        "order": [
+          "STRUCTURAL_DIRECTIVE",
+          "TEMPLATE_REFERENCE",
+          "INPUT_BINDING",
+          "TWO_WAY_BINDING",
+          "ATTRIBUTE_BINDING",
+          "OUTPUT_BINDING"
+        ]
+      }]
+    }
   }
 ]);
