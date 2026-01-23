@@ -97,7 +97,15 @@ module.exports = defineConfig([
           "ATTRIBUTE_BINDING",
           "OUTPUT_BINDING"
         ]
-      }]
+      }],
+      "@angular-eslint/template/cyclomatic-complexity": ["error", { maxComplexity: 10 }],
+    },
+    languageOptions: {
+      parser: require("@angular-eslint/template-parser"),
+      parserOptions: {
+        ecmaVersion: "latest",
+        sourceType: "module"
+      }
     }
   }
 ]);
