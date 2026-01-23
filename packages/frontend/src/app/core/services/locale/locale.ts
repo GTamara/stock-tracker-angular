@@ -25,7 +25,7 @@ export class LocaleService {
 
   formatDate(date: Date, style: 'full' | 'long' | 'medium' | 'short' = 'medium'): string {
     return new Intl.DateTimeFormat(this._userLocale(), {
-      dateStyle: style
+      dateStyle: style,
     }).format(date);
   }
 

@@ -29,7 +29,7 @@ export class FilterMenuComponent {
     return fields.map((field) => ({
       ...field,
       icon: this.getSortIcon(field.code),
-    }))
+    }));
   });
 
   // Получение иконки сортировки

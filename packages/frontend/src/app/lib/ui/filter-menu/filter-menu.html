@@ -1,13 +1,17 @@
 @let items = computedFields();
 
-<button mat-icon-button [matMenuTriggerFor]="stocksMenu" primary-color>
+<button
+  mat-icon-button
+  [matMenuTriggerFor]="stocksMenu"
+  primary-color
+>
   <mat-icon primary-color>sort</mat-icon>
 </button>
 <mat-menu #stocksMenu="matMenu">
   @for (it of items; track $index) {
     <button mat-menu-item (click)="handleChangeSort(it)">
-      <mat-icon>{{ it.icon }}</mat-icon>
-      <span>{{ it.title | transloco }}</span>
-    </button>
+    <mat-icon>{{ it.icon }}</mat-icon>
+    <span>{{ it.title | transloco }}</span>
+  </button>
   }
 </mat-menu>

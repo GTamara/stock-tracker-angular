@@ -1,4 +1,4 @@
-import { ALL_FI_KEYS, EMarkets, FinancialInstrumentKey, isInstrumentKeyGuard } from '@core/models/financial-instrument';
+import { ALL_FI_KEYS, EMarkets, FinancialInstrumentKey, isInstrumentKeyGuard } from "@core/models/financial-instrument";
 
 const COLUMN_SETS = {
   [EMarkets.BONDS]: [
@@ -7,7 +7,7 @@ const COLUMN_SETS = {
     ALL_FI_KEYS.YIELD,
     ALL_FI_KEYS.PRICE,
     ALL_FI_KEYS.CHANGE,
-    ALL_FI_KEYS.MATURITY
+    ALL_FI_KEYS.MATURITY,
   ] as const,
 
   [EMarkets.STOCKS]: [

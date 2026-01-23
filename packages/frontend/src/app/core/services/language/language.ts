@@ -20,7 +20,7 @@ export class LanguageService {
       if (currentLang) {
         this.transloco.setActiveLang(currentLang);
       }
-    })
+    });
   }
 
   getSavedLanguage(): Language {

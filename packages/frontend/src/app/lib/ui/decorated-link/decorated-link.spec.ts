@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DecoratedLink } from './decorated-link';
+import { DecoratedLinkComponent } from './decorated-link';
 
 describe('DecoratedLink', () => {
-  let component: DecoratedLink;
-  let fixture: ComponentFixture<DecoratedLink>;
+  let component: DecoratedLinkComponent;
+  let fixture: ComponentFixture<DecoratedLinkComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DecoratedLink]
+      imports: [DecoratedLinkComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(DecoratedLink);
+    fixture = TestBed.createComponent(DecoratedLinkComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

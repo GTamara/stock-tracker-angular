@@ -15,34 +15,36 @@ export class FavoritesStoreService extends ComponentStore<{}> {
   toastService = inject(ToastService);
 
   addSymbolToFavorite = this.effect<{
-    category: EMarkets,
-    symbol: string
-  }>(params$ => params$.pipe(
-    switchMap(({ category, symbol }) => {
-      return this.favoritesApiService.addSymbolToFavorite(category, symbol);
-    }),
-  ));
+    category: EMarkets;
+    symbol: string;
+  }>((params$) =>
+    params$.pipe(
+      switchMap(({ category, symbol }) => {
+        return this.favoritesApiService.addSymbolToFavorite(category, symbol);
+      })
+    )
+  );
 
   readonly removeSymbolFromFavorite =
     this.effect((instrumentDescriptor$: Observable<InstrumentDescriptor>) => {
-      return instrumentDescriptor$.pipe(
+    return instrumentDescriptor$.pipe(
         switchMap(instrumentDescriptor => {
-          return this.favoritesApiService.removeSymbolFromFavorite(instrumentDescriptor).pipe(
-            catchError(() => {
+        return this.favoritesApiService.removeSymbolFromFavorite(instrumentDescriptor).pipe(
+          catchError(() => {
               this.toastService.showError('Failed to delete symbol');
-              return EMPTY;
-            }),
-          );
-        }),
-        tap((response: DeleteSymbolResponse) => {
-          const { category, symbol } = response.deletedSymbolDescriptor;
+            return EMPTY;
+          })
+        );
+      }),
+      tap((response: DeleteSymbolResponse) => {
+        const { category, symbol } = response.deletedSymbolDescriptor;
           const deletedSymbolMap = new Map([
             [category, new Set([symbol])],
           ]);
-          this.priceSocketService.unsubscribeSymbols(deletedSymbolMap);
-        }),
-      );
-    });
+        this.priceSocketService.unsubscribeSymbols(deletedSymbolMap);
+      })
+    );
+  });
 
   getFavoritesByCategory (category: EMarkets): Observable<string[]> {
     return this.favoritesApiService.getFavoriteSymbols().pipe(
@@ -52,25 +54,20 @@ export class FavoritesStoreService extends ComponentStore<{}> {
 
   readonly addCategoryToFavorites =
     this.effect<EMarkets>(category$ => {
-      return category$.pipe(
+    return category$.pipe(
         switchMap(category => {
-          return this.favoritesApiService.addCategoryToFavorites(category);
-        }),
-      );
-    }
-  );
+        return this.favoritesApiService.addCategoryToFavorites(category);
+      })
+    );
+  });
 
   readonly removeCategoryFromFavorites =
     this.effect<EMarkets>(category$ => {
-      return category$.pipe(
+    return category$.pipe(
         switchMap(category => {
-          return this.favoritesApiService.removeCategoryFromFavorites(category);
+        return this.favoritesApiService.removeCategoryFromFavorites(category);
         }),
-      );
-    }
-  );
+    );
+  });
 
-  // removeCategoryFromFavorites (category: EFinancialInstrumentCategories): Observable<void> {
-  //   return this.favoritesApiService.removeCategoryFromFavorites(category);
-  // }
 }

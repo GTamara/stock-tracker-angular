@@ -38,7 +38,7 @@ export class WebSocketStateService {
           url,
           status: this.getStatusFromCode(event.code),
           message: this.getHumanReadableMessage(event.code, event.reason),
-          timestamp: new Date()
+          timestamp: new Date(),
         }))
       )
     ).pipe(

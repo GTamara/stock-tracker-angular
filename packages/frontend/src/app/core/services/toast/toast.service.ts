@@ -128,7 +128,7 @@ export class ToastService implements OnDestroy {
   private registerToast(
     toastRef: ComponentRef<ToastComponent>,
     toastId: string,
-    behavior: { subscription: OutputRefSubscription; timeoutId: number | null },
+    behavior: { subscription: OutputRefSubscription; timeoutId: number | null }
   ) {
     this.toasts.push({
       ref: toastRef,
@@ -138,7 +138,7 @@ export class ToastService implements OnDestroy {
     });
   }
 
-  getFinalConfig (config: ToastConfig): Required<ToastConfig> {
+  getFinalConfig(config: ToastConfig): Required<ToastConfig> {
     return {
       message: config.message,
       type: config.type ?? DEFAULT_TOAST_CONFIG.type,

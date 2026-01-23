@@ -69,6 +69,4 @@ export class SidenavMenuComponent {
       exact: true
     },
   ];
-
-
 }

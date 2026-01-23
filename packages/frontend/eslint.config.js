@@ -54,6 +54,23 @@ module.exports = defineConfig([
       // Дополнительно: настройка предпочтений
       "prefer-const": "warn", // вместо error, если он слишком агрессивен
       "@typescript-eslint/no-inferrable-types": "warn",
+
+      // ПРАВИЛА ДЛЯ ПУСТЫХ СТРОК:
+      "padding-line-between-statements": [
+        "error",
+        // Пустая строка перед class, interface, enum, function
+        { "blankLine": "always", "prev": "*", "next": ["class", "interface", "enum", "function"] },
+        // Пустая строка после class, interface, enum, function
+        { "blankLine": "always", "prev": ["class", "interface", "enum", "function"], "next": "*" },
+        // Пустая строка между свойствами класса
+        { "blankLine": "always", "prev": ["field", "method"], "next": ["field", "method"] }
+      ],
+
+      "lines-between-class-members": [
+        "error",
+        "always",
+        { "exceptAfterSingleLine": true }
+      ]
     },
   },
   {

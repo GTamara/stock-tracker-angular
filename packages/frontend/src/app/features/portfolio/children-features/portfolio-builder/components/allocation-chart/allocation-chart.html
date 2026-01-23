@@ -3,12 +3,14 @@
 <!-- График в виде полосы -->
 <div class="chart-container">
   @for (asset of assets; track asset.instrument?.symbol; let i = $index) {
-  <div class="chart-segment" [style.width.%]="asset.targetPercent" [style.background]="getSegmentColor(i)"
-    [matTooltip]="getSegmentTooltip(asset)">
+  <div
+    class="chart-segment"
+    [style.width.%]="asset.targetPercent"
+    [style.background]="getSegmentColor(i)"
+    [matTooltip]="getSegmentTooltip(asset)"
+  >
     @if (asset.targetPercent && asset.targetPercent > 3) {
-    <span class="segment-label">
-      {{ asset.targetPercent | number:'1.0-0' }}%
-    </span>
+    <span class="segment-label"> {{ asset.targetPercent | number:'1.0-0' }}% </span>
     }
   </div>
   }
@@ -18,7 +20,10 @@
 <div class="chart-legend">
   @for (asset of assets; track asset.instrument?.symbol; let i = $index) {
   <div class="legend-item">
-    <span class="legend-color" [style.background]="getSegmentColor(i)"></span>
+    <span
+      class="legend-color"
+      [style.background]="getSegmentColor(i)"
+    ></span>
     <span class="legend-symbol">{{ asset.instrument?.symbol }}</span>
     <!-- <span class="legend-percent">
       {{ asset.targetPercent | number:'1.1-1' }}%

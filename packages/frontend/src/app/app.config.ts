@@ -19,10 +19,10 @@ export const appConfig: ApplicationConfig = {
     ),
     provideTransloco({
       config: TRANSLOCO_CONF,
-      loader: TranslocoHttpLoader
+      loader: TranslocoHttpLoader,
     }),
     { provide: LOCALE_ID, useValue: 'ru-RU' }, // или 'en-US'
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'RUB' },
     ...materialConfigProviders,
-  ]
+  ],
 };

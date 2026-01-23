@@ -22,7 +22,9 @@
     .donut-segment {
       // Убираем обводку
       stroke: none;
-      transition: opacity 0.2s ease, filter 0.2s ease;
+      transition:
+        opacity 0.2s ease,
+        filter 0.2s ease;
 
       &:hover {
         opacity: 0.9;
@@ -94,7 +96,7 @@
 
     .legend-percent {
       color: var(--mat-sys-on-surface-variant);
-      font-feature-settings: 'tnum';
+      font-feature-settings: "tnum";
       font-variant-numeric: tabular-nums;
     }
   }

@@ -5,7 +5,10 @@
 <mat-card class="widget-card card-with-shadow">
   <mat-card-header>
     <mat-card-title>
-      <div [routerLink]="routerLink()" class="card-title">
+      <div
+        [routerLink]="routerLink()"
+        class="card-title"
+      >
         <mat-icon [style.color]="ui.color">{{ ui.icon }}</mat-icon>
         <app-decorated-link [title]="title() | transloco" />
       </div>
@@ -20,28 +23,35 @@
 
   <mat-card-content>
     @if (isLoading()) {
-      <app-spinner />
+    <app-spinner />
     }
     <div class="always-visible">
       @for (item of data.slice(0, 4); track $index) {
-        <app-instrument-card-item [item]="item" />
+      <app-instrument-card-item [item]="item" />
       }
     </div>
 
-    <div class="expandable-section" [class.expanded]="isExpanded">
+    <div
+      class="expandable-section"
+      [class.expanded]="isExpanded"
+    >
       <div class="expandable-content">
         @for (item of data.slice(4); track $index) {
-          <app-instrument-card-item [item]="item" />
+        <app-instrument-card-item [item]="item" />
         }
       </div>
     </div>
 
     <mat-card-actions>
-      <button accent-color class="toggle" mat-button (click)="toggleExpanded()">
+      <button
+        accent-color
+        class="toggle"
+        mat-button
+        (click)="toggleExpanded()"
+      >
         <span>{{ (isExpanded ? 'buttons.collapse' : 'buttons.expand') | transloco }}</span>
         <mat-icon>{{ isExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
       </button>
     </mat-card-actions>
   </mat-card-content>
 </mat-card>
-

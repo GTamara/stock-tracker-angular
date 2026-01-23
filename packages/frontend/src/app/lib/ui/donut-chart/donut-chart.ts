@@ -60,8 +60,8 @@ export class DonutChartComponent {
       endAngles,
       colors,
       tooltips,
-      total
-    }
+      total,
+    };
   });
 
   // Метод для вычисления массива начальных углов сегментов
@@ -101,5 +101,4 @@ export class DonutChartComponent {
     console.log('symbol', symbol, targetPercent);
     return `${symbol}: ${targetPercent}% of portfolio`;
   }
-
 }

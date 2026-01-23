@@ -39,8 +39,8 @@
   &::after {
     content: '';
     position: absolute;
-    top: calc(var(--size) * 0.2);    // 20%
-    left: calc(var(--size) * 0.2);   // 20%
+    top: calc(var(--size) * 0.2); // 20%
+    left: calc(var(--size) * 0.2); // 20%
     width: calc(var(--size) * 0.15); // 15%
     height: calc(var(--size) * 0.15); // 15%
     border-radius: 50%;

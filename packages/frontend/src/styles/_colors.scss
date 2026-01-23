@@ -14,7 +14,8 @@ $colors-theme-dark: mat.define-theme((
       primary: theme_lime.$primary-palette,
       tertiary: theme_lime.$tertiary-palette,
     ),
-  ));
+  )
+);
 
 :root,
 :root.light {

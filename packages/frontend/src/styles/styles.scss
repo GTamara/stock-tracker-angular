@@ -6,8 +6,6 @@
 
 @use './blocks/section-styles.scss' as *;
 
-
-
 // светлая тема
 :root,
 :root.light {
@@ -46,12 +44,17 @@ body {
   margin: 0;
   font-family: var(--regular-font-family);
 
-
   background: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
 }
 
-h1, h2, h3, h4, h5, h6, mat-card-title {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+mat-card-title {
   font-family: var(--accent-font-family);
   font-weight: 700;
   margin: 0;
@@ -66,7 +69,7 @@ h3 {
 }
 
 h4 {
-  font-size:1.2rem;
+  font-size: 1.2rem;
 }
 
 mat-chip {

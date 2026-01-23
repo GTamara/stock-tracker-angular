@@ -29,7 +29,7 @@ import { ConnectionStatusComponent } from '../../components/connection-status/co
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MainLayoutComponent implements OnDestroy {
- protected readonly isMobile = signal(true);
+  protected readonly isMobile = signal(true);
 
   private readonly _mobileQuery: MediaQueryList;
   private readonly _mobileQueryListener: () => void;

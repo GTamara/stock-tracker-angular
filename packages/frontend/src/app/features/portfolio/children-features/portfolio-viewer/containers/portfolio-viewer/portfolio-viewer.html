@@ -5,12 +5,14 @@
   <mat-card-header class="section-bg">
     <div class="header">
       <mat-card-title class="section__title">
-        <mat-icon class="header__icon" secondary-color>donut_large</mat-icon>
+        <mat-icon
+          class="header__icon"
+          secondary-color
+          >donut_large</mat-icon
+        >
         <span class="header__title">{{p?.name || 'My Portfolio'}}</span>
       </mat-card-title>
-      <mat-card-subtitle class="header__subtitle">
-        {{p?.description || 'Investment portfolio'}}
-      </mat-card-subtitle>
+      <mat-card-subtitle class="header__subtitle"> {{p?.description || 'Investment portfolio'}} </mat-card-subtitle>
 
       <div class="meta">
         <mat-chip primary-color>
@@ -39,11 +41,10 @@
   </h3>
 
   @if (!isLoading) {
-    <app-viewer-metrics-grid />
+  <app-viewer-metrics-grid />
   } @else {
-    <app-spinner size="large" />
+  <app-spinner size="large" />
   }
-
 </section>
 
 <!-- Allocation Chart -->
@@ -59,22 +60,18 @@
 
 <!-- Assets Table -->
 <div class="section-content">
-
   @if (!isLoading) {
   <div class="section-header-row">
     <h3 class="section-title">
       <mat-icon primary-color>list_alt</mat-icon>
       Portfolio Assets
     </h3>
-    <mat-chip primary-color>
-      {{(p?.assets?.length || 0)}} assets
-    </mat-chip>
+    <mat-chip primary-color> {{(p?.assets?.length || 0)}} assets </mat-chip>
   </div>
   <app-assets-table [assets]="wsAssetsData()" />
   } @else {
-    <app-spinner size="large" />
+  <app-spinner size="large" />
   }
-
 </div>
 
 <!-- Insights Section -->
@@ -94,21 +91,36 @@
 @if (p?.assets && (p?.assets || []).length > 0) {
 <section class="actions">
   <div class="actions__left">
-    <button matButton="outlined" (click)="exportToCsv()">
+    <button
+      matButton="outlined"
+      (click)="exportToCsv()"
+    >
       <mat-icon>download</mat-icon>
       {{ 'buttons.exportToCsv' | transloco }}
     </button>
-    <button matButton="outlined" (click)="sharePortfolio()">
+    <button
+      matButton="outlined"
+      (click)="sharePortfolio()"
+    >
       <mat-icon>share</mat-icon>
       {{ 'buttons.share' | transloco }}
     </button>
   </div>
   <div class="actions__right">
-    <button matButton="outlined" primary-color (click)="onEdit()" class="edit-button">
+    <button
+      matButton="outlined"
+      primary-color
+      (click)="onEdit()"
+      class="edit-button"
+    >
       <mat-icon>edit</mat-icon>
       {{ 'buttons.editPortfolio' | transloco }}
     </button>
-    <button matButton="tonal" accent-color (click)="rebalancePortfolio()">
+    <button
+      matButton="tonal"
+      accent-color
+      (click)="rebalancePortfolio()"
+    >
       <mat-icon>autorenew</mat-icon>
       {{ 'buttons.rebalance' | transloco }}
     </button>

@@ -4,10 +4,22 @@
 <table mat-table [dataSource]="items" [trackBy]="trackByFn" class="assets-table">
   <!-- Symbol Column -->
   <ng-container matColumnDef="symbol">
-    <th mat-header-cell *matHeaderCellDef>Instrument</th>
-    <td mat-cell *matCellDef="let asset" class="symbol-cell">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+    >
+      Instrument
+    </th>
+    <td
+      mat-cell
+      *matCellDef="let asset"
+      class="symbol-cell"
+    >
       <div class="symbol-content">
-        <div class="symbol-icon" class="{{ asset.instrument?.category }}">
+        <div
+          class="symbol-icon"
+          class="{{ asset.instrument?.category }}"
+        >
           <mat-icon>trending_up</mat-icon>
         </div>
         <div class="symbol-info">
@@ -20,14 +32,26 @@
 
   <!-- Allocation Column -->
   <ng-container matColumnDef="allocation">
-    <th mat-header-cell *matHeaderCellDef>Allocation</th>
-    <td mat-cell *matCellDef="let asset" class="allocation-cell">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+    >
+      Allocation
+    </th>
+    <td
+      mat-cell
+      *matCellDef="let asset"
+      class="allocation-cell"
+    >
       <div class="allocation-content">
         <div class="allocation-value">{{asset.targetPercent}}%</div>
         <div class="allocation-bar">
           <div class="bar-track"></div>
-          <div class="bar-fill" [style.width.%]="asset.targetPercent"
-            [style.background]="getAllocationColor(asset.targetPercent)"></div>
+          <div
+            class="bar-fill"
+            [style.width.%]="asset.targetPercent"
+            [style.background]="getAllocationColor(asset.targetPercent)"
+          ></div>
         </div>
       </div>
     </td>
@@ -35,24 +59,48 @@
 
   <!-- Quantity Column -->
   <ng-container matColumnDef="quantity">
-    <th mat-header-cell *matHeaderCellDef>Quantity</th>
-    <td mat-cell *matCellDef="let asset">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+    >
+      Quantity
+    </th>
+    <td
+      mat-cell
+      *matCellDef="let asset"
+    >
       {{ asset.quantity }}
     </td>
   </ng-container>
 
   <!-- Value Column -->
   <ng-container matColumnDef="value">
-    <th mat-header-cell *matHeaderCellDef>Current Value</th>
-    <td mat-cell *matCellDef="let asset">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+    >
+      Current Value
+    </th>
+    <td
+      mat-cell
+      *matCellDef="let asset"
+    >
       {{ asset.currentValue | currency:'₽'}}
     </td>
   </ng-container>
 
   <!-- Performance Column -->
   <ng-container matColumnDef="performance">
-    <th mat-header-cell *matHeaderCellDef>Daily</th>
-    <td mat-cell *matCellDef="let asset">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+    >
+      Daily
+    </th>
+    <td
+      mat-cell
+      *matCellDef="let asset"
+    >
       <mat-chip
         [class.up]="asset.instrument?.change >= 0"
         [class.down]="asset.instrument?.change < 0"
@@ -68,17 +116,33 @@
 
   <!-- Actions Column -->
   <ng-container matColumnDef="actions">
-    <th mat-header-cell *matHeaderCellDef></th>
-    <td mat-cell *matCellDef="let asset">
-      <button mat-icon-button [matMenuTriggerFor]="assetMenu" (click)="$event.stopPropagation()">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+    ></th>
+    <td
+      mat-cell
+      *matCellDef="let asset"
+    >
+      <button
+        mat-icon-button
+        [matMenuTriggerFor]="assetMenu"
+        (click)="$event.stopPropagation()"
+      >
         <mat-icon>more_vert</mat-icon>
       </button>
       <mat-menu #assetMenu="matMenu">
-        <button mat-menu-item (click)="viewAssetDetails(asset.instrument.symbol)">
+        <button
+          mat-menu-item
+          (click)="viewAssetDetails(asset.instrument.symbol)"
+        >
           <mat-icon>visibility</mat-icon>
           {{ 'buttons.viewDetails' | transloco }}
         </button>
-        <button mat-menu-item (click)="removeAsset(asset)">
+        <button
+          mat-menu-item
+          (click)="removeAsset(asset)"
+        >
           <mat-icon error-color>remove_circle</mat-icon>
           {{ 'buttons.remove' | transloco }}
         </button>
@@ -86,7 +150,10 @@
     </td>
   </ng-container>
 
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr
+    mat-header-row
+    *matHeaderRowDef="displayedColumns"
+  ></tr>
   <tr
     mat-row
     *matRowDef="let row; columns: displayedColumns;"
@@ -99,10 +166,13 @@
   <mat-icon class="empty-icon">inventory_2</mat-icon>
   <h4>No assets in portfolio</h4>
   <p>Add assets to start building your portfolio</p>
-  <button mat-raised-button primary-color (click)="onEdit()">
+  <button
+    mat-raised-button
+    primary-color
+    (click)="onEdit()"
+  >
     <mat-icon>add_circle</mat-icon>
     {{ 'buttons.addAssets' | transloco }}
   </button>
 </div>
 }
-

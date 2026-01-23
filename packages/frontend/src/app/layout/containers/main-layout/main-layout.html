@@ -1,16 +1,32 @@
 <mat-toolbar class="toolbar">
-  <button matIconButton (click)="snav.toggle()"><mat-icon>menu</mat-icon></button>
-  <div data-text="Stock Tracker" class="title">
-    <span class="title__shadow" aria-hidden="true">Stock Tracker</span>
+  <button
+    matIconButton
+    (click)="snav.toggle()"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+  <div
+    data-text="Stock Tracker"
+    class="title"
+  >
+    <span
+      class="title__shadow"
+      aria-hidden="true"
+      >Stock Tracker</span
+    >
     <h1 class="title__name">Stock Tracker</h1>
-
   </div>
   <app-connection-status />
 </mat-toolbar>
 
 <mat-sidenav-container class="sidenav-container">
-  <mat-sidenav #snav [mode]="isMobile() ? 'over' : 'side'" [fixedInViewport]="isMobile()" fixedTopGap="56"
-    [style.width.px]="280">
+  <mat-sidenav
+    #snav
+    [mode]="isMobile() ? 'over' : 'side'"
+    [fixedInViewport]="isMobile()"
+    fixedTopGap="56"
+    [style.width.px]="280"
+  >
     <app-sidenav-menu />
   </mat-sidenav>
 

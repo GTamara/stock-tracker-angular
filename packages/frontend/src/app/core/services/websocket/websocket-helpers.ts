@@ -1,7 +1,6 @@
-import { catchError, distinctUntilChanged, EMPTY, filter, map, merge, Observable, shareReplay, startWith, Subject, take, tap } from 'rxjs';
-import { EMessageType, WSConnectionState } from './types';
+import { catchError, EMPTY, map, merge, Observable, shareReplay, startWith } from 'rxjs';
+import { WSConnectionState } from './types';
 import { WebSocketSubject } from 'rxjs/webSocket';
-import { EventType } from '@angular/router';
 
 export function createTransportConnectionStatus(
   open$: Observable<Event>,
@@ -22,7 +21,7 @@ export function createTransportConnectionStatus(
         url,
         status: getStatusFromCode(event.code),
         message: getHumanReadableMessage(event.code, event.reason),
-        timestamp: new Date()
+        timestamp: new Date(),
       }))
     )
   ).pipe(

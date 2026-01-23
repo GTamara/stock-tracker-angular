@@ -59,18 +59,18 @@ export class SvgDonutChartComponent {
     return this.computedSegments().map(segment => ({
       symbol: segment.symbol,
       percent: segment.percent,
-      color: segment.color
+      color: segment.color,
     }));
   });
 
   // вычисление угла по проценту
   private calculateAngle(percent: number): number {
-    return percent / 100 * 360;
+    return (percent / 100) * 360;
   }
 
   // преобразование градусов в радианы
   private degreesToRadians(degrees: number): number {
-    return degrees * Math.PI / 180;
+    return (degrees * Math.PI) / 180;
   }
 
   // создание SVG path
@@ -126,7 +126,7 @@ export class SvgDonutChartComponent {
       tooltip: this.getSegmentTooltip(item.symbol, percent),
       color: this.getSegmentColor(index),
       percent,
-      symbol: item.symbol
+      symbol: item.symbol,
     };
   }
 }

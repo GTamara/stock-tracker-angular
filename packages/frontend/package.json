@@ -8,19 +8,11 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
-    "lint:fix": "ng lint --fix"
-  },
-  "prettier": {
-    "printWidth": 100,
-    "singleQuote": true,
-    "overrides": [
-      {
-        "files": "*.html",
-        "options": {
-          "parser": "angular"
-        }
-      }
-    ]
+    "lint:fix": "ng lint --fix",
+    "format": "npx prettier --write \"src/**/*.{html,ts,scss,css,json}\"",
+    "format:check": "npx prettier --check \"src/**/*.{html,ts,scss,css,json}\"",
+    "format:all": "npx prettier --write \"**/*.{html,ts,scss,css,json,md}\" --ignore-path .prettierignore",
+    "pre-commit": "npm run lint && npm run format:check"
   },
   "private": true,
   "packageManager": "npm@10.9.3",
@@ -50,6 +42,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-html": "^8.1.3",
     "jsdom": "^27.1.0",
+    "prettier": "^3.8.1",
     "typescript": "~5.9.2",
     "typescript-eslint": "8.46.4",
     "vitest": "^4.0.8"

@@ -1,91 +1,138 @@
 <div class="header">
   <ng-content />
   @if (items().length > 5) {
-  <mat-form-field subscriptSizing="dynamic" class="search-field">
+  <mat-form-field
+    subscriptSizing="dynamic"
+    class="search-field"
+  >
     <mat-label>Поиск</mat-label>
-    <input matInput (keyup)="applyFilter($event)">
-    <mat-icon primary-color matSuffix>search</mat-icon>
+    <input
+      matInput
+      (keyup)="applyFilter($event)"
+    />
+    <mat-icon
+      primary-color
+      matSuffix
+      >search</mat-icon
+    >
   </mat-form-field>
   }
 </div>
 
 <div class="table-container container-for-queries">
-  <mat-table [dataSource]="dataSource" [trackBy]="trackByFn" matSort class="mat-elevation-z0">
-  <ng-container matColumnDef="select">
-    <mat-header-cell mat-header-cell *matHeaderCellDef class="select-cell">
+  <mat-table
+    [dataSource]="dataSource"
+    [trackBy]="trackByFn"
+    matSort
+    class="mat-elevation-z0"
+  >
+    <ng-container matColumnDef="select">
+      <mat-header-cell
+        mat-header-cell
+        *matHeaderCellDef
+        class="select-cell"
+      >
+        <label for="uid-select-all">
+          <input
+            type="checkbox"
+            id="uid-select-all"
+            class="favorites-checkbox"
+            (click)="$event.stopPropagation()"
+            (change)="toggleAllRows()"
+            [checked]="selectedRows().size === items().length"
+          />
+          <mat-icon
+            class="gold-color action-icon"
+            [matTooltip]="isAllSelected() ? 'Отменить отслеживание' : 'Добавить в отслеживаемые'"
+          >
+            {{ isAllSelected() ? 'star' : 'star_border' }}
+          </mat-icon>
+        </label>
+      </mat-header-cell>
 
-      <label for="uid-select-all">
-        <input
-          type="checkbox"
-          id="uid-select-all"
-          class="favorites-checkbox"
-          (click)="$event.stopPropagation()"
-          (change)="toggleAllRows()"
-          [checked]="selectedRows().size === items().length"
-        />
-        <mat-icon
-          class="gold-color action-icon"
-          [matTooltip]="isAllSelected() ? 'Отменить отслеживание' : 'Добавить в отслеживаемые'"
-        >
-          {{ isAllSelected() ? 'star' : 'star_border' }}
-        </mat-icon>
-      </label>
-    </mat-header-cell>
-
-    <mat-cell mat-cell *matCellDef="let row" class="select-cell">
-      <label for="{{ 'uid-' + row.symbol }}">
-        <input
-          type="checkbox"
-          [id]="'uid-' + row.symbol"
-          class="favorites-checkbox"
-          [checked]="selectedRows().has(row.symbol)"
-          (click)="toggleRowSelection($event, row)"
-        />
-        <mat-icon
-          class="gold-color"
-          [matTooltip]="isRowSelected(row) ? 'Отменить отслеживание' : 'Добавить в отслеживаемые'"
-        >
-          {{ isRowSelected(row) ? 'star' : 'star_border' }}
-        </mat-icon>
-      </label>
-    </mat-cell>
-  </ng-container>
+      <mat-cell
+        mat-cell
+        *matCellDef="let row"
+        class="select-cell"
+      >
+        <label for="{{ 'uid-' + row.symbol }}">
+          <input
+            type="checkbox"
+            [id]="'uid-' + row.symbol"
+            class="favorites-checkbox"
+            [checked]="selectedRows().has(row.symbol)"
+            (click)="toggleRowSelection($event, row)"
+          />
+          <mat-icon
+            class="gold-color"
+            [matTooltip]="isRowSelected(row) ? 'Отменить отслеживание' : 'Добавить в отслеживаемые'"
+          >
+            {{ isRowSelected(row) ? 'star' : 'star_border' }}
+          </mat-icon>
+        </label>
+      </mat-cell>
+    </ng-container>
     <!-- Тикер -->
     <ng-container matColumnDef="symbol">
-      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+      <mat-header-cell
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+      >
         <div class="column-header">
           <mat-icon>tag</mat-icon>
           <span>Тикер</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let it">
+      <mat-cell
+        mat-cell
+        *matCellDef="let it"
+      >
         <strong class="symbol-text">{{ it.symbol }}</strong>&nbsp;
       </mat-cell>
     </ng-container>
 
     <!-- Название -->
     <ng-container matColumnDef="name">
-      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+      <mat-header-cell
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+      >
         <div class="column-header">
           <mat-icon>title</mat-icon>
           Название
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let it" class="name-cell">
+      <mat-cell
+        mat-cell
+        *matCellDef="let it"
+        class="name-cell"
+      >
         {{ it.name }}
       </mat-cell>
     </ng-container>
 
-            <!-- Доходность -->
+    <!-- Доходность -->
     <ng-container matColumnDef="yield">
-      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+      <mat-header-cell
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+      >
         <div class="column-header">
           <mat-icon>show_chart</mat-icon>
           <span>Доходность</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let it">
-        <div class="yield-content" [style.color]="getYieldColor(it.yield)">
+      <mat-cell
+        mat-cell
+        *matCellDef="let it"
+      >
+        <div
+          class="yield-content"
+          [style.color]="getYieldColor(it.yield)"
+        >
           <mat-icon primary-color>trending_up</mat-icon>
           <span class="yield-value">{{ formatYield(it.yield) }}</span>
         </div>
@@ -94,15 +141,27 @@
 
     <!-- Цена -->
     <ng-container matColumnDef="price">
-      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+      <mat-header-cell
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+      >
         <div class="column-header">
           <mat-icon>payments</mat-icon>
           <span>Цена</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let it" class="price-cell">
+      <mat-cell
+        mat-cell
+        *matCellDef="let it"
+        class="price-cell"
+      >
         <div class="price-content">
-          <span [appPriceAnimate]="it.price" class="price-value">{{ formatPrice(it.price) }}</span>
+          <span
+            [appPriceAnimate]="it.price"
+            class="price-value"
+            >{{ formatPrice(it.price) }}</span
+          >
           <span class="currency">₽</span>
         </div>
       </mat-cell>
@@ -110,32 +169,55 @@
 
     <!-- Изменение -->
     <ng-container matColumnDef="change">
-      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+      <mat-header-cell
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+      >
         <div class="column-header">
           <mat-icon>multiline_chart</mat-icon>
           <span>Изменение</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let it">
-        <div class="change-content" [style.color]="getChangeColor(it.change)">
+      <mat-cell
+        mat-cell
+        *matCellDef="let it"
+      >
+        <div
+          class="change-content"
+          [style.color]="getChangeColor(it.change)"
+        >
           <mat-icon>{{ getChangeIcon(it.change) }}</mat-icon>
-          <span [appPriceAnimate]="it.change" class="change-value">{{ formatChange(it.change) }}%</span>
+          <span
+            [appPriceAnimate]="it.change"
+            class="change-value"
+            >{{ formatChange(it.change) }}%</span
+          >
         </div>
       </mat-cell>
     </ng-container>
 
     <!-- Погашение -->
     <ng-container matColumnDef="maturity">
-      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+      <mat-header-cell
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+      >
         <div class="column-header">
           <mat-icon>calendar_month</mat-icon>
           <span>Погашение</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let it">
+      <mat-cell
+        mat-cell
+        *matCellDef="let it"
+      >
         <div class="maturity-content">
-          <mat-icon [style.color]="getMaturityStatus(it.maturity).color"
-            [matTooltip]="getMaturityStatus(it.maturity).tooltip">
+          <mat-icon
+            [style.color]="getMaturityStatus(it.maturity).color"
+            [matTooltip]="getMaturityStatus(it.maturity).tooltip"
+          >
             {{ getMaturityStatus(it.maturity).icon }}
           </mat-icon>
           {{ it.maturity }}
@@ -145,68 +227,114 @@
 
     <!-- % -->
     <ng-container matColumnDef="changePercent">
-      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+      <mat-header-cell
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+      >
         <div class="column-header">
           <mat-icon>percent</mat-icon>
           <span>Change&nbsp;%</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let it">
-        <div class="change-content" [style.color]="getChangeColor(it.changePercent)">
+      <mat-cell
+        mat-cell
+        *matCellDef="let it"
+      >
+        <div
+          class="change-content"
+          [style.color]="getChangeColor(it.changePercent)"
+        >
           <mat-icon>{{ getChangeIcon(it.changePercent) }}</mat-icon>
           <span [appPriceAnimate]="it.changePercent">{{ formatChange(it.changePercent) }}%</span>
         </div>
       </mat-cell>
     </ng-container>
 
-        <!-- Volume -->
+    <!-- Volume -->
     <ng-container matColumnDef="volume">
-      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+      <mat-header-cell
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+      >
         <div class="column-header">
           <mat-icon>change_circle</mat-icon>
           <span>Volume</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let it">
-        <div class="change-content" [style.color]="getChangeColor(it.volume)">
+      <mat-cell
+        mat-cell
+        *matCellDef="let it"
+      >
+        <div
+          class="change-content"
+          [style.color]="getChangeColor(it.volume)"
+        >
           <mat-icon>{{ getChangeIcon(it.volume) }}</mat-icon>
           <span>{{ formatChange(it.volume) }}%</span>
         </div>
       </mat-cell>
     </ng-container>
 
-        <!-- Регион -->
+    <!-- Регион -->
     <ng-container matColumnDef="region">
-      <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header>
+      <mat-header-cell
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+      >
         <div>
           <mat-icon>place</mat-icon>
           Регион
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let it" class="name-cell">
+      <mat-cell
+        mat-cell
+        *matCellDef="let it"
+        class="name-cell"
+      >
         {{ it.region }}
       </mat-cell>
     </ng-container>
 
     <!-- Действия -->
     <ng-container matColumnDef="actions">
-      <mat-header-cell mat-header-cell *matHeaderCellDef>
+      <mat-header-cell
+        mat-header-cell
+        *matHeaderCellDef
+      >
         <div class="column-header">
           <mat-icon>more_vert</mat-icon>
           <span>Действия</span>
         </div>
       </mat-header-cell>
-      <mat-cell mat-cell *matCellDef="let it">
+      <mat-cell
+        mat-cell
+        *matCellDef="let it"
+      >
         <div class="actions-content">
-          <button mat-icon-button
+          <button
+            mat-icon-button
             [matTooltip]="'marketGrid.buy' | transloco : { symbol: it.symbol }"
             (click)="onBuyClick(it, $event)"
           >
-            <mat-icon primary-color class="action-icon">shopping_cart</mat-icon>
+            <mat-icon
+              primary-color
+              class="action-icon"
+              >shopping_cart</mat-icon
+            >
           </button>
 
-          <button mat-icon-button [matTooltip]="'marketGrid.moreAbout' | transloco : { symbol: it.symbol }">
-            <mat-icon neutral-color class="action-icon">info_outlined</mat-icon>
+          <button
+            mat-icon-button
+            [matTooltip]="'marketGrid.moreAbout' | transloco : { symbol: it.symbol }"
+          >
+            <mat-icon
+              neutral-color
+              class="action-icon"
+              >info_outlined</mat-icon
+            >
           </button>
           @if (hasDeleteAction()) {
           <button
@@ -214,20 +342,30 @@
             [matTooltip]="'marketGrid.delete' | transloco : { symbol: it.symbol }"
             (click)="onDeleteClick(it, $event)"
           >
-            <mat-icon error-color class="action-icon">delete_outline</mat-icon>
+            <mat-icon
+              error-color
+              class="action-icon"
+              >delete_outline</mat-icon
+            >
           </button>
           }
-
         </div>
       </mat-cell>
     </ng-container>
 
     <!-- Заголовок -->
-    <mat-header-row *matHeaderRowDef="displayedColumns()" class="header-row"></mat-header-row>
+    <mat-header-row
+      *matHeaderRowDef="displayedColumns()"
+      class="header-row"
+    ></mat-header-row>
 
     <!-- Строки -->
-    <mat-row *matRowDef="let it; columns: displayedColumns();" class="row" matRipple
-      (click)="onRowClick(it)"></mat-row>
+    <mat-row
+      *matRowDef="let it; columns: displayedColumns();"
+      class="row"
+      matRipple
+      (click)="onRowClick(it)"
+    ></mat-row>
 
     <!-- Нет данных -->
     <ng-template matNoDataRow>
@@ -237,12 +375,9 @@
         <p>Добавьте облигации для отображения в таблице</p>
       </div>
     </ng-template>
-
   </mat-table>
 </div>
 
 <div class="footer-actions">
-  <span class="last-update">
-    Обновлено: {{ lastUpdatedTimestamp() | date:'dd.MM.yyyy HH:mm:ss' }}
-  </span>
+  <span class="last-update"> Обновлено: {{ lastUpdatedTimestamp() | date:'dd.MM.yyyy HH:mm:ss' }} </span>
 </div>

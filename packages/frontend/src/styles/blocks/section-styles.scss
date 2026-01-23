@@ -47,9 +47,9 @@ mat-card.card-with-shadow,
   box-shadow: 0 0px 4px var(--shadow-color);
 
   &:hover {
-    box-shadow: 0 2px 4px
-    var(--shadow-color),
-    var(--shadowed-hover-effect);
+    box-shadow:
+      0 2px 4px var(--shadow-color),
+      var(--shadowed-hover-effect);
   }
 }
 
@@ -70,5 +70,4 @@ mat-card.card-with-shadow,
   // background: radial-gradient(var(--mat-sys-outline), transparent);
   // background: radial-gradient(var(--mat-sys-surface-dim), transparent);
   background: radial-gradient(var(--mat-sys-surface-variant), transparent);
-
 }

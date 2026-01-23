@@ -1,13 +1,20 @@
 @let form = portfolioForm;
 
 <h1 class="main-title">
-  <mat-icon primary-color class="title-icon">pie_chart</mat-icon>
+  <mat-icon
+    primary-color
+    class="title-icon"
+    >pie_chart</mat-icon
+  >
   Investment Portfolio Builder
 </h1>
 <div class="main-description">Create and manage your investment portfolio allocation</div>
 
-<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex-layout">
-
+<form
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+  class="flex-layout"
+>
   <!-- Название портфеля -->
   <section class="section-content section-bg">
     <h3 class="section-title">
@@ -15,20 +22,31 @@
       Portfolio Details
     </h3>
 
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field
+      appearance="outline"
+      class="full-width"
+    >
       <mat-label>Portfolio Name</mat-label>
-      <input matInput formControlName="name" placeholder="e.g., Growth Portfolio">
-      <mat-icon primary-color matSuffix>title</mat-icon>
+      <input
+        matInput
+        formControlName="name"
+        placeholder="e.g., Growth Portfolio"
+      />
+      <mat-icon
+        primary-color
+        matSuffix
+        >title</mat-icon
+      >
       <mat-hint>Give your portfolio a meaningful name</mat-hint>
       @if (form.controls.name.hasError('required')) {
-      <mat-error>
-        Portfolio name is required
-      </mat-error>
+      <mat-error> Portfolio name is required </mat-error>
       }
-
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field
+      appearance="outline"
+      class="full-width"
+    >
       <mat-label>Description</mat-label>
       <textarea
         matInput
@@ -36,7 +54,11 @@
         rows="2"
         placeholder="Describe your investment strategy"
       ></textarea>
-      <mat-icon matSuffix primary-color>description</mat-icon>
+      <mat-icon
+        matSuffix
+        primary-color
+        >description</mat-icon
+      >
     </mat-form-field>
   </section>
 
@@ -58,28 +80,28 @@
     </div>
 
     @if (isFormLoaded()) {
-    <div formArrayName="assets" class="assets-container">
+    <div
+      formArrayName="assets"
+      class="assets-container"
+    >
       <!-- Empty state -->
-        @if (assetViewModels().length === 0) {
+      @if (assetViewModels().length === 0) {
       <div class="empty-state">
         <mat-icon>add_chart</mat-icon>
         <p>No assets added yet. Click "Add Asset" to start building your portfolio.</p>
       </div>
-        }
-
-      @for (vm of assetViewModels(); track trackByAsset(vm.asset, vm.index)) {
-        <app-asset-item
-          [assetGroup]="vm.asset"
-          [index]="vm.index"
-          [instrumentCategory]="vm.category"
-          (assetRemoved)="onAssetRemoved(vm.index)"
-        />
+      } @for (vm of assetViewModels(); track trackByAsset(vm.asset, vm.index)) {
+      <app-asset-item
+        [assetGroup]="vm.asset"
+        [index]="vm.index"
+        [instrumentCategory]="vm.category"
+        (assetRemoved)="onAssetRemoved(vm.index)"
+      />
       }
     </div>
     } @else {
     <app-spinner />
     }
-
   </section>
 
   <app-portfolio-summary />
@@ -88,17 +110,29 @@
 
   <!-- Кнопки действий -->
   <section class="actions">
-    <button matButton="outlined" type="button" (click)="resetForm()">
+    <button
+      matButton="outlined"
+      type="button"
+      (click)="resetForm()"
+    >
       <mat-icon class="btn-icon">refresh</mat-icon>
       {{ 'buttons.reset' | transloco }}
     </button>
 
     <div class="actions__end">
-      <button matButton="outlined" type="submit">
+      <button
+        matButton="outlined"
+        type="submit"
+      >
         <mat-icon class="btn-icon">schedule</mat-icon>
         {{ 'buttons.saveAsDraft' | transloco }}
       </button>
-      <button matButton="tonal" accent-color type="button" (click)="savePortfolio()">
+      <button
+        matButton="tonal"
+        accent-color
+        type="button"
+        (click)="savePortfolio()"
+      >
         <mat-icon class="btn-icon">save</mat-icon>
         {{ 'buttons.save' | transloco }}
       </button>
@@ -113,16 +147,12 @@
       <mat-icon>error</mat-icon>
       Total allocation must be exactly 100% (currently {{totalAllocation() | number:'1.2-2'}}%)
     </mat-error>
-    }
-
-    @if (form.hasError('overConcentration')) {
+    } @if (form.hasError('overConcentration')) {
     <mat-error>
       <mat-icon>warning</mat-icon>
       One asset exceeds 50% allocation. Consider diversifying.
     </mat-error>
-    }
-
-    @if (form.hasError('insufficientDiversification')) {
+    } @if (form.hasError('insufficientDiversification')) {
     <mat-error>
       <mat-icon>warning</mat-icon>
       Portfolio has too few assets (minimum 3 recommended)

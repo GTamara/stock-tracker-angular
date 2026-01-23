@@ -93,10 +93,10 @@ export class PriceWebSocketService extends ComponentStore<State> {
 
   readonly transportConnectionState$: Observable<WSConnectionState>
     = this.wsStateService.createTransportConnectionStatus(
-      this.openConnectionSubj,
-      this.closeConnectionSubj,
-      this.config.url
-    );
+    this.openConnectionSubj,
+    this.closeConnectionSubj,
+    this.config.url
+  );
 
   firstMessage = true;
 
@@ -138,11 +138,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
     };
   });
 
-  // readonly allData$ = this.symbolsSubscribedSubject.asObservable().pipe(
-  //   switchMap(() => this.optionalAllData$),
-  // );
-
-  readonly allData$ = this.optionalAllData$
+  readonly allData$ = this.optionalAllData$;
 
   readonly connect = this.effect((trigger$: Observable<void>) => {
     if (this.firstMessage) {
@@ -190,8 +186,8 @@ export class PriceWebSocketService extends ComponentStore<State> {
         this.priceSocketSubject?.next({
           type: EMessageType.SUBSCRIBE_SYMBOLS,
           payload: {
-            symbols: convertMapToObject(symbols)
-          }
+            symbols: convertMapToObject(symbols),
+          },
         });
       }),
       catchError(error => {
@@ -199,20 +195,20 @@ export class PriceWebSocketService extends ComponentStore<State> {
         return EMPTY;
       })
     );
-  })
+  });
 
   readonly unsubscribeSymbols = this.effect((
     symbols$: Observable<Map<EMarkets, Set<string> | All>>
   ) => {
     return symbols$.pipe(
       filter(() => isConnected(this.priceSocketSubject)),
-      tap(symbols => {console.log('symbols', symbols);
+      tap(symbols => {
         console.log('🚀 Sending subscription:', symbols);
         this.priceSocketSubject?.next({
           type: EMessageType.UNSUBSCRIBE_SYMBOLS,
           payload: {
-            symbols: convertMapToObject(symbols)
-          }
+            symbols: convertMapToObject(symbols),
+          },
         });
       }),
       catchError(error => {
@@ -220,7 +216,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
         return EMPTY;
       })
     );
-  })
+  });
 
   readonly subscribeCategories = this.effect((
     categiries$: Observable<EMarkets[]>
@@ -232,8 +228,8 @@ export class PriceWebSocketService extends ComponentStore<State> {
         this.priceSocketSubject?.next({
           type: EMessageType.SUBSCRIBE_CATEGORIES,
           payload: {
-            subscribedCategories: categories
-          }
+            subscribedCategories: categories,
+          },
         });
       }),
       catchError(error => {
@@ -248,10 +244,10 @@ export class PriceWebSocketService extends ComponentStore<State> {
       filter(() => isConnected(this.priceSocketSubject)),
       tap(() => {
         this.priceSocketSubject?.next({
-          type: EMessageType.UNSUBSCRIBE_ALL
+          type: EMessageType.UNSUBSCRIBE_ALL,
         });
       })
-    )
+    );
   });
 
   subscribeAllCategories = this.effect((trigger$: Observable<void>) => {
@@ -259,7 +255,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
       filter(() => isConnected(this.priceSocketSubject)),
       tap(() => {
         this.priceSocketSubject?.next({
-          type: EMessageType.SUBSCRIBE_ALL
+          type: EMessageType.SUBSCRIBE_ALL,
         });
       }),
       catchError(error => {
@@ -267,7 +263,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
         return EMPTY;
       }),
     );
-  })
+  });
 
   disconnect(): void {
     if (this.priceSocketSubject) {
@@ -308,13 +304,11 @@ export class PriceWebSocketService extends ComponentStore<State> {
         // console.log('SUBSCRIBED_SYMBOLS:', message.payload);
         break;
 
-
       case EMessageType.PRICE_UPDATE:
         if (this.firstMessage) {
           this.patchState({
             isWSLoading: false,
           });
-          console.log('isWSLoading: false, firstMessage: false');
           this.firstMessage = false;
         }
 
@@ -328,7 +322,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
             ...state,
             data: this.convertResponseToPriceData(data),
             lastUpdatedTimestamp: message.timestamp,
-          }
+          };
         });
         break;
       case EMessageType.ERROR:
@@ -355,14 +349,17 @@ export class PriceWebSocketService extends ComponentStore<State> {
   convertResponseToPriceData(data: Record<EMarkets, Instrument[]>): Record<EMarkets, Map<string, Instrument>> {
     const categoriesToUpdate = Object.keys(data) as EMarkets[];
 
-    return categoriesToUpdate.reduce((acc, category) => {
-      if (!isMarketGuard(category)) {
-        console.error(`Unknown category`, category);
+    return categoriesToUpdate.reduce(
+      (acc, category) => {
+        if (!isMarketGuard(category)) {
+          console.error(`Unknown category`, category);
+          return acc;
+        }
+        acc[category] = new Map(data[category].map((instrument) => [instrument.symbol, instrument]));
         return acc;
-      }
-      acc[category] = new Map(data[category].map(instrument => [instrument.symbol, instrument]));
-      return acc;
-    }, {} as Record<EMarkets, Map<string, Instrument>>);
+      },
+      {} as Record<EMarkets, Map<string, Instrument>>
+    );
   }
 
   mergePriceData(
@@ -394,5 +391,4 @@ export class PriceWebSocketService extends ComponentStore<State> {
 
     return resultData;
   }
-
 }

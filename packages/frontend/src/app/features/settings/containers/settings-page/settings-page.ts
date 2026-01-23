@@ -20,6 +20,4 @@ import { MatIconModule } from '@angular/material/icon';
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.scss',
 })
-export class SettingsPageComponent {
-
-}
+export class SettingsPageComponent {}

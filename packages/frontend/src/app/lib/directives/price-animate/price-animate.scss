@@ -7,13 +7,25 @@
 }
 
 @keyframes green-flash {
-  0% { background-color: rgba(202, 255, 207, 0.2); }
-  50% { background-color: rgba(96, 254, 99, 0.4); }
-  100% { background-color: transparent; }
+  0% {
+    background-color: rgba(202, 255, 207, 0.2);
+  }
+  50% {
+    background-color: rgba(96, 254, 99, 0.4);
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 @keyframes red-flash {
-  0% { background-color: rgba(255, 195, 195, 0.2); }
-  50% { background-color: rgba(251, 156, 177, 0.4); }
-  100% { background-color: transparent; }
+  0% {
+    background-color: rgba(255, 195, 195, 0.2);
+  }
+  50% {
+    background-color: rgba(251, 156, 177, 0.4);
+  }
+  100% {
+    background-color: transparent;
+  }
 }

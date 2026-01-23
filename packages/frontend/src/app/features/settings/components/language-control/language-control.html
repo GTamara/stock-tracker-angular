@@ -1,6 +1,10 @@
 @let currentLang = currentLanguage();
 
-<mat-button-toggle-group name="languages" aria-label="change language" [value]="currentLang">
+<mat-button-toggle-group
+  name="languages"
+  aria-label="change language"
+  [value]="currentLang"
+>
   @for (lang of completeLanguageList; track $index) {
   <mat-button-toggle
     [value]="lang"
@@ -9,11 +13,12 @@
     (change)="switchLanguage($event)"
   >
     <div class="language-btn">
-      <img [src]="'images/flags/' + lang + '.png'" role="presentation" />
+      <img
+        [src]="'images/flags/' + lang + '.png'"
+        role="presentation"
+      />
       <span>{{ lang.toString().trim() | titlecase }}</span>
     </div>
-
   </mat-button-toggle>
   }
 </mat-button-toggle-group>
-

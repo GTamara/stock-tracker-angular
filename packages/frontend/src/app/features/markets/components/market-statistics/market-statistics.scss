@@ -4,7 +4,6 @@
 }
 
 mat-chip {
-
   .content {
     display: flex;
     align-items: center;
@@ -17,7 +16,7 @@ mat-chip {
     height: 1.2rem;
 
     &:first-child {
-      margin-inline-end: 10px
+      margin-inline-end: 10px;
     }
   }
 }
