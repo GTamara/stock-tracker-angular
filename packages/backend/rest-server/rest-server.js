@@ -216,6 +216,7 @@ export function createRestServer() {
                 return {
                     symbol: i.symbol,
                     name: i.name,
+                    category,
                 }
             });
         })

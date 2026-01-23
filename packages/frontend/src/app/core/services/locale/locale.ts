@@ -37,7 +37,7 @@ export class LocaleService {
     return locale === 'ru-RU' || locale === 'en-US';
   }
 
-    // Вычисляемые сигналы для форматов
+  // Вычисляемые сигналы для форматов
   readonly dateFormat = computed(() =>
     this._userLocale() === 'ru-RU' ? 'dd.MM.yyyy' : 'MM/dd/yyyy'
   );

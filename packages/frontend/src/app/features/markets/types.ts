@@ -1,5 +1,3 @@
-import { EMarkets } from '@core/models/financial-instrument';
-
 export enum ETabTypes {
   CURRENCIES = 'currencies',
   COMMODITIES = 'commodities',
@@ -9,11 +7,6 @@ export enum ETabTypes {
   CRYPTO = 'crypto',
   BONDS = 'bonds',
   ETFs = 'etfs',
-}
-
-export type RequestedDataSubscriptionState = {
-  categories: Set<EMarkets>;
-  symbols: Map<EMarkets, Set<string>>; // Категория → Символы
 }
 
 export function isTabTypeGuard(tabType: string | null): tabType is ETabTypes {

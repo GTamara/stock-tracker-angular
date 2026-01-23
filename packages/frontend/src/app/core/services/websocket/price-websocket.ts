@@ -7,7 +7,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isConnected } from './websocket-helpers';
 import { WebSocketSubject } from 'rxjs/webSocket';
 import { WebSocketStateService } from './websocket-state.service';
-import { EMarkets, Instrument, isFinancialInstrumentCategoryGuard } from '@core/models/financial-instrument';
+import { EMarkets, Instrument, isMarketGuard } from '@core/models/financial-instrument';
 import { convertMapToArray } from '@lib/utils/helper-functions/convert-map-to-array';
 import { convertMapToObject } from '@lib/utils/helper-functions/convert-object-to-map';
 import { All } from '@core/models/types';
@@ -33,8 +33,6 @@ interface State {
   error: string | null;
   // данные, которые прислал бэк
   data: Record<EMarkets, Map<string, Instrument> | undefined>;
-  // подписки фронта
-  subscriptions?: Map<EMarkets, Set<string> | All> | undefined;
   lastUpdatedTimestamp?: number | undefined;
 }
 
@@ -51,7 +49,6 @@ const defaultState: State = {
     [EMarkets.BONDS]: undefined,
     [EMarkets.ETFs]: undefined,
   },
-  subscriptions: undefined,
   lastUpdatedTimestamp: undefined,
 };
 
@@ -359,7 +356,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
     const categoriesToUpdate = Object.keys(data) as EMarkets[];
 
     return categoriesToUpdate.reduce((acc, category) => {
-      if (!isFinancialInstrumentCategoryGuard(category)) {
+      if (!isMarketGuard(category)) {
         console.error(`Unknown category`, category);
         return acc;
       }
@@ -381,7 +378,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
 
     categoriesToUpdate.forEach(category => {
 
-      if (!isFinancialInstrumentCategoryGuard(category)) {
+      if (!isMarketGuard(category)) {
         console.error(`Unknown category`, category);
         return;
       }

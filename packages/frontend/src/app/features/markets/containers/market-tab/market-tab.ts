@@ -10,8 +10,9 @@ import { EMarkets, Instrument } from '@core/models/financial-instrument';
 import { MarketGridComponent } from '@shared/features/market-grid/containers/market-grid/market-grid';
 import { SpinnerComponent } from '@lib/ui/spinner/spinner';
 import { GridConfig } from '@shared/features/market-grid/containers/market-grid/data-grid-config';
+import { TranslocoPipe } from '@ngneat/transloco';
 
-// Пример discriminated union автоматически сужает тип в каждом @case, но важно убрать все ?
+// Пример discriminated union автоматически сужает тип в каждом @case
 type GridState =
   | { type: 'loading' }
   | { type: 'error'; message: string }
@@ -27,6 +28,7 @@ type GridState =
     MarketStatisticsComponent,
 
     AsyncPipe,
+    TranslocoPipe,
   ],
   templateUrl: './market-tab.html',
   styleUrl: './market-tab.scss',
@@ -44,7 +46,7 @@ export class MarketTabComponent {
     = this.facadeService.category$;
 
   readonly title$: Observable<string> = this.facadeService.currentTab$.pipe(
-    map(tab => this.getPageTitle(tab)),
+    map(tab => this.getActiveTabTitle(tab)),
     catchError((e) => {
       console.error(e.message);
       return EMPTY;
@@ -73,17 +75,17 @@ export class MarketTabComponent {
     })
   );
 
-  getPageTitle(type: ETabTypes): string {
+  getActiveTabTitle(type: ETabTypes): string {
 
     const titles = {
-      [ETabTypes.STOCKS]: 'Stock Market - Real-time Quotes & Analysis',
-      [ETabTypes.CURRENCIES]: 'Currency Exchange Rates & Forex Trading',
-      [ETabTypes.COMMODITIES]: 'Commodities Prices: Oil, Gold, Metals & More',
-      [ETabTypes.WORLD_INDEXES]: 'Global Market Indices & World Stock Markets',
-      [ETabTypes.RUSSIAN_INDEXES]: 'Russian Stock Market Indices & MOEX Analysis',
-      [ETabTypes.CRYPTO]: 'Cryptocurrency Prices, Charts & Market Capitalization',
-      [ETabTypes.ETFs]: 'ETF (Exchange Traded Funds) Prices & Performance',
-      [ETabTypes.BONDS]: 'Bond Market: Government & Corporate Bonds Yields'
+      [ETabTypes.STOCKS]: 'marketType.long.stocks',
+      [ETabTypes.CURRENCIES]: 'marketType.long.currencies',
+      [ETabTypes.COMMODITIES]: 'marketType.long.commodities',
+      [ETabTypes.WORLD_INDEXES]: 'marketType.long.worldIndices',
+      [ETabTypes.RUSSIAN_INDEXES]: 'marketType.long.russianIndices',
+      [ETabTypes.CRYPTO]: 'marketType.long.crypto',
+      [ETabTypes.ETFs]: 'marketType.long.etfs',
+      [ETabTypes.BONDS]: 'marketType.long.bonds',
     };
 
     return titles[type];

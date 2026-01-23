@@ -45,10 +45,10 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
   readonly allData = computed(() => {
     const sourceData = this.allSourceData();
     const entries: Array<[string, InstrumentAutocompleteItem[]]> = Object.entries(sourceData);
-    return entries.map(([category, instruments]) => ({
+    return entries.map(([category, instruments]) => ([
       category,
-      instruments: instruments.map(i => ({ ...i, category })),
-    }));
+      instruments.map(i => ({ ...i, category })),
+    ]));
   });
 
   filteredOptions$ = this.internalControl.valueChanges.pipe(
@@ -64,7 +64,7 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
 
   private filterInstruments(value: string): Array<[string, InstrumentAutocompleteItem[]]> {
     const filterValue = value.toLowerCase().trim();
-    const data: InstrumentsByCategories = this.allSourceData();
+    const data = this.allSourceData();
     const entries: Array<[string, InstrumentAutocompleteItem[]]> = Object.entries(data);
     const filteredEntries: Array<[string, InstrumentAutocompleteItem[]]> = entries
       .map(([category, instruments]) => {

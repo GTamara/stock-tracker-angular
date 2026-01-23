@@ -1,4 +1,4 @@
-import { ALL_FI_KEYS, EMarkets, FinancialInstrumentKey, isFinancialInstrumentKeyGuard } from '@core/models/financial-instrument';
+import { ALL_FI_KEYS, EMarkets, FinancialInstrumentKey, isInstrumentKeyGuard } from '@core/models/financial-instrument';
 
 const COLUMN_SETS = {
   [EMarkets.BONDS]: [
@@ -60,7 +60,7 @@ export class GridConfig {
         break;
     }
 
-    if (columns.every(isFinancialInstrumentKeyGuard)) {
+    if (columns.every(isInstrumentKeyGuard)) {
       return new Set(columns);
     } else {
       console.error('Некорректные колонки:', columns);

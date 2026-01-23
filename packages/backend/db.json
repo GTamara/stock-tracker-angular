@@ -13,25 +13,23 @@
           "MOEX"
         ],
         "currencies": [
-          "EUR/RUB"
+          "CNY/RUB",
+          "EUR/RUB",
+          "USD/RUB"
         ],
         "commodities": [
           "SILVER",
           "WTI",
-          "PALLADIUM",
           "ALUMINUM",
-          "NICKEL",
           "ZINC",
           "WHEAT",
-          "CORN",
-          "SOYBEANS",
-          "SUGAR",
           "COCOA",
           "RUBBER",
           "COTTON"
         ],
         "russianIndexes": [
-          "IMOEX"
+          "IMOEX",
+          "RTSI"
         ],
         "worldIndices": [
           "^GSPC",
@@ -46,12 +44,7 @@
           "RU000A107BM7",
           "RU000A105WQ9"
         ],
-        "etfs": [
-          "FXRB",
-          "SBGB",
-          "VTBB",
-          "FXUS"
-        ]
+        "etfs": "all"
       },
       "portfolio": {
         "id": "portfolio_1767627013155",
@@ -95,7 +88,7 @@
               "name": "Gold"
             },
             "quantity": 10,
-            "targetPercent": 25,
+            "targetPercent": 19,
             "purchasePrice": 6500
           },
           {
@@ -120,16 +113,26 @@
           },
           {
             "instrument": {
+              "category": "commodities",
               "symbol": "CORN",
-              "name": "Кукуруза",
-              "category": "commodities"
+              "name": "Кукуруза"
             },
             "quantity": 3,
             "targetPercent": 15,
             "purchasePrice": 3
+          },
+          {
+            "instrument": {
+              "category": "commodities",
+              "symbol": "WTI",
+              "name": "Нефть WTI"
+            },
+            "quantity": 10,
+            "targetPercent": 6,
+            "purchasePrice": 45
           }
         ],
-        "updatedAt": "2026-01-22T16:55:49.203Z",
+        "updatedAt": "2026-01-23T08:33:15.590Z",
         "createdAt": "2026-01-05T15:30:13.155Z"
       },
       "subscriptions": {},

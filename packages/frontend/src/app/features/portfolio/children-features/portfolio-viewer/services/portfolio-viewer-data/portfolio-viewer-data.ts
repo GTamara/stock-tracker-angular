@@ -2,7 +2,7 @@ import { computed, inject, Injectable, Signal } from '@angular/core';
 import { PortfolioStoreService } from '../../../../services/portfolio-store/portfolio-store';
 import { LiveAsset, Portfolio, StaticAsset } from '../../../../types/types';
 import { SourceInstrumentsDataByCategory } from '@core/services/websocket/types';
-import { EMarkets, Instrument, isFinancialInstrumentCategoryGuard } from '@core/models/financial-instrument';
+import { EMarkets, Instrument, isMarketGuard } from '@core/models/financial-instrument';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -38,19 +38,6 @@ export class PortfoloViewerDataService {
     }
     return res;
   });
-  //   return assets.map(asset => {
-  //     const wsAsset = this.getWsAsset(asset);
-
-  //     if (!wsAsset || !wsAsset.category) {
-  //       return undefined;
-  //     }
-  //     const newAsset = {
-  //       ...asset,
-  //       instrument: this.getWsAsset(asset),
-  //     }
-  //     return newAsset;
-  //   });
-  // });
 
   readonly assetsCount = computed<number>(() => this.storedAssets().length);
 
@@ -65,7 +52,7 @@ export class PortfoloViewerDataService {
       const category = asset.instrument?.category;
       const quantity = asset.quantity ?? 0;
 
-      if (!isFinancialInstrumentCategoryGuard(category)) {
+      if (!isMarketGuard(category)) {
         console.error(`Unknown category`, category);
         return sum;
       }
@@ -147,7 +134,7 @@ export class PortfoloViewerDataService {
   }
 
   const category: EMarkets = asset.instrument.category;
-  if (isFinancialInstrumentCategoryGuard(category)) {
+  if (isMarketGuard(category)) {
     const instrumentsByCategory = wsSourceData?.[category];
     if (!!instrumentsByCategory) {
       const foundInstrument = instrumentsByCategory

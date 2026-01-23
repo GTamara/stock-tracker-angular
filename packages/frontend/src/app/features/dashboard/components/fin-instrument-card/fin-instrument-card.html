@@ -7,7 +7,7 @@
     <mat-card-title>
       <div [routerLink]="routerLink()" class="card-title">
         <mat-icon [style.color]="ui.color">{{ ui.icon }}</mat-icon>
-        <app-decorated-link [title]="title()" />
+        <app-decorated-link [title]="title() | transloco" />
       </div>
     </mat-card-title>
     <app-filter-menu

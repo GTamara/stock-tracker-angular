@@ -36,7 +36,7 @@ export type FinancialInstrumentsMap = Map<string, Instrument>;
 
 export type FinancialInstrumentKey = keyof Instrument;
 
-export function isFinancialInstrumentKeyGuard(key: string): key is FinancialInstrumentKey {
+export function isInstrumentKeyGuard(key: string): key is FinancialInstrumentKey {
   if (!key) {
     return false;
   }
@@ -54,7 +54,7 @@ export enum EMarkets {
   ETFs = 'etfs',
 }
 
-export function isFinancialInstrumentCategoryGuard(
+export function isMarketGuard(
   val: unknown
 ): val is EMarkets {
 

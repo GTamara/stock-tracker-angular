@@ -32,7 +32,7 @@ export const MARKET_PRESENTATION_COLORS_DARK: Readonly<Record<EMarkets, string>>
 export const MARKET_PRESENTATION_ICONS: Readonly<Record<EMarkets, string>> = {
   [EMarkets.STOCKS]: 'trending_up',
   [EMarkets.CURRENCIES]: 'currency_exchange',
-  [EMarkets.COMMODITIES]: 'local_gas_station',
+  [EMarkets.COMMODITIES]: 'agriculture',  // 'local_gas_station'
   [EMarkets.RUSSIAN_INDEXES]: 'landscape',
   [EMarkets.WORLD_INDEXES]: 'public',
   [EMarkets.CRYPTO]: 'currency_bitcoin',

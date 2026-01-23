@@ -49,9 +49,6 @@
     "buy": "Buy {{symbol}}"
   },
   "marketType": {
-    "long": {
-      "stocks": "Stocks"
-    },
     "short": {
       "stocks": "Stocks",
       "currencies": "Currencies",
@@ -61,6 +58,16 @@
       "crypto": "Crypto",
       "etfs": "ETFs",
       "bonds": "Bonds"
+    },
+    "long": {
+      "stocks": "Stock Market - Real-time Quotes & Analysis",
+      "currencies": "Currency Exchange Rates & Forex Trading",
+      "commodities": "Commodities Prices: Oil, Gold, Metals & More",
+      "russianIndices": "Russian Stock Market Indices & MOEX Analysis",
+      "worldIndices": "Global Market Indices & World Stock Markets",
+      "crypto": "Cryptocurrency Prices, Charts & Market Capitalization",
+      "etfs": "ETF (Exchange Traded Funds) Prices & Performance",
+      "bonds": "Bond Market: Government & Corporate Bonds Yields"
     }
   }
 }
