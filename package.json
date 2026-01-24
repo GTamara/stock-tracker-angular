@@ -10,9 +10,35 @@
     "dev:frontend": "cd packages/frontend && npm start",
     "dev:backend": "cd packages/backend && npm run dev",
     "dev:all": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "start": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+    "start": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "lint:frontend": "cd packages/frontend && npm run lint",
+    "lint:fix:frontend": "cd packages/frontend && npm run lint:fix",
+    "format:all:frontend": "cd packages/frontend && npm run format:all",
+    "validate:frontend": "cd packages/frontend && npm run validate",
+    "prepare": "husky"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7"
+  },
+  "lint-staged": {
+    "packages/frontend/src/**/*.ts": [
+      "cd packages/frontend && npm run lint:ts:fix",
+      "git add packages/frontend/src/**/*.ts"
+    ],
+    "packages/frontend/src/**/*.html": [
+      "cd packages/frontend && npm run format:html",
+      "cd packages/frontend && npm run lint:html",
+      "git add packages/frontend/src/**/*.html"
+    ],
+    "packages/frontend/src/**/*.scss": [
+      "cd packages/frontend && npm run lint:scss:fix",
+      "git add packages/frontend/src/**/*.scss"
+    ],
+    "packages/frontend/src/**/*.json": [
+      "cd packages/frontend && npm run format:json",
+      "git add packages/frontend/src/**/*.json"
+    ]
   }
 }

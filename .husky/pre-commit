@@ -1,0 +1,15 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🔍 Running pre-commit checks..."
+
+# Запускаем lint-staged для форматирования и проверки
+npx lint-staged
+
+# Если lint-staged завершился с ошибкой, отменяем коммит
+if [ $? -ne 0 ]; then
+  echo "❌ Pre-commit checks failed. Please fix the issues and try again."
+  exit 1
+fi
+
+echo "✅ Pre-commit checks passed!"
