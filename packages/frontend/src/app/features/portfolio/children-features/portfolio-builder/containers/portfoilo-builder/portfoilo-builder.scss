@@ -1,10 +1,8 @@
 @use 'mixins' as mixins;
 
 :host {
-  position: relative;
   display: block;
   position: relative;
-
   max-width: 1400px;
   margin: 0 auto;
 
@@ -42,7 +40,7 @@ mat-hint {
 
 .portfolio-card {
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 8%);
 
   .title-icon {
     color: var(--mat-sys-primary);

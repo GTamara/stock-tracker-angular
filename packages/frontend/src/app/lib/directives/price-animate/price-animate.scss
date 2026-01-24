@@ -8,11 +8,13 @@
 
 @keyframes green-flash {
   0% {
-    background-color: rgba(202, 255, 207, 0.2);
+    background-color: rgb(202 255 207 / 20%);
   }
+
   50% {
-    background-color: rgba(96, 254, 99, 0.4);
+    background-color: rgb(96 254 99 / 40%);
   }
+
   100% {
     background-color: transparent;
   }
@@ -20,11 +22,13 @@
 
 @keyframes red-flash {
   0% {
-    background-color: rgba(255, 195, 195, 0.2);
+    background-color: rgb(255 195 195 / 20%);
   }
+
   50% {
-    background-color: rgba(251, 156, 177, 0.4);
+    background-color: rgb(251 156 177 / 40%);
   }
+
   100% {
     background-color: transparent;
   }

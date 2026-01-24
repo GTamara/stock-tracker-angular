@@ -63,7 +63,7 @@
 }
 
 @font-face {
-  font-family: "Roboto";
+  font-family: Roboto;
   src:
     /* 1. ВАРИАТИВНЫЙ Roboto (новые системы) */
     local("Roboto Variable"),
@@ -89,7 +89,7 @@
 }
 
 @font-face {
-  font-family: "Roboto";
+  font-family: Roboto;
   src:
     /* 1. Сначала ищем ВАРИАТИВНЫЙ курсив (если есть у пользователя) */
     local("Roboto Variable Italic"),

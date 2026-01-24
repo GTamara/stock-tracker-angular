@@ -20,11 +20,10 @@
   column-fill: balance;
 
   .widget-card {
-    break-inside: avoid-column; // Не разрываем карточки на колонки
     display: inline-block; // Важно!
     width: 100%;
     margin-bottom: 2rem;
-    page-break-inside: avoid; // Для печати!
+    break-inside: avoid; // Для печати!
   }
 }
 

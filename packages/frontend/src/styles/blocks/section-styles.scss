@@ -35,7 +35,7 @@ section .section-bg {
 
   :host-context(.light) & {
     background-blend-mode: lighten;
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgb(255 255 255 / 20%);
   }
 }
 
@@ -44,7 +44,7 @@ mat-card.card-with-shadow,
   border-left: 1px solid var(--mat-sys-primary) !important;
   border-radius: 12px;
   transition: box-shadow 0.4s ease;
-  box-shadow: 0 0px 4px var(--shadow-color);
+  box-shadow: 0 0 4px var(--shadow-color);
 
   &:hover {
     box-shadow:
@@ -60,6 +60,7 @@ mat-card.card-with-shadow,
 .table-section {
   padding: 1rem;
   border-radius: 12px;
+
   // background: radial-gradient(var(--mat-sys-secondary-fixed-dim), transparent);
 
   // background: radial-gradient(var(--mat-sys-secondary-container), transparent);

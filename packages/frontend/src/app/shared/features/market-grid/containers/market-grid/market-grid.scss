@@ -94,6 +94,7 @@
 
 .yield-content {
   @include flex-cell;
+
   font-weight: 700;
 }
 
@@ -120,6 +121,7 @@
 
 .change-content {
   @include flex-cell;
+
   font-weight: 750;
   font-size: 1rem;
 
@@ -192,7 +194,6 @@ label[for]:not([for="uid-select-all"]) {
 }
 
 [for="uid-select-all"] {
-
   mat-icon {
     font-size: 34px;
     width: 34px;

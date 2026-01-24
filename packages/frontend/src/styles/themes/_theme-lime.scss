@@ -7,7 +7,7 @@
 // Note: Color palettes are generated from primary: #e9fc7d, neutral: #6b7280, error: #ff6347
 $_palettes: (
   primary: (
-    0: #000000,
+    0: #000,
     10: #191e00,
     20: #2d3400,
     25: #373f00,
@@ -22,10 +22,10 @@ $_palettes: (
     95: #e8fb7c,
     98: #f6ffbe,
     99: #fcffdc,
-    100: #ffffff,
+    100: #fff,
   ),
   secondary: (
-    0: #000000,
+    0: #000,
     10: #191e00,
     20: #2d3309,
     25: #383f14,
@@ -40,10 +40,10 @@ $_palettes: (
     95: #eef6ba,
     98: #f7ffc2,
     99: #fcffdc,
-    100: #ffffff,
+    100: #fff,
   ),
   tertiary: (
-    0: #000000,
+    0: #000,
     10: #0c2000,
     20: #193800,
     25: #224304,
@@ -58,10 +58,10 @@ $_palettes: (
     95: oklab(94.66499999999999% -0.07649 0.08779),
     98: #efffdb,
     99: #f8ffeb,
-    100: #ffffff,
+    100: #fff,
   ),
   neutral: (
-    0: #000000,
+    0: #000,
     10: #151c27,
     20: #2a313d,
     25: #353c48,
@@ -76,7 +76,7 @@ $_palettes: (
     95: #ebf1ff,
     98: #f9f9ff,
     99: #fdfbff,
-    100: #ffffff,
+    100: #fff,
     4: #070e19,
     6: #0c141f,
     12: #19202b,
@@ -89,7 +89,7 @@ $_palettes: (
     96: #f0f3ff,
   ),
   neutral-variant: (
-    0: #000000,
+    0: #000,
     10: #1b1d0f,
     20: #303222,
     25: #3b3d2d,
@@ -104,10 +104,10 @@ $_palettes: (
     95: #f2f2db,
     98: #fbfbe4,
     99: #fdfee6,
-    100: #ffffff,
+    100: #fff,
   ),
   error: (
-    0: #000000,
+    0: #000,
     10: #3f0400,
     20: #650900,
     25: #7a0d00,
@@ -122,7 +122,7 @@ $_palettes: (
     95: #ffede9,
     98: #fff8f6,
     99: #fffbff,
-    100: #ffffff,
+    100: #fff,
   ),
 );
 

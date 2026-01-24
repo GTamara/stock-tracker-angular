@@ -82,8 +82,6 @@
   ));
 
   @include mat.table-overrides((
-    // background-color: orange,
-    // header-headline-color: red,
     header-headline-font: var(--accent-font-family),
     header-headline-weight: 700,
     row-item-label-text-font: var(--regular-font-family),

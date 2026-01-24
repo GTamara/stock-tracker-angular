@@ -29,7 +29,6 @@ $colors-theme-dark: mat.define-theme((
   --mat-primary-50: #{mat.get-theme-color($colors-theme-light, primary, 50)};
   --mat-primary-60: #{mat.get-theme-color($colors-theme-light, primary, 60)};
   --mat-primary-70: #{mat.get-theme-color($colors-theme-light, primary, 70)};
-
   --mat-secondary-98: #{mat.get-theme-color($colors-theme-light, secondary, 98)};
 
   --section-bg-gradient: radial-gradient(
@@ -48,7 +47,7 @@ $colors-theme-dark: mat.define-theme((
 :root.dark {
   --accent-color: #1d8a8c;
   --mat-tertiary-30: #{mat.get-theme-color($colors-theme-dark, tertiary, 30)};
-  // --accent-light-color: var(--mat-primary-70);
+
   --neutral-variant-color: var(--neutral-variant-95);
   --neutral-color: var(--neutral-95);
   --section-bg-gradient: radial-gradient(
@@ -127,7 +126,6 @@ $colors-theme-dark: mat.define-theme((
 
   --neutral-variant-50: #{mat.get-theme-color($colors-theme-dark, neutral-variant, 50)};
   --neutral-variant-95: #{mat.get-theme-color($colors-theme-dark, neutral-variant, 95)};
-
   --neutral-50: #{mat.get-theme-color($colors-theme-dark, neutral, 50)};
   --neutral-95: #{mat.get-theme-color($colors-theme-dark, neutral, 95)};
 }

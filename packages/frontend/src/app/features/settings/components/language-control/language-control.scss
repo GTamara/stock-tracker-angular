@@ -14,7 +14,7 @@
 
 
 // Адаптивность
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .languages {
     &__btn {
       padding: 6px 8px;
