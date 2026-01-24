@@ -6,36 +6,40 @@
 >
   <mat-card-content class="metric-content">
     @if (m.icon) {
-    <div
-      [class]="metric().color"
-      class="metric-icon"
-    >
-      <mat-icon neutral-color>{{ m.icon }}</mat-icon>
-    </div>
+      <div
+        [class]="metric().color"
+        class="metric-icon"
+      >
+        <mat-icon neutral-color>
+          {{ m.icon }}
+        </mat-icon>
+      </div>
     }
 
     <div class="metric-data">
       <div class="metric-value">
-        {{ m.value }} @if (m.trend) {
-        <mat-icon
-          [class]="m.trend"
-          class="metric-trend-icon"
-        >
-          {{ m.trend === 'up' ? 'arrow_upward' : m.trend === 'down' ? 'arrow_downward' : 'trending_flat' }}
-        </mat-icon>
+        {{ m.value }}
+        @if (m.trend) {
+          <mat-icon
+            [class]="m.trend"
+            class="metric-trend-icon"
+          >
+            {{ m.trend === 'up' ? 'arrow_upward' : m.trend === 'down' ? 'arrow_downward' : 'trending_flat' }}
+          </mat-icon>
         }
       </div>
       <div class="metric-label">{{ m.label }}</div>
       @if (m.hint) {
-      <div class="metric-hint">{{ m.hint }}</div>
-      } @if (m.change !== undefined) {
-      <div
-        class="metric-change"
-        [class.positive]="m.change >= 0"
-        [class.negative]="m.change < 0"
-      >
-        {{m.change | percent:'1.2-2'}}
-      </div>
+        <div class="metric-hint">{{ m.hint }}</div>
+      }
+      @if (m.change !== undefined) {
+        <div
+          class="metric-change"
+          [class.positive]="m.change >= 0"
+          [class.negative]="m.change < 0"
+        >
+          {{ m.change | percent: '1.2-2' }}
+        </div>
       }
     </div>
   </mat-card-content>

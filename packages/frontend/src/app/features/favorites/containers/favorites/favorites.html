@@ -6,28 +6,35 @@
 <h2 class="page-title">Favorites</h2>
 
 @if (isLoading) {
-<app-spinner></app-spinner>
-} @if (error) {
-<pre>{{ error }}</pre>
-} @if (!!data && data.length > 0) { @for (item of data; track $index) { @let marketType = item[0]; @let instruments = item[1]; @if
-(instruments && instruments.length > 0) {
-<section class="table-section section-outline">
-  <app-market-grid
-    [items]="instruments"
-    [marketType]="marketType"
-    [isLoading]="isLoading"
-    [hasDeleteAction]="true"
-    [lastUpdatedTimestamp]="( lastUpdatedTimestamp$ | async ) ?? 0"
-  >
-    <h3 class="category-title">
-      <mat-icon
-        [style.color]="colors[marketType]"
-        class="category-icon"
-      >
-        {{ MARKET_PRESENTATION_ICONS[marketType] }}
-      </mat-icon>
-      {{ titlesMap.get(marketType) }}
-    </h3>
-  </app-market-grid>
-</section>
-} } }
+  <app-spinner></app-spinner>
+}
+@if (error) {
+  <pre>{{ error }}</pre>
+}
+@if (!!data && data.length > 0) {
+  @for (item of data; track $index) {
+    @let marketType = item[0];
+    @let instruments = item[1];
+    @if (instruments && instruments.length > 0) {
+      <section class="table-section section-outline">
+        <app-market-grid
+          [items]="instruments"
+          [marketType]="marketType"
+          [isLoading]="isLoading"
+          [hasDeleteAction]="true"
+          [lastUpdatedTimestamp]="(lastUpdatedTimestamp$ | async) ?? 0"
+        >
+          <h3 class="category-title">
+            <mat-icon
+              [style.color]="colors[marketType]"
+              class="category-icon"
+            >
+              {{ MARKET_PRESENTATION_ICONS[marketType] }}
+            </mat-icon>
+            {{ titlesMap.get(marketType) }}
+          </h3>
+        </app-market-grid>
+      </section>
+    }
+  }
+}

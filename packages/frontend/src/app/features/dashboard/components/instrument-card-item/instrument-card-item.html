@@ -3,12 +3,15 @@
 
 <div class="instrument-item">
   <div class="instrument-info truncate">
-    <span class="symbol">{{ it.symbol }}</span>
+    <span class="symbol">
+      {{ it.symbol }}
+    </span>
     <span
       [matTooltip]="it.name"
       class="name"
-      >{{ it.name }}</span
     >
+      {{ it.name }}
+    </span>
   </div>
 
   <div class="instrument-price">
@@ -16,29 +19,32 @@
       class="price truncate"
       [appPriceAnimate]="it.price"
     >
-      {{ computedData.price }} {{ computedData.unit }}
+      {{ computedData.price }}
+      {{ computedData.unit }}
     </span>
     <div class="changes">
       @if (it.change !== undefined) {
-      <span
-        class="change-absolute truncate"
-        [class.positive]="it.change > 0"
-        [class.negative]="it.change < 0"
-        [appPriceAnimate]="it.change"
-      >
-        <mat-icon class="change-price-sign-icon"> {{ it.change > 0 ? 'arrow_upward' : 'arrow_downward' }} </mat-icon>
-        {{ computedData.change }} {{ computedData.unit }}
-      </span>
-      } @if (it.changePercent !== undefined) {
-      <span
-        class="change-percent truncate"
-        [class.positive]="it.changePercent > 0"
-        [class.negative]="it.changePercent < 0"
-        [appPriceAnimate]="it.changePercent"
-      >
-        (<mat-icon class="change-price-sign-icon"> {{ it.changePercent > 0 ? 'arrow_upward' : 'arrow_downward' }} </mat-icon>
-        {{ computedData.changePercent }}%)
-      </span>
+        <span
+          class="change-absolute truncate"
+          [class.positive]="it.change > 0"
+          [class.negative]="it.change < 0"
+          [appPriceAnimate]="it.change"
+        >
+          <mat-icon class="change-price-sign-icon">{{ it.change > 0 ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+          {{ computedData.change }} {{ computedData.unit }}
+        </span>
+      }
+      @if (it.changePercent !== undefined) {
+        <span
+          class="change-percent truncate"
+          [class.positive]="it.changePercent > 0"
+          [class.negative]="it.changePercent < 0"
+          [appPriceAnimate]="it.changePercent"
+        >
+          (
+          <mat-icon class="change-price-sign-icon">{{ it.changePercent > 0 ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+          {{ computedData.changePercent }}%)
+        </span>
       }
     </div>
   </div>

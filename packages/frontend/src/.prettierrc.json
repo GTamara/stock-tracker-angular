@@ -1,55 +1,29 @@
 {
   "printWidth": 140,
-  "singleQuote": true,
   "singleAttributePerLine": true,
   "trailingComma": "es5",
   "tabWidth": 2,
   "semi": true,
   "useTabs": false,
   "bracketSpacing": true,
-  "bracketSameLine": true,
+  "bracketSameLine": false,
   "arrowParens": "always",
   "htmlWhitespaceSensitivity": "ignore",
   "endOfLine": "auto",
+  "singleQuote": true,
   "overrides": [
     {
       "files": "*.html",
       "options": {
-        "parser": "angular",
-        "printWidth": 140,
-        "singleAttributePerLine": true,
-        "bracketSameLine": true,
-        "singleQuote": false,
-        "trailingComma": "none",
-        "semi": false
-      }
-    },
-    {
-      "files": ["*.ts", "*.js"],
-      "options": {
-        "parser": "typescript",
-        "printWidth": 140,
-        "singleQuote": true,
-        "trailingComma": "es5",
-        "semi": true,
-        "bracketSpacing": true,
-        "arrowParens": "always"
-      }
-    },
-    {
-      "files": ["*.scss", "*.css"],
-      "options": {
-        "parser": "scss",
-        "printWidth": 140,
-        "singleQuote": false,
-        "trailingComma": "none",
-        "semi": true
+        "parser": "angular"
       }
     },
     {
       "files": "*.json",
       "options": {
-        "parser": "json"
+        "parser": "json",
+        "trailingComma": "none",
+        "tabWidth": 2
       }
     }
   ]

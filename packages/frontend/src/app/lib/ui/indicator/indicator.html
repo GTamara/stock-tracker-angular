@@ -1,7 +1,11 @@
 @let status = connectionStatus();
 
-<div class="status-indicator" [matTooltip]="tooltipText()">
-  <div class="lamp"
+<div
+  class="status-indicator"
+  [matTooltip]="tooltipText()"
+>
+  <div
+    class="lamp"
     [style.--size]="size() + 'px'"
     [class.lamp--glow]="status === 'connected'"
     [class.status--connecting]="status === 'connecting'"

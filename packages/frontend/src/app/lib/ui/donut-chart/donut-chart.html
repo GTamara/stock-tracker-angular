@@ -10,35 +10,34 @@
 <div class="chart-container">
   <div class="donut-chart">
     @for (it of symbols || []; track $index; let i = $index) {
-
-    <div
-      class="donut-segment"
-      [style.--segment-start]="startAngles[i]"
-      [style.--segment-end]="endAngles[i]"
-      [style.--segment-color]="colors[i]"
-      [matTooltip]="tooltips[i]"
-    >
-      @if (percents[i] > 6) {
-      <span class="segment-label"> {{percents[i] | number:'1.0-0'}}% </span>
-      }
-    </div>
+      <div
+        class="donut-segment"
+        [style.--segment-start]="startAngles[i]"
+        [style.--segment-end]="endAngles[i]"
+        [style.--segment-color]="colors[i]"
+        [matTooltip]="tooltips[i]"
+      >
+        @if (percents[i] > 6) {
+          <span class="segment-label">{{ percents[i] | number: '1.0-0' }}%</span>
+        }
+      </div>
     }
     <div class="donut-center">
-      <div class="center-value">{{ total | number:'1.0-0' }}%</div>
+      <div class="center-value">{{ total | number: '1.0-0' }}%</div>
       <div class="center-label">Allocated</div>
     </div>
   </div>
 
   <div class="chart-legend">
     @for (it of symbols || []; track $index; let i = $index) {
-    <div class="legend-item">
-      <span
-        class="legend-color"
-        [style.background]="colors[i]"
-      ></span>
-      <span class="legend-symbol">{{ symbols[i] }}</span>
-      <span class="legend-percent">{{percents[i] | number:'1.1-1'}}%</span>
-    </div>
+      <div class="legend-item">
+        <span
+          class="legend-color"
+          [style.background]="colors[i]"
+        ></span>
+        <span class="legend-symbol">{{ symbols[i] }}</span>
+        <span class="legend-percent">{{ percents[i] | number: '1.1-1' }}%</span>
+      </div>
     }
   </div>
 </div>

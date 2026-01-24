@@ -16,21 +16,24 @@
     [displayWith]="displayFn"
     (optionSelected)="onOptionSelected($event)"
   >
-    @for (item of filteredOptions; track $index) { @let category = item[0]; @let categoryOptions = item[1];
+    @for (item of filteredOptions; track $index) {
+      @let category = item[0];
+      @let categoryOptions = item[1];
 
-    <mat-optgroup [label]="category">
-      @for(it of categoryOptions; track $index) {
-      <mat-option [value]="it">
-        <div class="option-content">
-          <span class="symbol">{{it.symbol}}</span> |
-          <span class="name">{{it.name}}</span>
-        </div>
-      </mat-option>
-      }
-    </mat-optgroup>
+      <mat-optgroup [label]="category">
+        @for (it of categoryOptions; track $index) {
+          <mat-option [value]="it">
+            <div class="option-content">
+              <span class="symbol">{{ it.symbol }}</span>
+              |
+              <span class="name">{{ it.name }}</span>
+            </div>
+          </mat-option>
+        }
+      </mat-optgroup>
     }
   </mat-autocomplete>
   @if (hasRequiredError()) {
-  <mat-error> Symbol is required </mat-error>
+    <mat-error>Symbol is required</mat-error>
   }
 </mat-form-field>

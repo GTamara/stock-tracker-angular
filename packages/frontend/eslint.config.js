@@ -44,26 +44,39 @@ module.exports = defineConfig([
       "prefer-regex-literals": "off",
 
       // Другие возможные проблемные правила
-      "@typescript-eslint/no-unused-expressions": "off",
+      "@typescript-eslint/no-unused-expressions": ["error", {
+        "allowShortCircuit": true,
+        "allowTernary": true
+      }],
       "@typescript-eslint/array-type": "off",
       "@typescript-eslint/consistent-indexed-object-style": "off",
 
-      // Если хотите type вместо interface
-      // "@typescript-eslint/consistent-type-definitions": ["error", "type"],
-
       // Дополнительно: настройка предпочтений
-      "prefer-const": "warn", // вместо error, если он слишком агрессивен
-      "@typescript-eslint/no-inferrable-types": "warn",
+      "prefer-const": "error", // вместо error, если он слишком агрессивен
+      "@typescript-eslint/no-inferrable-types": "off",
 
       // ПРАВИЛА ДЛЯ ПУСТЫХ СТРОК:
       "padding-line-between-statements": [
         "error",
-        // Пустая строка перед class, interface, enum, function
+        // Пустая строка ПЕРЕД class, interface, enum, function
         { "blankLine": "always", "prev": "*", "next": ["class", "interface", "enum", "function"] },
-        // Пустая строка после class, interface, enum, function
+
+        // Пустая строка ПОСЛЕ class, interface, enum, function
         { "blankLine": "always", "prev": ["class", "interface", "enum", "function"], "next": "*" },
-        // Пустая строка между свойствами класса
-        { "blankLine": "always", "prev": ["field", "method"], "next": ["field", "method"] }
+
+        // Пустая строка между импортами и кодом
+        { "blankLine": "always", "prev": "import", "next": "*" },
+        { "blankLine": "any", "prev": "import", "next": "import" },
+
+        // Пустая строка между экспортами и кодом
+        { "blankLine": "always", "prev": "export", "next": "*" },
+        { "blankLine": "any", "prev": "export", "next": "export" },
+
+        // Пустая строка между блоками кода
+        { "blankLine": "always", "prev": ["block-like", "multiline-expression"], "next": "*" },
+
+        // НЕ требуется пустая строка в однострочных блоках
+        { "blankLine": "any", "prev": ["case", "default"], "next": "*" }
       ],
 
       "lines-between-class-members": [
@@ -100,12 +113,5 @@ module.exports = defineConfig([
       }],
       "@angular-eslint/template/cyclomatic-complexity": ["error", { maxComplexity: 10 }],
     },
-    languageOptions: {
-      parser: require("@angular-eslint/template-parser"),
-      parserOptions: {
-        ecmaVersion: "latest",
-        sourceType: "module"
-      }
-    }
   }
 ]);

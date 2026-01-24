@@ -9,7 +9,9 @@
         [routerLink]="routerLink()"
         class="card-title"
       >
-        <mat-icon [style.color]="ui.color">{{ ui.icon }}</mat-icon>
+        <mat-icon [style.color]="ui.color">
+          {{ ui.icon }}
+        </mat-icon>
         <app-decorated-link [title]="title() | transloco" />
       </div>
     </mat-card-title>
@@ -17,17 +19,16 @@
       [fields]="filterItems()"
       [sortState]="sortStateSubj.value"
       (changeSort)="sortData($event)"
-    >
-    </app-filter-menu>
+    ></app-filter-menu>
   </mat-card-header>
 
   <mat-card-content>
     @if (isLoading()) {
-    <app-spinner />
+      <app-spinner />
     }
     <div class="always-visible">
       @for (item of data.slice(0, 4); track $index) {
-      <app-instrument-card-item [item]="item" />
+        <app-instrument-card-item [item]="item" />
       }
     </div>
 
@@ -37,7 +38,7 @@
     >
       <div class="expandable-content">
         @for (item of data.slice(4); track $index) {
-        <app-instrument-card-item [item]="item" />
+          <app-instrument-card-item [item]="item" />
         }
       </div>
     </div>

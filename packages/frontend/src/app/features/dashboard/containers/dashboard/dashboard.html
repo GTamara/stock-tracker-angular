@@ -5,14 +5,14 @@
 
 <div class="widgets-grid">
   @for (card of data; track $index) {
-  <app-fin-instrument-card
-    [data]="(card.data | async) ?? []"
-    class="widget-card"
-    [filterItems]="filterItems"
-    [title]="card.title"
-    [marketType]="card.marketType"
-    [isLoading]="isLoading"
-    [routerLink]="card.routerLink"
-  />
+    <app-fin-instrument-card
+      [data]="(card.data | async) ?? []"
+      class="widget-card"
+      [filterItems]="filterItems"
+      [title]="card.title"
+      [marketType]="card.marketType"
+      [isLoading]="isLoading"
+      [routerLink]="card.routerLink"
+    />
   }
 </div>

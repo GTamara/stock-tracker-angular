@@ -6,19 +6,19 @@
   [value]="currentLang"
 >
   @for (lang of completeLanguageList; track $index) {
-  <mat-button-toggle
-    [value]="lang"
-    [attr.aria-current]="currentLang === lang ? 'true' : 'false'"
-    [attr.aria-label]="'Переключить на ' + (lang | languageName)"
-    (change)="switchLanguage($event)"
-  >
-    <div class="language-btn">
-      <img
-        [src]="'images/flags/' + lang + '.png'"
-        role="presentation"
-      />
-      <span>{{ lang.toString().trim() | titlecase }}</span>
-    </div>
-  </mat-button-toggle>
+    <mat-button-toggle
+      [value]="lang"
+      [attr.aria-current]="currentLang === lang ? 'true' : 'false'"
+      [attr.aria-label]="'Переключить на ' + (lang | languageName)"
+      (change)="switchLanguage($event)"
+    >
+      <div class="language-btn">
+        <img
+          [src]="'images/flags/' + lang + '.png'"
+          role="presentation"
+        />
+        <span>{{ lang.toString().trim() | titlecase }}</span>
+      </div>
+    </mat-button-toggle>
   }
 </mat-button-toggle-group>

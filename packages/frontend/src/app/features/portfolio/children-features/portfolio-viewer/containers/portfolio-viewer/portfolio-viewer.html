@@ -8,23 +8,24 @@
         <mat-icon
           class="header__icon"
           secondary-color
-          >donut_large</mat-icon
         >
-        <span class="header__title">{{p?.name || 'My Portfolio'}}</span>
+          donut_large
+        </mat-icon>
+        <span class="header__title">{{ p?.name || 'My Portfolio' }}</span>
       </mat-card-title>
-      <mat-card-subtitle class="header__subtitle"> {{p?.description || 'Investment portfolio'}} </mat-card-subtitle>
+      <mat-card-subtitle class="header__subtitle">{{ p?.description || 'Investment portfolio' }}</mat-card-subtitle>
 
       <div class="meta">
         <mat-chip primary-color>
           <div class="meta__chip">
             <mat-icon>calendar_today</mat-icon>
-            {{(p?.createdAt | date) || 'Just created'}}
+            {{ (p?.createdAt | date) || 'Just created' }}
           </div>
         </mat-chip>
         <mat-chip [class.positive-chip]="performanceClass()">
           <div class="meta__chip">
-            <mat-icon>{{performanceIcon()}}</mat-icon>
-            {{performanceText()}}
+            <mat-icon>{{ performanceIcon() }}</mat-icon>
+            {{ performanceText() }}
           </div>
         </mat-chip>
       </div>
@@ -41,9 +42,9 @@
   </h3>
 
   @if (!isLoading) {
-  <app-viewer-metrics-grid />
+    <app-viewer-metrics-grid />
   } @else {
-  <app-spinner size="large" />
+    <app-spinner size="large" />
   }
 </section>
 
@@ -61,69 +62,69 @@
 <!-- Assets Table -->
 <div class="section-content">
   @if (!isLoading) {
-  <div class="section-header-row">
-    <h3 class="section-title">
-      <mat-icon primary-color>list_alt</mat-icon>
-      Portfolio Assets
-    </h3>
-    <mat-chip primary-color> {{(p?.assets?.length || 0)}} assets </mat-chip>
-  </div>
-  <app-assets-table [assets]="wsAssetsData()" />
+    <div class="section-header-row">
+      <h3 class="section-title">
+        <mat-icon primary-color>list_alt</mat-icon>
+        Portfolio Assets
+      </h3>
+      <mat-chip primary-color>{{ p?.assets?.length || 0 }} assets</mat-chip>
+    </div>
+    <app-assets-table [assets]="wsAssetsData()" />
   } @else {
-  <app-spinner size="large" />
+    <app-spinner size="large" />
   }
 </div>
 
 <!-- Insights Section -->
 @if (p?.assets && (p?.assets || []).length > 0) {
-<section class="section-content section-bg">
-  <h3 class="section-title">
-    <mat-icon secondary-color>insights</mat-icon>
-    Portfolio Insights
-  </h3>
+  <section class="section-content section-bg">
+    <h3 class="section-title">
+      <mat-icon secondary-color>insights</mat-icon>
+      Portfolio Insights
+    </h3>
 
-  <app-insights-grid />
-</section>
+    <app-insights-grid />
+  </section>
 }
 <mat-divider class="divider"></mat-divider>
 
 <!-- Footer Actions -->
 @if (p?.assets && (p?.assets || []).length > 0) {
-<section class="actions">
-  <div class="actions__left">
-    <button
-      matButton="outlined"
-      (click)="exportToCsv()"
-    >
-      <mat-icon>download</mat-icon>
-      {{ 'buttons.exportToCsv' | transloco }}
-    </button>
-    <button
-      matButton="outlined"
-      (click)="sharePortfolio()"
-    >
-      <mat-icon>share</mat-icon>
-      {{ 'buttons.share' | transloco }}
-    </button>
-  </div>
-  <div class="actions__right">
-    <button
-      matButton="outlined"
-      primary-color
-      (click)="onEdit()"
-      class="edit-button"
-    >
-      <mat-icon>edit</mat-icon>
-      {{ 'buttons.editPortfolio' | transloco }}
-    </button>
-    <button
-      matButton="tonal"
-      accent-color
-      (click)="rebalancePortfolio()"
-    >
-      <mat-icon>autorenew</mat-icon>
-      {{ 'buttons.rebalance' | transloco }}
-    </button>
-  </div>
-</section>
+  <section class="actions">
+    <div class="actions__left">
+      <button
+        matButton="outlined"
+        (click)="exportToCsv()"
+      >
+        <mat-icon>download</mat-icon>
+        {{ 'buttons.exportToCsv' | transloco }}
+      </button>
+      <button
+        matButton="outlined"
+        (click)="sharePortfolio()"
+      >
+        <mat-icon>share</mat-icon>
+        {{ 'buttons.share' | transloco }}
+      </button>
+    </div>
+    <div class="actions__right">
+      <button
+        matButton="outlined"
+        primary-color
+        (click)="onEdit()"
+        class="edit-button"
+      >
+        <mat-icon>edit</mat-icon>
+        {{ 'buttons.editPortfolio' | transloco }}
+      </button>
+      <button
+        matButton="tonal"
+        accent-color
+        (click)="rebalancePortfolio()"
+      >
+        <mat-icon>autorenew</mat-icon>
+        {{ 'buttons.rebalance' | transloco }}
+      </button>
+    </div>
+  </section>
 }

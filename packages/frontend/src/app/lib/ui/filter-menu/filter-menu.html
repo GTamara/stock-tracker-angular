@@ -9,9 +9,12 @@
 </button>
 <mat-menu #stocksMenu="matMenu">
   @for (it of items; track $index) {
-    <button mat-menu-item (click)="handleChangeSort(it)">
-    <mat-icon>{{ it.icon }}</mat-icon>
-    <span>{{ it.title | transloco }}</span>
-  </button>
+    <button
+      mat-menu-item
+      (click)="handleChangeSort(it)"
+    >
+      <mat-icon>{{ it.icon }}</mat-icon>
+      <span>{{ it.title | transloco }}</span>
+    </button>
   }
 </mat-menu>

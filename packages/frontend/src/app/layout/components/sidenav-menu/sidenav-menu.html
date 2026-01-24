@@ -1,14 +1,13 @@
 <mat-nav-list class="menu">
   @for (item of menuItems; track $index) {
-
-  <a
-    routerLinkActive="active"
-    [routerLinkActiveOptions]="item.exact ? {exact: true} : {exact: false}"
-    [routerLink]="item.route"
-    class="menu__item"
-  >
-    <mat-icon secondary-color>{{ item.icon }}</mat-icon>
-    <span>{{ item.title | transloco}}</span>
-  </a>
+    <a
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="item.exact ? { exact: true } : { exact: false }"
+      [routerLink]="item.route"
+      class="menu__item"
+    >
+      <mat-icon secondary-color>{{ item.icon }}</mat-icon>
+      <span>{{ item.title | transloco }}</span>
+    </a>
   }
 </mat-nav-list>

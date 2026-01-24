@@ -2,21 +2,33 @@
   {{ title$ | async | transloco }}
 </h2>
 
-@let state = gridState$ | async; @if (state) { @switch (state.type) { @case ('loading') {
-<app-spinner></app-spinner>
-} @case ('error') {
-<div>{{ state.message }}</div>
-} @case ('loaded') { @let category = category$ | async; @if (category) {
-<app-market-grid
-  [items]="state?.data ?? []"
-  [marketType]="category"
-  [isLoading]="false"
-  [lastUpdatedTimestamp]="( lastUpdatedTimestamp$ | async ) ?? 0"
-  [hasFavoritesToggler]="true"
->
-  <app-market-statistics
-    [items]="state.data"
-    [columns]="state.columns"
-  />
-</app-market-grid>
-} } } }
+@let state = gridState$ | async;
+@if (state) {
+  @switch (state.type) {
+    @case ('loading') {
+      <app-spinner></app-spinner>
+    }
+    @case ('error') {
+      <div>
+        {{ state.message }}
+      </div>
+    }
+    @case ('loaded') {
+      @let category = category$ | async;
+      @if (category) {
+        <app-market-grid
+          [items]="state?.data ?? []"
+          [marketType]="category"
+          [isLoading]="false"
+          [lastUpdatedTimestamp]="(lastUpdatedTimestamp$ | async) ?? 0"
+          [hasFavoritesToggler]="true"
+        >
+          <app-market-statistics
+            [items]="state.data"
+            [columns]="state.columns"
+          />
+        </app-market-grid>
+      }
+    }
+  }
+}

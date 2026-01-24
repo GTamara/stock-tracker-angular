@@ -1,21 +1,22 @@
 <div class="header">
   <ng-content />
   @if (items().length > 5) {
-  <mat-form-field
-    subscriptSizing="dynamic"
-    class="search-field"
-  >
-    <mat-label>Поиск</mat-label>
-    <input
-      matInput
-      (keyup)="applyFilter($event)"
-    />
-    <mat-icon
-      primary-color
-      matSuffix
-      >search</mat-icon
+    <mat-form-field
+      subscriptSizing="dynamic"
+      class="search-field"
     >
-  </mat-form-field>
+      <mat-label>Поиск</mat-label>
+      <input
+        matInput
+        (keyup)="applyFilter($event)"
+      />
+      <mat-icon
+        primary-color
+        matSuffix
+      >
+        search
+      </mat-icon>
+    </mat-form-field>
   }
 </div>
 
@@ -88,7 +89,10 @@
         mat-cell
         *matCellDef="let it"
       >
-        <strong class="symbol-text">{{ it.symbol }}</strong>&nbsp;
+        <strong class="symbol-text">
+          {{ it.symbol }}
+        </strong>
+        &nbsp;
       </mat-cell>
     </ng-container>
 
@@ -134,7 +138,9 @@
           [style.color]="getYieldColor(it.yield)"
         >
           <mat-icon primary-color>trending_up</mat-icon>
-          <span class="yield-value">{{ formatYield(it.yield) }}</span>
+          <span class="yield-value">
+            {{ formatYield(it.yield) }}
+          </span>
         </div>
       </mat-cell>
     </ng-container>
@@ -160,8 +166,9 @@
           <span
             [appPriceAnimate]="it.price"
             class="price-value"
-            >{{ formatPrice(it.price) }}</span
           >
+            {{ formatPrice(it.price) }}
+          </span>
           <span class="currency">₽</span>
         </div>
       </mat-cell>
@@ -187,12 +194,15 @@
           class="change-content"
           [style.color]="getChangeColor(it.change)"
         >
-          <mat-icon>{{ getChangeIcon(it.change) }}</mat-icon>
+          <mat-icon>
+            {{ getChangeIcon(it.change) }}
+          </mat-icon>
           <span
             [appPriceAnimate]="it.change"
             class="change-value"
-            >{{ formatChange(it.change) }}%</span
           >
+            {{ formatChange(it.change) }}%
+          </span>
         </div>
       </mat-cell>
     </ng-container>
@@ -245,7 +255,9 @@
           class="change-content"
           [style.color]="getChangeColor(it.changePercent)"
         >
-          <mat-icon>{{ getChangeIcon(it.changePercent) }}</mat-icon>
+          <mat-icon>
+            {{ getChangeIcon(it.changePercent) }}
+          </mat-icon>
           <span [appPriceAnimate]="it.changePercent">{{ formatChange(it.changePercent) }}%</span>
         </div>
       </mat-cell>
@@ -271,7 +283,9 @@
           class="change-content"
           [style.color]="getChangeColor(it.volume)"
         >
-          <mat-icon>{{ getChangeIcon(it.volume) }}</mat-icon>
+          <mat-icon>
+            {{ getChangeIcon(it.volume) }}
+          </mat-icon>
           <span>{{ formatChange(it.volume) }}%</span>
         </div>
       </mat-cell>
@@ -316,38 +330,59 @@
         <div class="actions-content">
           <button
             mat-icon-button
-            [matTooltip]="'marketGrid.buy' | transloco : { symbol: it.symbol }"
+            [matTooltip]="
+              'marketGrid.buy'
+                | transloco
+                  : {
+                      symbol: it.symbol,
+                    }
+            "
             (click)="onBuyClick(it, $event)"
           >
             <mat-icon
               primary-color
               class="action-icon"
-              >shopping_cart</mat-icon
             >
+              shopping_cart
+            </mat-icon>
           </button>
 
           <button
             mat-icon-button
-            [matTooltip]="'marketGrid.moreAbout' | transloco : { symbol: it.symbol }"
+            [matTooltip]="
+              'marketGrid.moreAbout'
+                | transloco
+                  : {
+                      symbol: it.symbol,
+                    }
+            "
           >
             <mat-icon
               neutral-color
               class="action-icon"
-              >info_outlined</mat-icon
             >
+              info_outlined
+            </mat-icon>
           </button>
           @if (hasDeleteAction()) {
-          <button
-            mat-icon-button
-            [matTooltip]="'marketGrid.delete' | transloco : { symbol: it.symbol }"
-            (click)="onDeleteClick(it, $event)"
-          >
-            <mat-icon
-              error-color
-              class="action-icon"
-              >delete_outline</mat-icon
+            <button
+              mat-icon-button
+              [matTooltip]="
+                'marketGrid.delete'
+                  | transloco
+                    : {
+                        symbol: it.symbol,
+                      }
+              "
+              (click)="onDeleteClick(it, $event)"
             >
-          </button>
+              <mat-icon
+                error-color
+                class="action-icon"
+              >
+                delete_outline
+              </mat-icon>
+            </button>
           }
         </div>
       </mat-cell>
@@ -361,7 +396,7 @@
 
     <!-- Строки -->
     <mat-row
-      *matRowDef="let it; columns: displayedColumns();"
+      *matRowDef="let it; columns: displayedColumns()"
       class="row"
       matRipple
       (click)="onRowClick(it)"
@@ -379,5 +414,8 @@
 </div>
 
 <div class="footer-actions">
-  <span class="last-update"> Обновлено: {{ lastUpdatedTimestamp() | date:'dd.MM.yyyy HH:mm:ss' }} </span>
+  <span class="last-update">
+    Обновлено:
+    {{ lastUpdatedTimestamp() | date: 'dd.MM.yyyy HH:mm:ss' }}
+  </span>
 </div>

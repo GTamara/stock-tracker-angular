@@ -40,7 +40,7 @@
         />
         <mat-icon matSuffix>numbers</mat-icon>
         @if (asset.controls.quantity.hasError('min')) {
-        <mat-error>Minimum 1 unit</mat-error>
+          <mat-error>Minimum 1 unit</mat-error>
         }
       </mat-form-field>
 
@@ -57,9 +57,10 @@
         />
         <mat-icon matSuffix>percent</mat-icon>
         @if (asset.controls.targetPercent.hasError('max')) {
-        <mat-error>Cannot exceed 100%</mat-error>
-        } @if (asset.controls.targetPercent.hasError('min')) {
-        <mat-error>Should be more than 0</mat-error>
+          <mat-error>Cannot exceed 100%</mat-error>
+        }
+        @if (asset.controls.targetPercent.hasError('min')) {
+          <mat-error>Should be more than 0</mat-error>
         }
       </mat-form-field>
 
@@ -75,24 +76,29 @@
         />
         <mat-icon matSuffix>currency_ruble</mat-icon>
         @if (asset.controls.purchasePrice.hasError('min')) {
-        <mat-error>Should be more than 0</mat-error>
+          <mat-error>Should be more than 0</mat-error>
         }
       </mat-form-field>
     </div>
 
     <!-- Валидационные ошибки для ассета -->
     @if (hasErrors()) {
-    <div class="asset-errors">
-      @if (asset.get('targetPercent')?.hasError('min')) {
-      <mat-error>Allocation must be positive</mat-error>
-      } @if (asset.get('symbol')?.hasError('symbolNotFound')) {
-      <mat-error>Instrument not found</mat-error>
-      }
-    </div>
-    } @let category = humanReadableCategory(); @if (category) {
-    <mat-chip-set class="asset-info">
-      <mat-chip tertiary-color><span class="category-name">{{ category }}</span></mat-chip>
-    </mat-chip-set>
+      <div class="asset-errors">
+        @if (asset.get('targetPercent')?.hasError('min')) {
+          <mat-error>Allocation must be positive</mat-error>
+        }
+        @if (asset.get('symbol')?.hasError('symbolNotFound')) {
+          <mat-error>Instrument not found</mat-error>
+        }
+      </div>
+    }
+    @let category = humanReadableCategory();
+    @if (category) {
+      <mat-chip-set class="asset-info">
+        <mat-chip tertiary-color>
+          <span class="category-name">{{ category }}</span>
+        </mat-chip>
+      </mat-chip-set>
     }
   </mat-card-content>
 </mat-card>
