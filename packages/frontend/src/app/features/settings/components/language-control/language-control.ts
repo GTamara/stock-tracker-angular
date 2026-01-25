@@ -4,7 +4,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { TitleCasePipe } from '@angular/common';
 import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 import { AVAILABLE_LANGUAGES, Language } from '../../../../transloco/transloco-types';
-import { LanguageNamePipe } from '@lib/pipes/language-name/language-name-pipe';
 import { LanguageService } from '@core/services/language/language';
 
 @Component({
@@ -15,7 +14,6 @@ import { LanguageService } from '@core/services/language/language';
     MatButtonToggleModule,
 
     TitleCasePipe,
-    LanguageNamePipe,
   ],
   templateUrl: './language-control.html',
   styleUrl: './language-control.scss',

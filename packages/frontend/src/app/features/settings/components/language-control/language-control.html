@@ -9,7 +9,7 @@
     <mat-button-toggle
       [value]="lang"
       [attr.aria-current]="currentLang === lang ? 'true' : 'false'"
-      [attr.aria-label]="'Переключить на ' + (lang | languageName)"
+      [attr.aria-label]="'Переключить на ' + lang"
       (change)="switchLanguage($event)"
     >
       <div class="language-btn">

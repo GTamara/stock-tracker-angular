@@ -177,9 +177,6 @@ export class PortfoloViewerDataService {
 
     if (changePercent > maxChangePercent) {
       maxChangePercent = changePercent;
-      const currentPrice = wsAsset.price || 0;
-      const quantity = asset.quantity || 0;
-
       bestAsset = {
         instrument: {
           ...asset.instrument,

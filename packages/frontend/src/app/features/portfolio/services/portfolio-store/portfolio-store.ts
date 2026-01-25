@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { ComponentStore } from '@ngrx/component-store';
 import { FormPortfolio, Portfolio, StaticAsset } from '../../types/types';
-import { PortfolioApiService, AssetsBackendModel } from '../portfolio-api/portfolio-api';
+import { PortfolioApiService } from '../portfolio-api/portfolio-api';
 import { catchError, EMPTY, Observable, of, startWith, switchMap, tap, withLatestFrom } from 'rxjs';
 import { Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -144,14 +144,11 @@ export class PortfolioStoreService extends ComponentStore<PortfolioState> {
       }),
       withLatestFrom(this.optionalAssets$),
       tap(([_, assets]) => {
-
         if (assets && assets.length > 0) {
           // Создаем Map для передачи в subscribeSymbols
           const symbolsMap = this.convertAssetToMap(assets);
           // Создаем Observable, который эмитит Map один раз
           const symbols$ = of(symbolsMap);
-
-
           // Вызываем subscribeSymbols, который принимает Observable
           this.priceWSService.subscribeSymbols(symbols$);
         }

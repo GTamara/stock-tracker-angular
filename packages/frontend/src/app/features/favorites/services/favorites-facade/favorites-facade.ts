@@ -7,8 +7,10 @@ import { convertObjectToMap } from '@lib/utils/helper-functions/convert-object-t
 import { ComponentStore } from '@ngrx/component-store';
 import { FavoritesApiService } from '@shared/features/market-grid/services/favorites-api/favorites-api';
 import { Observable, switchMap, tap } from 'rxjs';
+
+type State = Record<string, never>;
 @Injectable()
-export class FavoritesFacadeService extends ComponentStore<{}> {
+export class FavoritesFacadeService extends ComponentStore<State> {
 
   private readonly priceSocketService = inject(PriceWebSocketService);
   private readonly favoritesApiService = inject(FavoritesApiService);
@@ -21,34 +23,12 @@ export class FavoritesFacadeService extends ComponentStore<{}> {
 
   private readonly subscribeSymbolsWhenConnected = this.effect(() => {
     return this.priceSocketService.connectionReady$.pipe(
-      tap(() => console.log('Connection is ready, resubscribing...')),
       switchMap(() => this.favoritesApiService.getFavoriteSymbols()),
       tap(symbols => {
         this.priceSocketService.subscribeSymbols(this.convertToMap(symbols));
       }),
     )
-  })
-
-  // readonly connectAndSubscribe = this.effect((trigger$: Observable<void>) => trigger$.pipe(
-  //   tap(() => this.priceSocketService.connect()),
-  //   switchMap(() =>
-  //     this.priceSocketService.isConnectionReady$.pipe(
-  //       filter(ready => ready === true),
-  //       // take(1),
-  //       switchMap(() => {
-  //         console.log('getFavorites');
-  //         return this.favoritesApiService.getFavoriteSymbols();
-  //       }),
-  //       tap((symbols) => {
-  //         console.log('getFavorites', symbols);
-  //         const symbilsMap = this.convrtToMap(symbols);
-  //         this.priceSocketService.subscribeSymbols(
-  //         this.convrtToMap(symbols)
-  //         );
-  //       }),
-  //     )
-  //   ),
-  // ));
+  });
 
   connect() {
     this.priceSocketService.connect();

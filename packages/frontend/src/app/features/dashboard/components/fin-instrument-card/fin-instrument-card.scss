@@ -34,6 +34,7 @@
 }
 
 // Для темной темы
+
 :host-context(.dark) {
   mat-card-header mat-icon {
     &[data-index="0"] {
@@ -67,6 +68,7 @@
 }
 
 /* Контейнер для скрываемых элементов */
+
 .expandable-section {
   display: grid;
   grid-template-rows: 0fr;
@@ -77,6 +79,7 @@
 }
 
 /* Когда раскрыто */
+
 .expandable-section.expanded {
   grid-template-rows: 1fr;
 
@@ -84,6 +87,7 @@
 }
 
 /* Внутренний контент скрываемой части */
+
 .expandable-content {
   min-height: 0;
 

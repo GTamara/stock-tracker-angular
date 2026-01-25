@@ -93,10 +93,10 @@ export class PriceWebSocketService extends ComponentStore<State> {
 
   readonly transportConnectionState$: Observable<WSConnectionState>
     = this.wsStateService.createTransportConnectionStatus(
-    this.openConnectionSubj,
-    this.closeConnectionSubj,
-    this.config.url
-  );
+      this.openConnectionSubj,
+      this.closeConnectionSubj,
+      this.config.url
+    );
 
   firstMessage = true;
 
@@ -182,7 +182,6 @@ export class PriceWebSocketService extends ComponentStore<State> {
       filter(() => isConnected(this.priceSocketSubject)),
       retry(1),
       tap(symbols => {
-        console.log('🚀 Sending subscription:', symbols);
         this.priceSocketSubject?.next({
           type: EMessageType.SUBSCRIBE_SYMBOLS,
           payload: {
@@ -203,7 +202,6 @@ export class PriceWebSocketService extends ComponentStore<State> {
     return symbols$.pipe(
       filter(() => isConnected(this.priceSocketSubject)),
       tap(symbols => {
-        console.log('🚀 Sending subscription:', symbols);
         this.priceSocketSubject?.next({
           type: EMessageType.UNSUBSCRIBE_SYMBOLS,
           payload: {
@@ -224,7 +222,6 @@ export class PriceWebSocketService extends ComponentStore<State> {
     return categiries$.pipe(
       filter(() => isConnected(this.priceSocketSubject)),
       tap((categories: EMarkets[]) => {
-        console.log('🚀 Sending subscription:', categories);
         this.priceSocketSubject?.next({
           type: EMessageType.SUBSCRIBE_CATEGORIES,
           payload: {
@@ -304,7 +301,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
         // console.log('SUBSCRIBED_SYMBOLS:', message.payload);
         break;
 
-      case EMessageType.PRICE_UPDATE:
+      case EMessageType.PRICE_UPDATE: {
         if (this.firstMessage) {
           this.patchState({
             isWSLoading: false,
@@ -325,6 +322,8 @@ export class PriceWebSocketService extends ComponentStore<State> {
           };
         });
         break;
+      }
+
       case EMessageType.ERROR:
         this.toastService.showError(message.error ?? 'WebSocket connection error');
         console.error('💥 ERROR msg type', message.error);
@@ -340,7 +339,7 @@ export class PriceWebSocketService extends ComponentStore<State> {
     }
   }
 
-  handleError(error: any): Observable<never> {
+  handleError(error: Error): Observable<never> {
     console.error(error);
     this.toastService.showError('WebSocket connection error');
     return EMPTY;

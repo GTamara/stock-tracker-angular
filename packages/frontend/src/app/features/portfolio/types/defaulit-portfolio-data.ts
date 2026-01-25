@@ -14,9 +14,13 @@ export const getPortfolioData = (): Portfolio => {
   if (savedDraft) {
     try {
       return JSON.parse(savedDraft);
-    } catch (e: any) {
+    } catch (e: unknown) {
       localStorage.removeItem('portfolio_draft');
-      console.error(e.message);
+      if (e instanceof Error) {
+        console.error(e.message);
+      } else {
+        console.error('Unknown error occurred');
+      }
     }
   }
   return DEFAULT_PORTFOLIO;

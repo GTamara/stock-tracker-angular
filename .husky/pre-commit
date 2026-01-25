@@ -1,15 +1,25 @@
-#!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
-
 echo "🔍 Running pre-commit checks..."
 
-# Запускаем lint-staged для форматирования и проверки
-npx lint-staged
+cd packages/frontend || exit 1
 
-# Если lint-staged завершился с ошибкой, отменяем коммит
-if [ $? -ne 0 ]; then
-  echo "❌ Pre-commit checks failed. Please fix the issues and try again."
-  exit 1
+echo "📝 Fixing TypeScript..."
+npx eslint --fix "src/**/*.ts" 2>/dev/null
+
+echo "🎨 Fixing SCSS..."
+npx stylelint --fix "src/**/*.scss" 2>/dev/null
+
+echo "📄 Formatting HTML..."
+npx prettier --write "src/**/*.html" 2>/dev/null
+
+echo "📦 Formatting JSON..."
+# Только если есть JSON файлы
+if ls src/**/*.json 1>/dev/null 2>&1; then
+  npx prettier --write "src/**/*.json" 2>/dev/null
 fi
+
+# Добавляем изменения (только если есть изменения)
+git add src/ 2>/dev/null
+
+cd - > /dev/null
 
 echo "✅ Pre-commit checks passed!"

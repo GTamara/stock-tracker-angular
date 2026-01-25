@@ -11,7 +11,6 @@ import { ThemeService } from '@core/services/theme/theme';
     MatSlideToggleModule,
   ],
   templateUrl: './theme-toggler.html',
-  styleUrl: './theme-toggler.scss',
 })
 export class ThemeTogglerComponent {
 
@@ -20,7 +19,6 @@ export class ThemeTogglerComponent {
   isDarkTheme = this.themeService.isDarkTheme;
 
   handleChange(evt: MatSlideToggleChange): void {
-    console.log('evt', evt)
     const theme = evt.checked ? 'dark' : 'light';
     this.themeService.setTheme(theme);
     this.themeService.setThemeClass(this.currentTheme());

@@ -19,10 +19,6 @@ export const PORTFOLIO_ROUTES: Routes = [
       PriceWebSocketService,
       PortfolioApiService,
       PortfolioStoreService,
-      {
-        provide: 'DEBUG',
-        useValue: () => console.log('🟡 PARENT ROUTE PROVIDERS INIT')
-      }
     ],
 
     children: [

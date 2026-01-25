@@ -17,7 +17,6 @@ export class FavoritesApiService {
   }
 
   addSymbolToFavorite(category: EMarkets, symbol: string): Observable<void> {
-    console.log('setSymbolFavorite', category, symbol);
     return this.httpClient.post<void>(
       '/api/favorites',
       { category, symbol },

@@ -39,26 +39,6 @@ export function createTransportConnectionStatus(
   );
 }
 
-// export function createIsConnectionReady<T extends { type: EMessageType }>(
-//   messages$: Observable<T>,
-//   closeObserver: Subject<CloseEvent>
-// ): Observable<boolean> {
-//   return merge(
-//     messages$.pipe(
-//       tap(msg => console.log('TAP', msg)),
-//       filter(msg => msg.type === EMessageType.CONNECTED),
-//       map(() => true),
-//       distinctUntilChanged(),
-//     ),
-//     closeObserver.pipe(
-//       map(() => false),
-//       distinctUntilChanged(),
-//     ),
-//   ).pipe(
-//     tap(x => console.log('isConnectionReady', x)),
-//   );
-// }
-
 function getStatusFromCode(code: number): WSConnectionState['status'] {
   if (code === 1000) return 'disconnected';
   if (code === 1006) return 'error';

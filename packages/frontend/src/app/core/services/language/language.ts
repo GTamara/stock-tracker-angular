@@ -15,7 +15,8 @@ export class LanguageService {
   readonly currentLanguage: Signal<Language | null> = this._currentLanguage.asReadonly();
 
   constructor() {
-    const setAppLanguage = effect(() => {
+    /* setup language effect */
+    effect(() => {
       const currentLang = this._currentLanguage();
       if (currentLang) {
         this.transloco.setActiveLang(currentLang);
@@ -42,7 +43,6 @@ export class LanguageService {
 
   getActiveLang () {
     const activeLang = this.transloco.getActiveLang();
-    console.log('activeLang', activeLang);
     if (isLanguageType(activeLang)) {
       return activeLang;
     }

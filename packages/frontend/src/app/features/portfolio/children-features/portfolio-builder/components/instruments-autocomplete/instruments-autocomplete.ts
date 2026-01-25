@@ -8,6 +8,7 @@ import { map, startWith } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
 import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
 import { InstrumentAutocompleteItem, InstrumentsByCategories } from '../../services/all-instruments-api/types';
+import { EMarkets } from '@core/models/financial-instrument';
 
 @Component({
   selector: 'app-instruments-autocomplete',
@@ -36,7 +37,7 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
 
   private readonly dataService = inject(AllInstrumentsDataService);
 
-  readonly internalControl = new FormControl<InstrumentAutocompleteItem | null>(
+  readonly internalControl = new FormControl<InstrumentAutocompleteItem | string | null>(
     null,
     { validators: [Validators.required] }
   );
@@ -94,13 +95,35 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
     this.onChange(instrument); // Отправляем объект родителю
   }
 
-  onInput(event: any): void {
-    const inputValue = event.target.value;
-    this.internalControl.setValue(inputValue);
+  onInput(event: Event): void {
+    console.log('Input:', event)
+    const inputEvent = event as InputEvent;
+    const target = inputEvent.target as HTMLInputElement;
+    const inputValue = target.value;
+    const foundInstrument = this.findInstrumentByInput(inputValue);
+    this.internalControl.setValue(foundInstrument);
 
     if (!inputValue.trim()) {
       this.onChange(null);
     }
+  }
+
+
+  private findInstrumentByInput(inputValue: string): InstrumentAutocompleteItem | null {
+    if (!inputValue.trim()) return null;
+
+    // Ищем инструмент по символу или имени
+    const allData = this.allSourceData();
+    for (const category in allData) {
+      const instrument = allData[category as EMarkets].find(
+        item => item.symbol.toLowerCase() === inputValue.toLowerCase().trim() ||
+          item.name.toLowerCase() === inputValue.toLowerCase().trim()
+      );
+      if (instrument) {
+        return { ...instrument, category: category as EMarkets };
+      }
+    }
+    return null;
   }
 
   displayFn(instrument: InstrumentAutocompleteItem): string {
@@ -114,18 +137,18 @@ export class InstrumentsAutocompleteComponent implements ControlValueAccessor {
   }
 
   // Для связи с родительской формой
-  private onChange = (value: InstrumentAutocompleteItem | null) => { };
-  onTouched = () => {};
+  private onChange = (_: InstrumentAutocompleteItem | null) => { };
+  onTouched = () => { };
 
   writeValue(value: InstrumentAutocompleteItem): void {
     this.internalControl.setValue(value, { emitEvent: false });
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: InstrumentAutocompleteItem | null) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 

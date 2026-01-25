@@ -1,4 +1,4 @@
-import { inject, Injectable, effect, computed, Signal, WritableSignal, signal } from '@angular/core';
+import { inject, Injectable, effect, computed, WritableSignal, signal } from '@angular/core';
 import { PortfolioFormFactory } from '../portfolio-form-factory/portfolio-form-factory';
 import { PortfolioStoreService } from '../../../../services/portfolio-store/portfolio-store';
 import { FormPortfolio, Portfolio, StaticAsset } from '../../../../types/types';
@@ -6,8 +6,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { getPortfolioData } from '../../../../types/defaulit-portfolio-data';
 import { distinctUntilChanged, startWith, tap } from 'rxjs';
 import { EMarkets } from '@core/models/financial-instrument';
-import { FormGroup } from '@angular/forms';
-import { AssetFormGroup, AssetViewModel, PortfolioBuilderForm } from '../../types/asset-view-model';
+import { AssetViewModel, PortfolioBuilderForm } from '../../types/asset-view-model';
 
 @Injectable()
 export class PortfolioBuilderDataService {
@@ -46,12 +45,7 @@ export class PortfolioBuilderDataService {
   );
 
   readonly portfolioFormChanges = toSignal(this.portfolioFormChanges$, { initialValue: null });
-
-  // private readonly storedAssets: Signal<StaticAsset[]> = this.portfolioStore.storedAssets;
-  // readonly hasPortfolio: Signal<boolean> = this.portfolioStore.hasPortfolio;
-
   readonly assetsFormChanges = computed(() => this.portfolioFormChanges()?.assets ?? []);
-
   readonly isFormLoaded = computed<boolean>(() => !!this.portfolioSource());
 
   getAssetCategory(i: number): EMarkets | undefined {

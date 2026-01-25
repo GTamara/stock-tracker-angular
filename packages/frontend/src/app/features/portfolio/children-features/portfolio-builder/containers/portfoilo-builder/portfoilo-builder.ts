@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, ChangeDetectionStrategy, Signal, computed, OnInit } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, Signal } from '@angular/core';
 import { FormArray, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatCardModule } from '@angular/material/card';
@@ -13,7 +13,7 @@ import { PortfolioSummaryComponent } from '../../components/portfolio-summary/po
 import { AssetItemComponent } from '../../components/asset-item/asset-item';
 import { PortfolioBuilderDataService } from '../../services/portfolio-builder-data/portfolio-builder-data';
 import { TranslocoPipe } from '@ngneat/transloco';
-import { FormPortfolio, InstrumentRef, Portfolio, StaticAsset } from '../../../../types/types';
+import { FormPortfolio, StaticAsset } from '../../../../types/types';
 import { MatDividerModule } from '@angular/material/divider';
 import { AllInstrumentsApiService } from '../../services/all-instruments-api/all-instruments-api';
 import { AllInstrumentsDataService } from '../../services/all-instruments-data/all-instruments-data';
@@ -22,12 +22,12 @@ import { EMarkets } from '@core/models/financial-instrument';
 import { AssetFormGroup, AssetViewModel, PortfolioBuilderForm } from '../../types/asset-view-model';
 import { DEFAULT_PORTFOLIO } from '@features/portfolio/types/defaulit-portfolio-data';
 
-type FormAsset = Partial<{
-  instrument: InstrumentRef | null;
-  quantity: number;
-  targetPercent: number;
-  purchasePrice: number;
-}>
+// type FormAsset = Partial<{
+//   instrument: InstrumentRef | null;
+//   quantity: number;
+//   targetPercent: number;
+//   purchasePrice: number;
+// }>
 @Component({
   selector: 'app-portfolio-builder',
   imports: [
@@ -60,7 +60,7 @@ type FormAsset = Partial<{
   styleUrl: './portfoilo-builder.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PortfolioBuilderComponent implements OnInit {
+export class PortfolioBuilderComponent {
 
   private readonly dataService = inject(PortfolioBuilderDataService);
 
@@ -143,7 +143,4 @@ export class PortfolioBuilderComponent implements OnInit {
     return assetGroup.controls?.instrument.value?.symbol + index;
   }
 
-  ngOnInit(): void {
-
-  }
 }

@@ -98,7 +98,6 @@ export class DonutChartComponent {
   }
 
   getSegmentTooltip(symbol: string, targetPercent: number): string {
-    console.log('symbol', symbol, targetPercent);
     return `${symbol}: ${targetPercent}% of portfolio`;
   }
 }

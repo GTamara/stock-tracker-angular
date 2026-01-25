@@ -152,6 +152,7 @@
 }
 
 /* Стили для отзывчивого дизайна */
+
 :host {
   display: block;
   position: relative;
@@ -159,7 +160,7 @@
   container-name: host-container;
 }
 
-@container host-container (width <=1200px) {
+@container host-container (width <= 1200px) {
   .grid-container {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto;
@@ -171,7 +172,7 @@
   }
 }
 
-@container host-container (width <=700px) {
+@container host-container (width <= 700px) {
   .grid-container {
     display: flex;
     flex-direction: column;

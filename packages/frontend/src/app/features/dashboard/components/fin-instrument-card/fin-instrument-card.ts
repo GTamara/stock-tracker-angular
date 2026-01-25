@@ -34,7 +34,7 @@ import { MARKET_PRESENTATION_ICONS } from '@shared/constants/market-presentation
     MatIconModule,
     MatMenuModule,
     MatButtonModule,
-],
+  ],
   templateUrl: './fin-instrument-card.html',
   styleUrls: [
     './fin-instrument-card.scss',
@@ -77,34 +77,29 @@ export class FinInstrumentCard {
     toObservable(this.data),
     this.sortStateSubj,
   ]).pipe(
-    map(([data, sortState]) => this.sortData(sortState)),
+    map(([_, sortState]) => this.sortData(sortState)),
   );
 
   onSortChange(sort: SortState) {
     this.sortStateSubj.next(sort);
   }
 
-  // Сортировка данных
   sortData(sort: SortState): Instrument[] {
     const data = [...this.data()];
-    const code = sort.field.code;
+    const code = sort.field.code as keyof Instrument;
+    const dir = sort.direction === 'asc' ? 1 : -1;
+
     data.sort((a, b) => {
-      let aValue: any = a[code];
-      let bValue: any = b[code];
+      const aValue = a[code];
+      const bValue = b[code];
 
-      if (code === 'symbol') {
-        aValue = aValue.toUpperCase();
-        bValue = bValue.toUpperCase();
-      }
+      if (aValue === undefined && bValue === undefined) return 0;
+      if (aValue === undefined) return 1;
+      if (bValue === undefined) return -1;
 
-      if (aValue < bValue) {
-        return sort.direction === 'asc' ? -1 : 1;
-      }
-      if (aValue > bValue) {
-        return sort.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
+      return (aValue < bValue ? -1 : aValue > bValue ? 1 : 0) * dir;
     });
+
     return data;
   }
 

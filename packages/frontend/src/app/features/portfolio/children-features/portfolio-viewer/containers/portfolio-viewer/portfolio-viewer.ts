@@ -56,11 +56,13 @@ export class PortfolioViewerComponent {
 
   protected readonly portfolioSource: Signal<Portfolio | null>
     = this.dataService.portfolioSource;
+
   protected readonly hasPortfolio: Signal<boolean> = this.dataService.hasPortfolio;
   protected readonly assets: Signal<StaticAsset[]> = this.dataService.storedAssets;
   protected readonly totalValue: Signal<number> = this.dataService.totalValue;
   protected readonly dailyChange: Signal<{ rubles: number; percent: number }>
     = this.dataService.dailyChange;
+
   protected readonly wsAssetsData: Signal<LiveAsset[] | undefined> = this.dataService.wsAssetsData;
   protected readonly isWSLoading$: Observable<boolean> = this.dataService.isWSLoading$;
 

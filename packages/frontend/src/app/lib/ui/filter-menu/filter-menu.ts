@@ -15,7 +15,6 @@ import { TranslocoPipe } from '@ngneat/transloco';
     MatMenuModule,
   ],
   templateUrl: './filter-menu.html',
-  styleUrl: './filter-menu.scss',
 })
 export class FilterMenuComponent {
 

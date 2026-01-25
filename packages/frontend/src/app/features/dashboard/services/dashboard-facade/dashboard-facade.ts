@@ -3,8 +3,9 @@ import { Observable, switchMap, tap } from 'rxjs';
 import { ComponentStore } from '@ngrx/component-store';
 import { PriceWebSocketService } from '@core/services/websocket/price-websocket';
 
+type State = Record<string, never>;
 @Injectable()
-export class DashboardFacadeService extends ComponentStore<{}> {
+export class DashboardFacadeService extends ComponentStore<State> {
 
   private readonly priceWSService = inject(PriceWebSocketService);
 

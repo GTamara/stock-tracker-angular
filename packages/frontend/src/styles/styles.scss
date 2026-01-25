@@ -1,4 +1,3 @@
-// @use '@angular/material' as mat;
 @use './colors' as *;
 @use './mixins' as *;
 @use './fonts' as *;
@@ -6,6 +5,7 @@
 @use './blocks/section-styles.scss' as *;
 
 // светлая тема
+
 :root,
 :root.light {
   --toolbar-gradient: var(--toolbar-gradient-light);
@@ -16,6 +16,7 @@
 }
 
 // тёмная тема
+
 :root.dark {
   --toolbar-gradient: var(--toolbar-gradient-dark);
   --stock-up: var(--stock-up-dark);

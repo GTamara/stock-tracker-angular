@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, Signal } from '@angular/core';
+import { Component, inject, OnInit, Signal } from '@angular/core';
 import { FavoritesFacadeService } from '../../services/favorites-facade/favorites-facade';
 import { AsyncPipe } from '@angular/common';
 import { map } from 'rxjs';
@@ -46,6 +46,7 @@ export class FavoritesTabComponent implements OnInit {
         ];
       })),
   );
+
   readonly isLoading$ = this.facadeService.isLoading$;
   readonly error$ = this.facadeService.error$;
   readonly lastUpdatedTimestamp$ = this.facadeService.lastUpdatedTimestamp$;

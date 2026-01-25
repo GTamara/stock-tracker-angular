@@ -1,6 +1,6 @@
 import { Component, computed, input, InputSignal, OnInit, output } from '@angular/core';
 import { MatChipsModule } from '@angular/material/chips';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { MatError, MatFormFieldModule } from '@angular/material/form-field';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -50,10 +50,6 @@ export class AssetItemComponent implements OnInit {
   })
 
   ngOnInit() {
-    console.log('AssetItemComponent initialized');
-    console.log('assetGroup:', this.assetGroup());
-    console.log('Is FormGroup?', this.assetGroup() instanceof FormGroup);
-
     if (!this.assetGroup()) {
       console.error('assetGroup is undefined!');
     }

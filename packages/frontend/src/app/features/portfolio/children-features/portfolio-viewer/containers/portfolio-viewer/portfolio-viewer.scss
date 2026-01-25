@@ -76,6 +76,7 @@
 }
 
 // Actions
+
 .actions {
   display: flex;
   align-items: center;
@@ -107,6 +108,7 @@
 }
 
 /* Стили для отзывчивого дизайна */
+
 :host {
   // display: block;
   // position: relative;
@@ -114,7 +116,7 @@
   container-name: host-container;
 }
 
-@container host-container (width <=600px) {
+@container host-container (width <= 600px) {
   .actions {
     flex-direction: column;
 

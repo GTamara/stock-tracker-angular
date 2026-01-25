@@ -20,7 +20,6 @@ import { FavoritesStoreService } from '../../services/favorites-store/favorites-
 import { EMarkets, FinancialInstrumentKey, Instrument } from '@core/models/financial-instrument';
 import { PriceAnimateDirective } from '@lib/directives/price-animate/price-animate';
 import { TranslocoPipe } from '@ngneat/transloco';
-import { MARKET_PRESENTATION_ICONS } from '@shared/constants/market-presentation-ui-constants';
 
 type DisplayedColumns = FinancialInstrumentKey | 'select' | 'actions';
 
@@ -112,9 +111,7 @@ export class MarketGridComponent implements AfterViewInit, OnChanges {
     });
   }
 
-  onRowClick(item: Instrument): void {
-    // console.log('Selected item:', item);
-  }
+  onRowClick(_: Instrument): void {}
 
   onBuyClick(item: Instrument, event: Event): void {
     event.stopPropagation();
@@ -133,7 +130,6 @@ export class MarketGridComponent implements AfterViewInit, OnChanges {
       this.selectedRows.set(new Set(this.items().map(item => item.symbol)));
       this.favoritesStoreService.addCategoryToFavorites(this.marketType());
     }
-    console.log('toggleAllRows .selectedRows', this.selectedRows());
   }
 
   toggleRowSelection(event: Event, row: Instrument) {

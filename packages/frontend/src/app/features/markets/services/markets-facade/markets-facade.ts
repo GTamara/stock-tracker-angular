@@ -7,8 +7,10 @@ import { ComponentStore } from '@ngrx/component-store';
 import { CATEGORY_URL_PARAMETER } from '@routing/constants';
 import { EMarkets } from '@core/models/financial-instrument';
 
+type State = Record<string, never>;
+
 @Injectable()
-export class MarketsFacadeService extends ComponentStore<{}> {
+export class MarketsFacadeService extends ComponentStore<State> {
 
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router)
@@ -45,7 +47,7 @@ export class MarketsFacadeService extends ComponentStore<{}> {
         map(params => params.get(CATEGORY_URL_PARAMETER)),
         filter(tab => tab !== null),
         filter(isTabTypeGuard),
-        tap(tab => this.socketService.unsubscribeAllCategories()),
+        tap(() => this.socketService.unsubscribeAllCategories()),
         catchError(error => {
           console.error('Navigation handling error:', error);
           return EMPTY;

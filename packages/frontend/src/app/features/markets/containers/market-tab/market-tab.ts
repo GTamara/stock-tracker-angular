@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { ETabTypes } from '../../types';
 import { ActivatedRoute } from '@angular/router';
-import { catchError, combineLatest, EMPTY, map, Observable, tap } from 'rxjs';
+import { catchError, combineLatest, EMPTY, map, Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { MarketsFacadeService } from '../../services/markets-facade/markets-facade';
 import { MarketStatisticsComponent } from '../../components/market-statistics/market-statistics';
@@ -40,8 +40,10 @@ export class MarketTabComponent {
 
   readonly data$: Observable<Instrument[] | undefined>
     = this.facadeService.data$;
+
   readonly lastUpdatedTimestamp$: Observable<number | undefined>
     = this.facadeService.lastUpdatedTimestamp$;
+
   readonly category$: Observable<EMarkets>
     = this.facadeService.category$;
 

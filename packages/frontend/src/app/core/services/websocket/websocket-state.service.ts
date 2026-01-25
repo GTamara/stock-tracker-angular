@@ -15,7 +15,6 @@ export class WebSocketStateService {
   wsConnectionState$ = this.wsConnectionState.asObservable();
 
   updateState(state: WSConnectionState) {
-    console.log('updateState', state);
     this.wsConnectionState.next(state);
   }
 

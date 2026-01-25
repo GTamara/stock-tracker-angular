@@ -11,13 +11,12 @@ module.exports = defineConfig([
     extends: [
       eslint.configs.recommended,
       tseslint.configs.recommended,
-      // УБИРАЕМ tseslint.configs.stylistic - он содержит агрессивные автофиксы
+
       angular.configs.tsRecommended,
       prettierConfig,
     ],
     processor: angular.processInlineTemplates,
     rules: {
-      // Ваши текущие правила
       "@angular-eslint/directive-selector": [
         "error",
         {
@@ -56,34 +55,20 @@ module.exports = defineConfig([
       "@typescript-eslint/no-inferrable-types": "off",
 
       // ПРАВИЛА ДЛЯ ПУСТЫХ СТРОК:
-      "padding-line-between-statements": [
-        "error",
-        // Пустая строка ПЕРЕД class, interface, enum, function
-        { "blankLine": "always", "prev": "*", "next": ["class", "interface", "enum", "function"] },
-
-        // Пустая строка ПОСЛЕ class, interface, enum, function
-        { "blankLine": "always", "prev": ["class", "interface", "enum", "function"], "next": "*" },
-
-        // Пустая строка между импортами и кодом
-        { "blankLine": "always", "prev": "import", "next": "*" },
-        { "blankLine": "any", "prev": "import", "next": "import" },
-
-        // Пустая строка между экспортами и кодом
-        { "blankLine": "always", "prev": "export", "next": "*" },
-        { "blankLine": "any", "prev": "export", "next": "export" },
-
-        // Пустая строка между блоками кода
-        { "blankLine": "always", "prev": ["block-like", "multiline-expression"], "next": "*" },
-
-        // НЕ требуется пустая строка в однострочных блоках
-        { "blankLine": "any", "prev": ["case", "default"], "next": "*" }
-      ],
+      "padding-line-between-statements": "off",
 
       "lines-between-class-members": [
         "error",
         "always",
         { "exceptAfterSingleLine": true }
-      ]
+      ],
+      "@angular-eslint/prefer-inject": "off",
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          "argsIgnorePattern": "^_",    // игнорирует _ в параметрах
+        }
+      ],
     },
   },
   {

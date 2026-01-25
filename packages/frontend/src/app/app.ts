@@ -7,7 +7,6 @@ import { MainLayoutComponent } from '@layout/containers/main-layout/main-layout'
     MainLayoutComponent,
   ],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
 })
 export class App {
 

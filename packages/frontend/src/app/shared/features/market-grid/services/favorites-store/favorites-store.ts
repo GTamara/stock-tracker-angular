@@ -7,8 +7,10 @@ import { ToastService } from '@core/services/toast/toast.service';
 import { EMarkets } from '@core/models/financial-instrument';
 import { DeleteSymbolResponse, InstrumentDescriptor } from '@features/favorites/types/types';
 
+type State = Record<string, never>;
+
 @Injectable()
-export class FavoritesStoreService extends ComponentStore<{}> {
+export class FavoritesStoreService extends ComponentStore<State> {
 
   favoritesApiService = inject(FavoritesApiService);
   priceSocketService = inject(PriceWebSocketService);

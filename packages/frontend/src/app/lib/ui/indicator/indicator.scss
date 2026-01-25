@@ -1,7 +1,8 @@
 // lamp.component.scss
+
 .lamp {
   --size: 32px; // будет переопределяться компонентом
-  --blur: calc(var(--size) * 0.03125); // 1px при 32px
+  --blur: calc(var(--size) * 0.0313); // 1px при 32px
 
   width: var(--size);
   height: var(--size);
@@ -16,6 +17,7 @@
   transition: all 0.3s ease;
 
   // Основа лампочки
+
   &::before {
     content: '';
     position: absolute;
@@ -33,6 +35,7 @@
   }
 
   // Блик
+
   &::after {
     content: '';
     position: absolute;
@@ -48,6 +51,7 @@
 }
 
 // Эффекты свечения (размерозависимые)
+
 .status {
   $glow-multiplier: 0.3125; // 10px при 32px
 
@@ -57,7 +61,7 @@
       0 0 calc(var(--size) * #{$glow-multiplier}) #ff9800,
       0 0 calc(var(--size) * 0.6) #ff9800,
       0 0 calc(var(--size) * 0.9) #ff9800,
-      inset 0 0 calc(var(--size) * 0.46875) rgb(255 152 0 / 50%);
+      inset 0 0 calc(var(--size) * 0.469) rgb(255 152 0 / 50%);
   }
 
   &--connected {
@@ -66,7 +70,7 @@
       0 0 calc(var(--size) * #{$glow-multiplier}) #4caf50,
       0 0 calc(var(--size) * 0.3) #4caf50,
       0 0 calc(var(--size) * 0.6) #4caf50,
-      inset 0 0 calc(var(--size) * 0.46875) rgb(76 175 80 / 50%);
+      inset 0 0 calc(var(--size) * 0.469) rgb(76 175 80 / 50%);
   }
 
   &--disconnected {
@@ -83,11 +87,12 @@
       0 0 calc(var(--size) * #{$glow-multiplier}) #ff4081,
       0 0 calc(var(--size) * 0.62) #ff4081,
       0 0 calc(var(--size) * 0.94) #ff4081,
-      inset 0 0 calc(var(--size) * 0.46875) rgb(255 64 129 / 50%);
+      inset 0 0 calc(var(--size) * 0.469) rgb(255 64 129 / 50%);
   }
 }
 
 // Пульсация для connected
+
 :host-context(.status--connected) .lamp {
   animation: pulse 2s infinite alternate;
 }
@@ -98,7 +103,7 @@
       0 0 calc(var(--size) * 0.3) #4caf50,
       0 0 calc(var(--size) * 0.6) #4caf50,
       0 0 calc(var(--size) * 0.9) #4caf50,
-      inset 0 0 calc(var(--size) * 0.46875) rgb(76 175 80 / 50%);
+      inset 0 0 calc(var(--size) * 0.469) rgb(76 175 80 / 50%);
   }
 
   to {

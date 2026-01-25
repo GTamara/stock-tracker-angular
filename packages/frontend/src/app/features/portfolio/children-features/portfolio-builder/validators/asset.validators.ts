@@ -17,7 +17,6 @@ export const symbolRequiredValidator = (control: AbstractControl): ValidationErr
   }
 
   if (!value.symbol || value.symbol.trim() === '' || !value.name || value.name.trim() === '') {
-    console.log('!!value', value.symbol)
     return { required: true };
   }
 

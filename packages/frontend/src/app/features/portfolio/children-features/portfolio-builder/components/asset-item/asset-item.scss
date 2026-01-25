@@ -56,18 +56,19 @@
 }
 
 // Responsive styles
+
 :host {
   container-type: inline-size;
   container-name: host-container;
 }
 
-@container host-container (width <=800px) {
+@container host-container (width <= 800px) {
   .asset-fields-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@container host-container (width <=500px) {
+@container host-container (width <= 500px) {
   .asset-fields-grid {
     grid-template-columns: 1fr;
   }
